@@ -44,8 +44,11 @@ Newest entry first. Each entry is committed with the work it describes.
 **Not tested yet**
 - Real calls, airplane mode and the other Learn rows in the [iPhone checks](iphone-checks.md).
 
+**Approved**
+- The founder approved all 14 articles on 1 January 2027, after this version was installed on the iPhone.
+
 **Next**
-- The founder reads all 14 articles in the app. The tab is finished only after that.
+- The Learn rows in the [iPhone checks](iphone-checks.md).
 - Before public launch, a mental health professional reads the OCD articles and the one on buying that feels out of control. Until then those pages say that nobody has.
 
 ## 1 January 2027: Learn tab designed
