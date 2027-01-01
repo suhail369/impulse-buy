@@ -8,7 +8,7 @@ Newest entry first. Each entry is committed with the work it describes.
 - A third tab, Learn, with two hubs and 14 articles: eight on impulse buying, six on OCD. See [the screens](design/learn-app.png).
 - Each article lists its sources, and a link opens in your browser. Every OCD page has a button that calls Tele MANAS, and so does the article on buying that feels out of control.
 - The articles are files inside the app, so they work without internet. Cartnap has no code that records what anyone reads, and it always starts on Today.
-- NUMBERS
+- 149 automatic tests: 99 for rules, storage and articles, 13 for the app's logic and 37 that tap through the real screens. Checked in light, dark and the largest text size.
 
 **Learned while writing**
 - Thirteen sources could only be read as summaries. The articles label them "(summary)" and say less because of it.
