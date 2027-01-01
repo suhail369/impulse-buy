@@ -12,9 +12,11 @@ public actor PhotoKeeper: DecisionSaving {
         self.photos = photos
     }
 
-    /// Holds a small photo in memory until the item is saved.
-    public func take(_ small: Data) {
+    /// Shrinks a photo and keeps it in memory until the item is saved. Returns the small version to show.
+    public func take(_ photo: Data) throws -> Data {
+        let small = try PhotoFiles.shrunk(photo)
         waiting = small
+        return small
     }
 
     public func save(_ decision: Decision) async throws {

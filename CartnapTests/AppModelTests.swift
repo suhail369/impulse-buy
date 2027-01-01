@@ -96,7 +96,7 @@ final class TestClock: @unchecked Sendable {
     }
 
     @Test func holdingSetsReminderStraightAway() async throws {
-        let flow = model.newCapture()
+        let flow = model.newCapture().flow
         await flow.hold()
         #expect(await center.pending == [flow.decision.id.uuidString])
     }

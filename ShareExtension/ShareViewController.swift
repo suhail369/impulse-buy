@@ -45,8 +45,7 @@ final class ShareViewController: UIViewController {
         }
         flow.fill(from: CaptureParser.draft(texts: texts, links: links))
 
-        if let photo, let small = try? PhotoFiles.shrunk(photo), let picture = UIImage(data: small) {
-            await keeper.take(small)
+        if let photo, let small = try? await keeper.take(photo), let picture = UIImage(data: small) {
             extras.photo = Image(uiImage: picture)
             flow.fill(from: CaptureDraft(photoName: PhotoFiles.name(for: flow.decision.id)))
         }

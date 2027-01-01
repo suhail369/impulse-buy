@@ -87,8 +87,10 @@ struct TodayView: View {
         section(Text("Ready to decide")) {
             ForEach(model.ready) { decision in
                 Button { deciding = decision } label: {
-                    ItemCard(decision, detail: readyDetail(decision)) {
-                        Text("Decide").font(.body.weight(.semibold)).padding(.trailing, 8)
+                    StoredPhoto(file: model.photoFile(of: decision)) { photo in
+                        ItemCard(decision, detail: readyDetail(decision), photo: photo) {
+                            Text("Decide").font(.body.weight(.semibold)).padding(.trailing, 8)
+                        }
                     }
                 }
                 .buttonStyle(.plain)
@@ -105,10 +107,12 @@ struct TodayView: View {
     private var coolingSection: some View {
         section(Text("Cooling off")) {
             ForEach(model.cooling) { decision in
-                ItemCard(decision) {
-                    Text(AppModel.timeLeft(until: decision.holdEndsAt, now: model.checkedAt))
-                        .font(.body.weight(.semibold))
-                        .padding(.trailing, 8)
+                StoredPhoto(file: model.photoFile(of: decision)) { photo in
+                    ItemCard(decision, photo: photo) {
+                        Text(AppModel.timeLeft(until: decision.holdEndsAt, now: model.checkedAt))
+                            .font(.body.weight(.semibold))
+                            .padding(.trailing, 8)
+                    }
                 }
                 .accessibilityElement(children: .combine)
             }

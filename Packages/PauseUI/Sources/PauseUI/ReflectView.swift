@@ -5,16 +5,18 @@ import SwiftUI
 struct ReflectView: View {
     @Bindable var flow: CaptureFlow
     let photo: Image?
-    let onAddPhoto: (() -> Void)?
+    let photoSources: [PhotoSource]
+    let onAddPhoto: (PhotoSource) -> Void
 
     @State private var isEditing: Bool
     @State private var priceText: String
     @FocusState private var isAnswering: Bool
     @Environment(\.dynamicTypeSize) private var textSize
 
-    init(flow: CaptureFlow, photo: Image?, onAddPhoto: (() -> Void)?) {
+    init(flow: CaptureFlow, photo: Image?, photoSources: [PhotoSource], onAddPhoto: @escaping (PhotoSource) -> Void) {
         self.flow = flow
         self.photo = photo
+        self.photoSources = photoSources
         self.onAddPhoto = onAddPhoto
         let price = flow.decision.price
         _isEditing = State(initialValue: flow.decision.title.isEmpty && price == nil)
@@ -24,7 +26,10 @@ struct ReflectView: View {
     var body: some View {
         FillingScreen(background: Theme.page) {
             VStack(alignment: .leading, spacing: 24) {
-                item
+                VStack(alignment: .leading, spacing: 12) {
+                    item
+                    if !photoSources.isEmpty, isEditing || photo == nil { photoMenu }
+                }
                 question(Text("What do you own that already does this?", bundle: .module)) {
                     TextField(text: $flow.decision.alreadyOwn, prompt: Text(verbatim: ""), axis: .vertical) {
                         Text("What do you own that already does this?", bundle: .module)
@@ -83,6 +88,26 @@ struct ReflectView: View {
             .accessibilityLabel(Text(verbatim: [flow.decision.displayTitle, flow.decision.price?.formatted].compactMap(\.self).joined(separator: ", ")))
             .accessibilityHint(Text("Changes the name or price", bundle: .module))
         }
+    }
+
+    private var photoMenu: some View {
+        Menu {
+            if photoSources.contains(.camera) {
+                Button { onAddPhoto(.camera) } label: { Label(title: { Text("Take a photo", bundle: .module) }, icon: { Image(systemName: "camera") }) }
+            }
+            if photoSources.contains(.library) {
+                Button { onAddPhoto(.library) } label: { Label(title: { Text("Choose a photo", bundle: .module) }, icon: { Image(systemName: "photo") }) }
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Thumbnail(photo: photo, symbol: "camera").accessibilityHidden(true)
+                (photo == nil ? Text("Add a photo", bundle: .module) : Text("Change photo", bundle: .module))
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func question(_ title: Text, @ViewBuilder answer: () -> some View) -> some View {

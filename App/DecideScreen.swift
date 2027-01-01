@@ -18,13 +18,15 @@ struct DecideScreen: View {
                 FinishedView(decision: decided(as: answer), onClose: onClose)
                     .navigationBarBackButtonHidden()
             } else {
-                DecideView(
-                    title: Text("You waited. Still want it?"), decision: decision, wantNow: $wantNow,
-                    saveFailed: saveFailed
-                ) { state in
-                    Task {
-                        saveFailed = await !model.decide(decision, as: state, wantAfter: wantNow)
-                        if !saveFailed { answer = state }
+                StoredPhoto(file: model.photoFile(of: decision)) { photo in
+                    DecideView(
+                        title: Text("You waited. Still want it?"), decision: decision, photo: photo, wantNow: $wantNow,
+                        saveFailed: saveFailed
+                    ) { state in
+                        Task {
+                            saveFailed = await !model.decide(decision, as: state, wantAfter: wantNow)
+                            if !saveFailed { answer = state }
+                        }
                     }
                 }
             }

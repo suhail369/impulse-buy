@@ -23,7 +23,7 @@ struct PhotoKeeperTests {
     func writesThePhotoWhenTheItemIsKept(state: DecisionState) async throws {
         let keeper = PhotoKeeper(saver: inbox, photos: photos)
         let item = item(state)
-        await keeper.take(Data("small photo".utf8))
+        _ = try await keeper.take(jpeg(40, 30))
         #expect(!exists(item))
         try await keeper.save(item)
         #expect(exists(item))
@@ -34,7 +34,7 @@ struct PhotoKeeperTests {
     func deletesThePhotoWhenTheItemIsGone(state: DecisionState) async throws {
         let keeper = PhotoKeeper(saver: inbox, photos: photos)
         var item = item(.holding)
-        await keeper.take(Data("small photo".utf8))
+        _ = try await keeper.take(jpeg(40, 30))
         try await keeper.save(item)
         item.state = state
         try await keeper.save(item)
@@ -42,10 +42,26 @@ struct PhotoKeeperTests {
         #expect(inbox.waiting().map(\.photoName) == [nil])
     }
 
+    @Test func shrinksThePhotoAndRefusesAnythingElse() async throws {
+        let keeper = PhotoKeeper(saver: inbox, photos: photos)
+        #expect(try await keeper.take(jpeg(40, 30)).count > 0)
+        await #expect(throws: PhotoFiles.NotAPhoto.self) { try await keeper.take(Data("text".utf8)) }
+    }
+
+    @Test func newPhotoReplacesTheOld() async throws {
+        let keeper = PhotoKeeper(saver: inbox, photos: photos)
+        let item = item(.holding)
+        _ = try await keeper.take(jpeg(40, 30))
+        try await keeper.save(item)
+        let second = try await keeper.take(jpeg(80, 60))
+        try await keeper.save(item)
+        #expect(try Data(contentsOf: photos.url(PhotoFiles.name(for: item.id))) == second)
+    }
+
     @Test func photoThatCannotBeWrittenNeverBlocksTheHold() async throws {
         try Data().write(to: folder.appending(path: "Photos")) // a file where the folder should be
         let keeper = PhotoKeeper(saver: inbox, photos: photos)
-        await keeper.take(Data("small photo".utf8))
+        _ = try await keeper.take(jpeg(40, 30))
         try await keeper.save(item(.holding))
         #expect(inbox.waiting().map(\.photoName) == [nil])
     }

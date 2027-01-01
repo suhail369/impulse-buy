@@ -25,6 +25,7 @@ extension AppServices {
         }
         if let item = arguments.string(forKey: "uitest-item") { firstDraft = CaptureParser.draft(texts: [item], links: []) }
         firstStep = arguments.string(forKey: "uitest-step")
+        if arguments.string(forKey: "uitest-photo") != nil { samplePhoto = ShareSampleButton.photo.pngData() }
         shareSample = arguments.string(forKey: "uitest-share")
         seed = arguments.string(forKey: "uitest-seed")
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
@@ -74,11 +75,15 @@ struct ShareSampleButton: View {
         .buttonStyle(.borderedProminent)
     }
 
-    private var photo: Image {
-        Image(uiImage: UIGraphicsImageRenderer(size: CGSize(width: 600, height: 400)).image { context in
+    private var photo: Image { Image(uiImage: Self.photo) }
+
+    static var photo: UIImage {
+        UIGraphicsImageRenderer(size: CGSize(width: 600, height: 400)).image { context in
             UIColor.systemTeal.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 600, height: 400))
-        })
+            UIColor.white.setFill()
+            context.cgContext.fillEllipse(in: CGRect(x: 200, y: 100, width: 200, height: 200))
+        }
     }
 }
 

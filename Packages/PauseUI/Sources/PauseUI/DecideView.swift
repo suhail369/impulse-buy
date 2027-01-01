@@ -50,6 +50,7 @@ public struct DecideView: View {
                     Text("Both answers are fine", bundle: .module)
                         .font(.subheadline)
                         .foregroundStyle(Theme.inkMuted)
+                        .multilineTextAlignment(.center)
                     PrimaryButton(Text("Let it go", bundle: .module)) { onDecide(.letGo) }
                     SecondaryButton(Text("Buy it on purpose", bundle: .module)) { onDecide(.boughtOnPurpose) }
                 }

@@ -13,6 +13,8 @@ struct AppServices {
     var pauseSeconds = 8.0
     var startsInCapture = false
     var firstDraft = CaptureDraft()
+    /// Used by tests in place of Apple's photo picker.
+    var samplePhoto: Data?
     #if DEBUG
     /// Opens a later step for screenshots: "hold", "reflected" or "skip".
     var firstStep: String?

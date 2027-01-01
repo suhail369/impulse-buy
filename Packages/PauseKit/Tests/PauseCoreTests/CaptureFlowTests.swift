@@ -126,6 +126,23 @@ private final class Clock: @unchecked Sendable {
         #expect(flow(Clock(start), rupees: rupees).plannedWait == wait)
     }
 
+    @Test func photoAddedDuringQuestionsIsSavedAtOnce() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.hold()
+        await flow.addPhoto(named: "a.jpg")
+        #expect(await saver.saved.map(\.photoName) == [nil, "a.jpg"])
+        #expect(await saver.saved.last?.state == .holding)
+        #expect(flow.step == .reflect)
+    }
+
+    @Test func photoAddedBeforeHoldingWaitsForTheHold() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.addPhoto(named: "a.jpg")
+        #expect(await saver.saved.isEmpty)
+        await flow.hold()
+        #expect(await saver.saved.map(\.photoName) == ["a.jpg"])
+    }
+
     @Test func lateDetailsFillOnlyTheGaps() {
         let flow = flow(Clock("2027-01-04 14:00"), title: "My own name")
         let link = URL(string: "https://shop.in/p/1")!

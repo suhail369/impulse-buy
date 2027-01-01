@@ -195,7 +195,7 @@ public struct ItemCard<Trailing: View>: View {
     public var body: some View {
         let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
         layout {
-            picture
+            Thumbnail(photo: photo, symbol: "tag")
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: decision.displayTitle)
                     .font(.body.weight(.semibold))
@@ -215,18 +215,24 @@ public struct ItemCard<Trailing: View>: View {
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardCorner))
     }
 
-    @ViewBuilder private var picture: some View {
+}
+
+/// The item's photo, or a symbol when there is none.
+struct Thumbnail: View {
+    let photo: Image?
+    let symbol: String
+
+    var body: some View {
         Group {
             if let photo {
-                photo.resizable().scaledToFill()
+                photo.resizable().scaledToFill().accessibilityLabel(Text("Photo", bundle: .module))
             } else {
-                Image(systemName: "tag").font(.system(size: 22)).foregroundStyle(Theme.ink)
+                Image(systemName: symbol).font(.system(size: 22)).foregroundStyle(Theme.ink).accessibilityHidden(true)
             }
         }
         .frame(width: 52, height: 52)
         .background(Theme.fieldSoft)
         .clipShape(RoundedRectangle(cornerRadius: 14))
-        .accessibilityHidden(true)
     }
 }
 

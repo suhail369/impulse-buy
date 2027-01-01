@@ -71,8 +71,13 @@ final class AppModel {
         }
     }
 
-    func newCapture(_ draft: CaptureDraft = CaptureDraft()) -> CaptureFlow {
-        CaptureFlow(draft: draft, policy: .standard, saver: saver(keeping: PhotoKeeper(saver: store, photos: photos)), now: now)
+    func newCapture(_ draft: CaptureDraft = CaptureDraft()) -> Capture {
+        let keeper = PhotoKeeper(saver: store, photos: photos)
+        return Capture(flow: CaptureFlow(draft: draft, policy: .standard, saver: saver(keeping: keeper), now: now), photos: keeper)
+    }
+
+    func photoFile(of decision: Decision) -> URL? {
+        decision.photoName.map(photos.url)
     }
 
     private func saver(keeping photos: PhotoKeeper) -> any DecisionSaving {

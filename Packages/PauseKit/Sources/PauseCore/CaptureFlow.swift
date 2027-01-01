@@ -65,6 +65,12 @@ public final class CaptureFlow {
     /// Saves at once, so leaving during the questions still keeps the item on hold.
     public func hold() async { await save(as: .holding, then: .reflect) }
 
+    /// Once the item is on hold, a new photo is saved straight away too.
+    public func addPhoto(named name: String) async {
+        decision.photoName = name
+        if step == .reflect { await hold() }
+    }
+
     public func finishReflecting() async {
         await save(as: .holding, then: plannedEnd <= now() ? .decideNow : .finished)
     }
