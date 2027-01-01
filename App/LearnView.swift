@@ -37,6 +37,7 @@ struct LearnView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ArticleHub.self) { HubView(hub: $0) }
+            .navigationDestination(for: Article.self) { ArticleView(article: $0) }
         }
         .tint(Theme.ink)
     }

@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ · %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld min"
+          }
+        }
+      }
+    },
     "%@, %@" : {
       "localizations" : {
         "en" : {
@@ -88,7 +98,13 @@
     "Call 14416" : {
 
     },
+    "Cartnap can’t diagnose or treat OCD, and this article doesn’t replace a doctor." : {
+
+    },
     "Cartnap can’t diagnose or treat OCD. If you think you may have it, talk to a doctor." : {
+
+    },
+    "Cartnap can’t diagnose or treat this, and this article doesn’t replace a doctor." : {
 
     },
     "Change in iPhone Settings" : {
@@ -104,6 +120,9 @@
 
     },
     "Each amount must be higher than the one before." : {
+
+    },
+    "Facts last checked %@" : {
 
     },
     "Get a nudge when something is ready to decide. It never says what the item is." : {
@@ -130,6 +149,9 @@
     "Not now" : {
 
     },
+    "Not yet read by a mental health professional" : {
+
+    },
     "Nothing on hold" : {
 
     },
@@ -139,7 +161,13 @@
     "OCD is a health condition, not a bad habit. With the right help, people can manage it and live full lives." : {
 
     },
+    "Opens in your browser" : {
+
+    },
     "Opens your decision" : {
+
+    },
+    "Read by %@" : {
 
     },
     "Ready now" : {
@@ -169,6 +197,19 @@
     "Short reads with their sources. Cartnap never records what you read." : {
 
     },
+    "Source %lld, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source %1$lld, %2$@"
+          }
+        }
+      }
+    },
+    "Sources" : {
+
+    },
     "Talk to someone today" : {
 
     },
@@ -178,7 +219,13 @@
     "The reminder never says what the item is." : {
 
     },
+    "This phone can’t start the call. Dial 14416 from any phone." : {
+
+    },
     "Today" : {
+
+    },
+    "Try this" : {
 
     },
     "Turn on reminders" : {

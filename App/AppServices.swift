@@ -26,6 +26,8 @@ struct AppServices {
     var seed: String?
     /// What a "Share sample" button shares, so the share button can be tested without a shop app.
     var shareSample: String?
+    /// Shows which link was opened instead of leaving the app.
+    var showsOpenedLinks = false
     #endif
 
     static func live() -> AppServices {

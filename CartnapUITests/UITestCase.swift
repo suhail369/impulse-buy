@@ -34,7 +34,7 @@ import XCTest
     func reach(_ element: XCUIElement, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
         guard element.waitForExistence(timeout: 5) else { return XCTFail("\(name) does not exist", file: file, line: line) }
         for _ in 0..<25 where !element.isHittable { app.swipeUp() }
-        assertReachable(element, name, 2, file, line)
+        XCTAssertTrue(element.isHittable && element.isEnabled, "\(name) cannot be reached", file: file, line: line)
     }
 
     /// Types into a field, replacing what was there. `settle` adds one touch at the very top of the screen:

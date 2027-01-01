@@ -41,6 +41,7 @@ struct RootView: View {
             .overlay(alignment: .top) {
                 if let sample = services.shareSample { ShareSampleButton(kind: sample) }
             }
+            .modifier(OpenedLinks(isOn: services.showsOpenedLinks))
             #endif
             .fullScreenCover(item: $capture) { capture in
                 CaptureScreen(

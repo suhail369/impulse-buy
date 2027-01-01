@@ -41,6 +41,7 @@ extension AppServices {
         }
         firstPage = arguments.string(forKey: "uitest-article")
         if firstPage != nil { firstTab = .learn }
+        showsOpenedLinks = arguments.string(forKey: "uitest-links") == "show"
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
     }
 
@@ -67,6 +68,27 @@ extension AppServices {
             await flow.finishReflecting()
         case "skip": await flow.skip()
         default: break
+        }
+    }
+}
+
+/// Shows the last link that was opened, in place of the browser or the Phone app.
+struct OpenedLinks: ViewModifier {
+    let isOn: Bool
+    @State private var opened: URL?
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content
+                .environment(\.openURL, OpenURLAction { link in
+                    opened = link
+                    return .handled
+                })
+                .overlay(alignment: .top) {
+                    if let opened { Text(verbatim: "Opened \(opened.absoluteString)").font(.caption) }
+                }
+        } else {
+            content
         }
     }
 }
