@@ -17,7 +17,7 @@ extension AppServices {
             }
             policyFile = PolicyFile(folder: .temporaryDirectory.appending(path: UUID().uuidString))
             settings = UserDefaults(suiteName: UUID().uuidString) ?? .standard
-            reminderCenter = NoReminders()
+            reminderCenter = TestReminders()
         }
         if let seconds = arguments.string(forKey: "uitest-pause").flatMap(Double.init) { pauseSeconds = seconds }
         if let start = arguments.string(forKey: "uitest-now").flatMap({ try? Date($0, strategy: .iso8601) }) {
@@ -26,7 +26,12 @@ extension AppServices {
         }
         if let item = arguments.string(forKey: "uitest-item") { firstDraft = CaptureParser.draft(texts: [item], links: []) }
         firstStep = arguments.string(forKey: "uitest-step")
-        if arguments.string(forKey: "uitest-photo") != nil { samplePhoto = ShareSampleButton.photo.pngData() }
+        if let kind = arguments.string(forKey: "uitest-photo") {
+            samplePhoto = {
+                if kind == "slow" { try await Task.sleep(for: .seconds(8)) }
+                return ShareSampleButton.photo.pngData()
+            }
+        }
         shareSample = arguments.string(forKey: "uitest-share")
         seed = arguments.string(forKey: "uitest-seed")
         if arguments.string(forKey: "uitest-screen") == "settings" { firstTab = .settings }
@@ -89,10 +94,15 @@ struct ShareSampleButton: View {
     }
 }
 
-/// Keeps tests away from the phone's real reminders.
-private struct NoReminders: ReminderCenter {
-    func isAllowed() async -> Bool { false }
-    func askPermission() async -> Bool { false }
+/// Keeps tests away from the phone's real reminders. Says yes when asked.
+private actor TestReminders: ReminderCenter {
+    private var answer = ReminderPermission.notAsked
+
+    func permission() async -> ReminderPermission { answer }
+    func askPermission() async -> Bool {
+        answer = .allowed
+        return true
+    }
     func pendingIDs() async -> Set<String> { [] }
     func add(id: String, title: String, body: String, after: TimeInterval) async throws {}
     func remove(ids: Set<String>) async {}

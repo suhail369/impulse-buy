@@ -8,8 +8,10 @@ import UIKit
 struct PhotoCapture: ViewModifier {
     /// Set this to open one. It goes back to nothing at once.
     @Binding var source: PhotoSource?
+    /// True from the choice until the photo is saved. A photo from iCloud can take a while.
+    @Binding var isAdding: Bool
     /// UI tests use this instead of opening the picker.
-    var sample: Data?
+    var sample: (@Sendable () async throws -> Data?)?
     let onPhoto: (Data) async throws -> Void
 
     @State private var isTaking = false
@@ -53,7 +55,7 @@ struct PhotoCapture: ViewModifier {
         if source == .camera, await AVCaptureDevice.requestAccess(for: .video) {
             isTaking = true
         } else if let sample {
-            use { sample }
+            use(sample)
         } else {
             isChoosing = true
         }
@@ -61,6 +63,8 @@ struct PhotoCapture: ViewModifier {
 
     private func use(_ load: @escaping () async throws -> Data?) {
         Task {
+            isAdding = true
+            defer { isAdding = false }
             do {
                 guard let photo = try await load() else { throw CocoaError(.fileReadCorruptFile) }
                 try await onPhoto(photo)

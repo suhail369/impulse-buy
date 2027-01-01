@@ -38,6 +38,9 @@
     "72 hours from" : {
 
     },
+    "Change in iPhone Settings" : {
+
+    },
     "Changes apply to new items. Anything already on hold keeps its wait." : {
 
     },
@@ -48,6 +51,9 @@
 
     },
     "Each amount must be higher than the one before." : {
+
+    },
+    "Get a nudge when something is ready to decide. It never says what the item is." : {
 
     },
     "How long things wait" : {
@@ -77,6 +83,15 @@
     "Ready to decide" : {
 
     },
+    "Reminders" : {
+
+    },
+    "Reminders are off." : {
+
+    },
+    "Reminders are on." : {
+
+    },
     "Save" : {
 
     },
@@ -90,6 +105,9 @@
 
     },
     "Today" : {
+
+    },
+    "Turn on reminders" : {
 
     },
     "Under an hour" : {

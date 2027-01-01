@@ -9,14 +9,14 @@ struct AppServices {
     var photos = PhotoFiles(folder: SharedFolder.photos)
     var policyFile = PolicyFile(folder: SharedFolder.url)
     var reminderCenter: any ReminderCenter = SystemReminderCenter()
-    var settings = UserDefaults.standard
+    var settings = SharedFolder.settings
     var now: @Sendable () -> Date = { Date() }
     var pauseSeconds = 8.0
     var startsInCapture = false
     var firstTab = AppTab.today
     var firstDraft = CaptureDraft()
     /// Used by tests in place of Apple's photo picker.
-    var samplePhoto: Data?
+    var samplePhoto: (@Sendable () async throws -> Data?)?
     #if DEBUG
     /// Opens a later step for screenshots: "hold", "reflected" or "skip".
     var firstStep: String?

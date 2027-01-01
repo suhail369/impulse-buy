@@ -86,20 +86,32 @@ extension URL {
 }
 
 extension Decision {
-    private static let trackingNames: Set<String> = ["tag", "ref", "ref_", "gclid", "fbclid", "igshid"]
+    private static let trackingNames: Set<String> = ["tag", "ref", "ref_", "gclid", "fbclid", "igsh", "igshid"]
 
     /// The same for two links to one product, even when their tracking codes differ.
     /// Nil when the link is only a shop's front page.
     public var linkKey: String? {
         guard let link, let shop = link.shopName,
               let parts = URLComponents(url: link, resolvingAgainstBaseURL: false) else { return nil }
-        let path = parts.path.hasSuffix("/") ? String(parts.path.dropLast()) : parts.path
+        if let product = Self.productCode(in: parts, shop: shop) { return shop + product }
+
+        // Shops put tracking in the path too: /p/1/ref=home
+        var path = parts.path.replacing(/\/ref=.*$/, with: "")
+        if path.hasSuffix("/") { path.removeLast() }
         let query = (parts.queryItems ?? [])
             .filter { !$0.name.lowercased().hasPrefix("utm_") && !Self.trackingNames.contains($0.name.lowercased()) }
             .map { "\($0.name)=\($0.value ?? "")" }
             .sorted()
             .joined(separator: "&")
-        if path.isEmpty, query.isEmpty { return nil }
-        return shop + path + (query.isEmpty ? "" : "?\(query)")
+        let page = parts.fragment ?? ""
+        if path.isEmpty, query.isEmpty, page.isEmpty { return nil }
+        return shop + path + (query.isEmpty ? "" : "?\(query)") + (page.isEmpty ? "" : "#\(page)")
+    }
+
+    /// Amazon and Flipkart links carry the product's own code. Everything else in them can change from one visit to the next.
+    private static func productCode(in parts: URLComponents, shop: String) -> String? {
+        if shop.contains("amazon."), let match = parts.path.firstMatch(of: /\/(?:dp|gp\/product)\/(\w+)/) { return "/dp/\(match.1)" }
+        if shop == "flipkart.com", let code = parts.queryItems?.first(where: { $0.name == "pid" })?.value { return "?pid=\(code)" }
+        return nil
     }
 }

@@ -21,7 +21,9 @@ public final class CaptureFlow {
     private let saver: any DecisionSaving
     private let now: @Sendable () -> Date
     private let calendar: Calendar
-    private var isSaving = false
+    private var isAnswering = false
+    private var lastSaved: Decision?
+    private var lastWrite: Task<Bool, Never>?
 
     public init(
         draft: CaptureDraft, policy: HoldPolicy, saver: any DecisionSaving,
@@ -39,11 +41,18 @@ public final class CaptureFlow {
     }
 
     /// Adds details that arrive late, such as a shared link's title. Never replaces what is already there.
-    public func fill(from draft: CaptureDraft) {
+    /// They are saved even when the questions are already over.
+    public func fill(from draft: CaptureDraft) async {
         if decision.title.isEmpty { decision.title = draft.title ?? "" }
         if decision.price == nil { decision.price = draft.price }
         if decision.link == nil { decision.link = draft.link }
         if decision.photoName == nil { decision.photoName = draft.photoName }
+        await saveProgress()
+    }
+
+    /// Keeps what was answered so far, for someone who leaves halfway. Does nothing before the first choice.
+    public func saveProgress() async {
+        if decision != lastSaved { _ = await write(as: nil) }
     }
 
     /// When the hold would end with the price known so far. Counted from the start of the pause.
@@ -58,50 +67,71 @@ public final class CaptureFlow {
         return hours == 0 ? .none : .hours(hours)
     }
 
-    public func skip() async { await save(as: .skipped, then: .finished) }
+    /// The way out always works, even when nothing can be saved.
+    public func skip() async { await answer(.skipped, then: .finished, evenIfNotSaved: true) }
 
-    public func buyAnyway() async { await save(as: .boughtAnyway, then: .finished) }
+    public func buyAnyway() async { await answer(.boughtAnyway, then: .finished) }
 
     /// Saves at once, so leaving during the questions still keeps the item on hold.
-    public func hold() async { await save(as: .holding, then: .reflect) }
+    public func hold() async { await answer(.holding, then: .reflect) }
 
-    /// Once the item is on hold, a new photo is saved straight away too.
+    /// A second photo has the same name as the first, so this saves even when nothing else changed.
     public func addPhoto(named name: String) async {
         decision.photoName = name
-        if step == .reflect { await hold() }
+        _ = await write(as: nil)
     }
 
     public func finishReflecting() async {
-        await save(as: .holding, then: plannedEnd <= now() ? .decideNow : .finished)
+        await answer(.holding, then: plannedEnd <= now() ? .decideNow : .finished)
     }
 
-    public func decide(_ state: DecisionState) async { await save(as: state, then: .finished) }
+    public func decide(_ state: DecisionState) async { await answer(state, then: .finished) }
 
-    private func save(as state: DecisionState, then next: Step) async {
-        guard !isSaving else { return }
-        isSaving = true
-        defer { isSaving = false }
+    /// Ignores a second tap while the first is being saved.
+    private func answer(_ state: DecisionState, then next: Step, evenIfNotSaved: Bool = false) async {
+        guard !isAnswering else { return }
+        isAnswering = true
+        defer { isAnswering = false }
+        let isSaved = await write(as: state)
+        guard isSaved || evenIfNotSaved else { return }
+        decision.state = state
+        step = next
+    }
 
+    /// Writes run one after another, so a late detail never overtakes an answer. Nil keeps the answer there is.
+    private func write(as answer: DecisionState?) async -> Bool {
+        let earlier = lastWrite
+        let write = Task {
+            _ = await earlier?.value
+            return await writeNow(as: answer)
+        }
+        lastWrite = write
+        return await write.value
+    }
+
+    private func writeNow(as answer: DecisionState?) async -> Bool {
+        // Without an answer there is nothing to add to until the person has chosen something.
+        if answer == nil, lastSaved == nil { return false }
+        let state = answer ?? decision.state
         let time = now()
-        let end = plannedEnd
-        let decidedAt = state == .holding ? nil : time
         var saved = decision
         saved.state = state
-        saved.holdEndsAt = end
-        saved.decidedAt = decidedAt
+        saved.holdEndsAt = plannedEnd
+        saved.decidedAt = state == .holding ? nil : decision.decidedAt ?? time
         saved.updatedAt = time
         do {
             try await saver.save(saved)
         } catch {
             saveFailed = true
-            return
+            return false
         }
         // Copy field by field: a shared link's title may have arrived while saving.
-        decision.state = state
-        decision.holdEndsAt = end
-        decision.decidedAt = decidedAt
-        decision.updatedAt = time
+        decision.state = saved.state
+        decision.holdEndsAt = saved.holdEndsAt
+        decision.decidedAt = saved.decidedAt
+        decision.updatedAt = saved.updatedAt
+        lastSaved = saved
         saveFailed = false
-        step = next
+        return true
     }
 }

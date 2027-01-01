@@ -18,6 +18,9 @@ Do not choose a team inside Xcode's Signing tab. That writes your team ID into a
 |---|---|---|
 | Photograph a price tag in a physical store and hold it | It is in Today with its photo | |
 | Hold something, close Cartnap and wait for the reminder | It arrives and names nothing | |
+| Share a photo taken at the camera's highest resolution | The share sheet stays open and the photo is in Today | |
+| Add a photo that is only in iCloud, then finish straight away | The photo appears in Today a little later | |
+| Share the same Amazon product from two different searches | Today lists it once | |
 | Airplane mode | Adding and holding still work | |
 | First launch, measured in Instruments | First frame in under 400 ms | |
 

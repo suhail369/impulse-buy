@@ -7,14 +7,14 @@ import Testing
 actor FakeCenter: ReminderCenter {
     private(set) var pending: Set<String> = []
     private(set) var timesAsked = 0
-    private var allowed: Bool
+    private var answer: ReminderPermission
 
-    init(allowed: Bool = true) { self.allowed = allowed }
+    init(_ answer: ReminderPermission) { self.answer = answer }
 
-    func isAllowed() -> Bool { allowed }
+    func permission() -> ReminderPermission { answer }
     func askPermission() -> Bool {
         timesAsked += 1
-        allowed = true
+        answer = .allowed
         return true
     }
     func pendingIDs() -> Set<String> { pending }
@@ -37,13 +37,13 @@ final class TestClock: @unchecked Sendable {
     private let model: AppModel
 
     init() throws {
-        try self.init(allowed: true)
+        try self.init(.allowed)
     }
 
-    private init(allowed: Bool) throws {
+    private init(_ permission: ReminderPermission) throws {
         store = try SwiftDataDecisionStore.open(at: nil)
         inbox = Inbox(folder: .temporaryDirectory.appending(path: "cartnap-\(UUID())"))
-        center = FakeCenter(allowed: allowed)
+        center = FakeCenter(permission)
         model = AppModel(
             store: store, inbox: inbox, photos: photos, policyFile: policyFile, reminderCenter: center,
             settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
@@ -108,7 +108,7 @@ final class TestClock: @unchecked Sendable {
     }
 
     @Test func asksAboutRemindersOnceAfterFirstHold() async throws {
-        let model = try AppModelTests(allowed: false)
+        let model = try AppModelTests(.notAsked)
         await model.model.refresh()
         #expect(!model.model.offersReminders)
         try await model.store.save(model.held("Jacket", endsIn: 9))
@@ -122,8 +122,29 @@ final class TestClock: @unchecked Sendable {
         #expect(await model.center.timesAsked == 0)
     }
 
+    @Test func notNowCanBeChangedLater() async throws {
+        let model = try AppModelTests(.notAsked)
+        let item = model.held("Jacket", endsIn: 9)
+        try await model.store.save(item)
+        await model.model.refresh()
+        model.model.declineReminders()
+        #expect(model.model.reminderPermission == .notAsked)
+        await model.model.acceptReminders()
+        #expect(model.model.reminderPermission == .allowed)
+        #expect(await model.center.pending == [item.id.uuidString])
+    }
+
+    /// iOS shows its question only once, so "Yes, remind me" would do nothing.
+    @Test func refusedRemindersAreNotOffered() async throws {
+        let model = try AppModelTests(.denied)
+        try await model.store.save(model.held("Jacket", endsIn: 9))
+        await model.model.refresh()
+        #expect(!model.model.offersReminders)
+        #expect(model.model.reminderPermission == .denied)
+    }
+
     @Test func acceptingRemindersSetsThemForEarlierHolds() async throws {
-        let model = try AppModelTests(allowed: false)
+        let model = try AppModelTests(.notAsked)
         let item = model.held("Jacket", endsIn: 9)
         try await model.store.save(item)
         await model.model.refresh()

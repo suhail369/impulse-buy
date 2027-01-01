@@ -1,8 +1,8 @@
 import XCTest
 
-/// Shares something to Cartnap, holds it, then closes the sheet without answering anything.
+/// Shares something to Cartnap, holds it, then swipes the sheet away before finishing the questions.
 final class ShareTests: UITestCase {
-    private func shareAndHold(_ kind: String) {
+    private func shareAndHold(_ kind: String, answer: () -> Void = {}) {
         launch("-uitest-share", kind, "-uitest-inbox", "shared")
         assertTappable("Share sample")
         button("Share sample").tap()
@@ -13,6 +13,7 @@ final class ShareTests: UITestCase {
         assertTappable("Hold it", within: 15)
         button("Hold it").tap()
         assertVisible("What’s behind it?")
+        answer()
 
         let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
         top.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
@@ -40,11 +41,17 @@ final class ShareTests: UITestCase {
 
     func testSharedPhotoCanBeHeld() {
         shareAndHold("photo")
-        XCTAssertTrue(app.staticTexts["1 cooling off"].exists)
+        let row = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Photo, '")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "The shared photo was lost")
     }
 
     func testLinkWhoseNameNeverLoadsCanBeHeld() {
         shareAndHold("link")
         XCTAssertTrue(app.staticTexts["1 cooling off"].exists)
+    }
+
+    func testNameTypedBeforeLeavingIsKept() {
+        shareAndHold("link") { type("Denim jacket", into: "What is it?", settle: false) }
+        XCTAssertTrue(app.staticTexts["Denim jacket, 24 hours"].waitForExistence(timeout: 5), "The typed name was lost")
     }
 }

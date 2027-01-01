@@ -5,6 +5,7 @@ import SwiftUI
 struct ReflectView: View {
     @Bindable var flow: CaptureFlow
     let photo: Image?
+    let isAddingPhoto: Bool
     let photoSources: [PhotoSource]
     let onAddPhoto: (PhotoSource) -> Void
 
@@ -13,14 +14,20 @@ struct ReflectView: View {
     @FocusState private var isAnswering: Bool
     @Environment(\.dynamicTypeSize) private var textSize
 
-    init(flow: CaptureFlow, photo: Image?, photoSources: [PhotoSource], onAddPhoto: @escaping (PhotoSource) -> Void) {
+    init(flow: CaptureFlow, photo: Image?, isAddingPhoto: Bool, photoSources: [PhotoSource], onAddPhoto: @escaping (PhotoSource) -> Void) {
         self.flow = flow
         self.photo = photo
+        self.isAddingPhoto = isAddingPhoto
         self.photoSources = photoSources
         self.onAddPhoto = onAddPhoto
         let price = flow.decision.price
         _isEditing = State(initialValue: flow.decision.title.isEmpty && price == nil)
-        _priceText = State(initialValue: price.map { $0.formatted.filter { $0 != "₹" } } ?? "")
+        _priceText = State(initialValue: Self.editable(price))
+    }
+
+    /// Without commas, which would end up in the wrong place as digits are added or removed.
+    private static func editable(_ price: Money?) -> String {
+        price?.formatted.filter { !"₹,".contains($0) } ?? ""
     }
 
     var body: some View {
@@ -28,7 +35,11 @@ struct ReflectView: View {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 12) {
                     item
-                    if !photoSources.isEmpty, isEditing || photo == nil { photoMenu }
+                    if isAddingPhoto {
+                        addingPhoto
+                    } else if !photoSources.isEmpty, isEditing || photo == nil {
+                        photoMenu
+                    }
                 }
                 question(Text("What do you own that already does this?", bundle: .module)) {
                     TextField(text: $flow.decision.alreadyOwn, prompt: Text(verbatim: ""), axis: .vertical) {
@@ -65,6 +76,10 @@ struct ReflectView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .onChange(of: priceText) { flow.decision.price = PriceParser.typed(priceText) }
+        // A shared item's price can arrive while the questions are open.
+        .onChange(of: flow.decision.price) { _, price in
+            if price != PriceParser.typed(priceText) { priceText = Self.editable(price) }
+        }
     }
 
     @ViewBuilder private var item: some View {
@@ -87,6 +102,16 @@ struct ReflectView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Text(verbatim: [flow.decision.displayTitle, flow.decision.price?.formatted].compactMap(\.self).joined(separator: ", ")))
             .accessibilityHint(Text("Changes the name or price", bundle: .module))
+        }
+    }
+
+    private var addingPhoto: some View {
+        HStack(spacing: 12) {
+            ProgressView()
+                .frame(width: 52, height: 52)
+                .background(Theme.fieldSoft, in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityHidden(true)
+            Text("Adding your photo", bundle: .module).font(.body.weight(.semibold))
         }
     }
 

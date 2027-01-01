@@ -11,18 +11,21 @@ public struct CaptureFlowView: View {
     private let flow: CaptureFlow
     private let pauseSeconds: Double
     private let photo: Image?
+    private let isAddingPhoto: Bool
     private let finishedNote: Text?
     private let photoSources: [PhotoSource]
     private let onAddPhoto: (PhotoSource) -> Void
     private let onClose: () -> Void
+    @Environment(\.scenePhase) private var scenePhase
 
     public init(
-        flow: CaptureFlow, pauseSeconds: Double, photo: Image? = nil, finishedNote: Text? = nil,
+        flow: CaptureFlow, pauseSeconds: Double, photo: Image? = nil, isAddingPhoto: Bool = false, finishedNote: Text? = nil,
         photoSources: [PhotoSource] = [], onAddPhoto: @escaping (PhotoSource) -> Void = { _ in }, onClose: @escaping () -> Void
     ) {
         self.flow = flow
         self.pauseSeconds = pauseSeconds
         self.photo = photo
+        self.isAddingPhoto = isAddingPhoto
         self.finishedNote = finishedNote
         self.photoSources = photoSources
         self.onAddPhoto = onAddPhoto
@@ -35,7 +38,9 @@ public struct CaptureFlowView: View {
             case .pause:
                 PauseView(flow: flow, pauseSeconds: pauseSeconds)
             case .reflect:
-                ReflectView(flow: flow, photo: photo, photoSources: photoSources, onAddPhoto: onAddPhoto)
+                ReflectView(
+                    flow: flow, photo: photo, isAddingPhoto: isAddingPhoto, photoSources: photoSources, onAddPhoto: onAddPhoto
+                )
             case .decideNow:
                 DecideView(
                     title: Text("Still want it?", bundle: .module), decision: flow.decision, photo: photo,
@@ -51,5 +56,12 @@ public struct CaptureFlowView: View {
         }
         .transition(.opacity)
         .animation(.easeInOut(duration: 0.25), value: flow.step)
+        // Answers are kept half a second after the last change, and when someone leaves before that.
+        .task(id: flow.decision) {
+            try? await Task.sleep(for: .seconds(0.5))
+            if !Task.isCancelled { await flow.saveProgress() }
+        }
+        .onChange(of: scenePhase) { if scenePhase != .active { Task { await flow.saveProgress() } } }
+        .onDisappear { Task { await flow.saveProgress() } }
     }
 }

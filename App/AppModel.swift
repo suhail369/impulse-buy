@@ -10,10 +10,9 @@ final class AppModel {
     private(set) var cooling: [Decision] = []
     private(set) var loadFailed = false
     private(set) var offersReminders = false
+    private(set) var reminderPermission = ReminderPermission.notAsked
     /// The time the lists were last worked out, used for "9 hours" and similar.
     private(set) var checkedAt: Date
-
-    private static let answeredRemindersKey = "answeredRemindersQuestion"
 
     private let store: any DecisionStore
     private let photos: PhotoFiles
@@ -21,7 +20,7 @@ final class AppModel {
     private let importer: InboxImporter
     private let reminderCenter: any ReminderCenter
     private let reminders: Reminders
-    private let settings: UserDefaults
+    private let reminderQuestion: ReminderQuestion
     private let now: @Sendable () -> Date
 
     init(
@@ -30,7 +29,7 @@ final class AppModel {
     ) {
         self.store = store
         self.reminderCenter = reminderCenter
-        self.settings = settings
+        reminderQuestion = ReminderQuestion(settings: settings)
         self.now = now
         self.photos = photos
         self.policyFile = policyFile
@@ -42,6 +41,7 @@ final class AppModel {
     /// Brings in shared items, then sorts every hold into ready or cooling off.
     func refresh() async {
         _ = await importer.run()
+        reminderPermission = await reminderCenter.permission()
         do {
             let holds = try await store.holding()
             let time = now()
@@ -50,8 +50,7 @@ final class AppModel {
             cooling = holds.filter { !$0.isReady(at: time) }
             loadFailed = false
             await reminders.sync(with: holds)
-            let isAllowed = await reminderCenter.isAllowed()
-            offersReminders = !holds.isEmpty && !isAllowed && !settings.bool(forKey: Self.answeredRemindersKey)
+            offersReminders = !holds.isEmpty && reminderQuestion.isOpen(reminderPermission)
         } catch {
             loadFailed = true
         }
@@ -89,14 +88,15 @@ final class AppModel {
 
     /// Only this brings up Apple's permission question.
     func acceptReminders() async {
-        settings.set(true, forKey: Self.answeredRemindersKey)
+        reminderQuestion.markAnswered()
         offersReminders = false
         _ = await reminderCenter.askPermission()
         await refresh()
     }
 
+    /// Settings can still turn them on later.
     func declineReminders() {
-        settings.set(true, forKey: Self.answeredRemindersKey)
+        reminderQuestion.markAnswered()
         offersReminders = false
     }
 

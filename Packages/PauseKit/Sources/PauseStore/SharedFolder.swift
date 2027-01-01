@@ -8,6 +8,9 @@ public enum SharedFolder {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupName) ?? .applicationSupportDirectory
     }
 
+    /// Answers both of them need, such as whether reminders were already offered.
+    public static var settings: UserDefaults { UserDefaults(suiteName: groupName) ?? .standard }
+
     public static var inbox: URL { url.appending(path: "Inbox", directoryHint: .isDirectory) }
     public static var photos: URL { url.appending(path: "Photos", directoryHint: .isDirectory) }
 }

@@ -30,6 +30,11 @@ struct CaptureParserTests {
         #expect(draft == CaptureDraft(title: "Desk lamp", price: .rupees(1_299), link: shop))
     }
 
+    @Test func unclearPriceIsLeftOutOfBoth() {
+        #expect(CaptureParser.draft(texts: ["Gaming laptop ₹1.5 lakh"], links: []) == CaptureDraft(title: "Gaming laptop"))
+        #expect(CaptureParser.draft(texts: ["Shoes ₹499", "Shoes ₹2,799"], links: []).price == nil)
+    }
+
     @Test func keepsModelNumbers() {
         #expect(CaptureParser.draft(texts: ["Sony WH-1000XM5"], links: []).title == "Sony WH-1000XM5")
     }

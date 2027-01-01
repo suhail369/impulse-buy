@@ -8,7 +8,7 @@ public enum CaptureParser {
         let found = texts.flatMap(webLinks(in:))
         return CaptureDraft(
             title: texts.lazy.compactMap(title(in:)).first,
-            price: texts.lazy.compactMap(PriceParser.found(in:)).first,
+            price: PriceParser.found(in: texts.joined(separator: "\n")),
             link: (links + found).first { ["http", "https"].contains($0.scheme?.lowercased()) }
         )
     }

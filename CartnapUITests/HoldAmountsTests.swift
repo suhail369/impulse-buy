@@ -2,11 +2,8 @@ import XCTest
 
 final class HoldAmountsTests: UITestCase {
     private func setAmount(_ name: String, to amount: String) {
-        let field = app.textFields[name]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        let old = (field.value as? String ?? "").count
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old) + amount)
+        type(amount, into: name)
+        assertTappable("Save")
         button("Save").tap()
     }
 
@@ -20,10 +17,7 @@ final class HoldAmountsTests: UITestCase {
         button("I’m tempted").tap()
         assertTappable("Hold it")
         button("Hold it").tap()
-        let price = app.textFields["Price"]
-        XCTAssertTrue(price.waitForExistence(timeout: 5))
-        price.tap()
-        price.typeText("2500")
+        type("2500", into: "Price")
         assertTappable("Hold for 72 hours")
     }
 
@@ -37,5 +31,15 @@ final class HoldAmountsTests: UITestCase {
         button("Settings").tap()
         XCTAssertEqual(app.textFields["72 hours from"].value as? String, "3,000")
         XCTAssertFalse(app.staticTexts["Each amount must be higher than the one before."].exists)
+    }
+
+    func testRemindersCanBeTurnedOnAfterNotNow() {
+        launch("-uitest-seed", "ready")
+        assertTappable("Not now")
+        button("Not now").tap()
+        button("Settings").tap()
+        assertTappable("Turn on reminders")
+        button("Turn on reminders").tap()
+        assertVisible("Reminders are on.")
     }
 }

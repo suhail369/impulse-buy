@@ -33,8 +33,16 @@ public struct InboxImporter: Sendable {
     }
 
     /// Sharing the same product twice keeps the first wait.
+    /// One link can also lead to several things, such as a shop's Instagram page, so two different names are two items.
     private func isAlreadyHeld(_ item: Decision) async throws -> Bool {
         guard item.state == .holding, let key = item.linkKey else { return false }
-        return try await store.holding().contains { $0.id != item.id && $0.linkKey == key }
+        return try await store.holding().contains { held in
+            held.id != item.id && held.linkKey == key && haveSameName(held, item)
+        }
+    }
+
+    private func haveSameName(_ first: Decision, _ second: Decision) -> Bool {
+        let names = [first, second].map { $0.title.trimmingCharacters(in: .whitespacesAndNewlines) }
+        return names.contains("") || names[0].localizedCaseInsensitiveCompare(names[1]) == .orderedSame
     }
 }

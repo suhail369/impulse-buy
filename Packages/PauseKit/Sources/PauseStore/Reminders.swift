@@ -2,12 +2,31 @@ import Foundation
 import PauseCore
 import UserNotifications
 
+public enum ReminderPermission: Sendable {
+    case notAsked, allowed, denied
+}
+
 public protocol ReminderCenter: Sendable {
-    func isAllowed() async -> Bool
+    func permission() async -> ReminderPermission
     func askPermission() async -> Bool
     func pendingIDs() async -> Set<String>
     func add(id: String, title: String, body: String, after: TimeInterval) async throws
     func remove(ids: Set<String>) async
+}
+
+/// "Want a nudge when it's ready?" is asked once. The app and the share button share the answer.
+public struct ReminderQuestion {
+    private static let key = "answeredRemindersQuestion"
+    private let settings: UserDefaults
+
+    public init(settings: UserDefaults) { self.settings = settings }
+
+    public func markAnswered() { settings.set(true, forKey: Self.key) }
+
+    /// True while opening the app would bring the question up.
+    public func isOpen(_ permission: ReminderPermission) -> Bool {
+        permission == .notAsked && !settings.bool(forKey: Self.key)
+    }
 }
 
 /// One private reminder per hold, when its wait ends.
@@ -31,7 +50,7 @@ public struct Reminders: Sendable {
             .prefix(Self.limit)
         let old = await center.pendingIDs().subtracting(soonest.map(\.id.uuidString))
         if !old.isEmpty { await center.remove(ids: old) }
-        guard await center.isAllowed() else { return }
+        guard await center.permission() == .allowed else { return }
         for hold in soonest { _ = await add(hold) }
     }
 
@@ -41,7 +60,7 @@ public struct Reminders: Sendable {
             await center.remove(ids: [hold.id.uuidString])
             return false
         }
-        guard await center.isAllowed() else { return false }
+        guard await center.permission() == .allowed else { return false }
         return await add(hold)
     }
 
@@ -66,14 +85,12 @@ public struct SystemReminderCenter: ReminderCenter {
 
     public init() {}
 
-    public func isAllowed() async -> Bool {
-        let status = await center.notificationSettings().authorizationStatus
-        return status != .denied && status != .notDetermined
-    }
-
-    /// True until the app has shown Apple's permission question.
-    public func hasNeverAsked() async -> Bool {
-        await center.notificationSettings().authorizationStatus == .notDetermined
+    public func permission() async -> ReminderPermission {
+        switch await center.notificationSettings().authorizationStatus {
+        case .notDetermined: .notAsked
+        case .denied: .denied
+        default: .allowed
+        }
     }
 
     public func askPermission() async -> Bool {

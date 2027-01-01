@@ -6,15 +6,29 @@ Newest entry first. Each entry is committed with the work it describes.
 
 **Done**
 - The app runs on the iOS 27.3 simulator: pause, hold, three questions, Today list, deciding, share button, photos, private reminders and your own hold amounts. See [the screens](design/phase-2-screens.png).
-- 107 automatic tests pass: 71 for rules and storage, 11 for the app's logic and 25 that tap through the real screens.
+- 123 automatic tests pass: 82 for rules and storage, 13 for the app's logic and 28 that tap through the real screens.
 - Every screen checked in light, dark and the largest text size. With Reduce Motion on, the goat stays still and only the ring around it fades.
 - The share button saves files instead of writing to the database: [decision 0011](decisions/0011-share-button-writes-files.md).
+- A fresh reviewer read the whole branch: nothing critical, six important findings, all fixed with tests first. Ten minor ones are listed below.
+
+**Fixed after the review**
+- **Prices:** "₹1.5 lakh" was read as ₹1.50 and "EMI from ₹416 p.m." as ₹416, so the biggest purchases got no wait. An unclear price, or two different ones, now counts as no price and waits 24 hours.
+- **Leaving halfway:** answers are now saved half a second after the last change, not only at the end.
+- **Same product twice:** Amazon and Flipkart links are compared by product code. Two different names from one link, such as a shop's Instagram page, stay two items.
+- **Late photos:** a photo that is still loading from iCloud is saved when it arrives, even after the questions.
+- **Reminders:** "Not now" had no way back. Settings now has a Reminders part, which the designs did not have.
+- **Skip it** always closes the screen, even when the phone cannot save.
+
+**Left for later**
+- Before Phase 3 adds anything to an item: one unreadable record hides the whole list.
+- Small: the list says "Nothing on hold" above its own error message and for a moment at every start. Two very quick answers are both saved. Setting the clock back during the questions drops the last answers. Importing can delete a shared file rewritten in the same instant. A shared photo is not shown during the questions. A delivered reminder stays after the item is decided. A missing shared folder gives no message. Buying a shared item again leaves the earlier hold. VoiceOver does not read out "I can’t read that price".
 
 **Learned**
 - A screen can pass its test and still be blank. An empty bottom bar once covered two screens, and the tests only asked whether the text existed. They now tap what they check.
 - Long names were cut off even with room to spare, because a full-height column squeezes its text. Two tests now measure the wrapped text.
 - The simulator has a camera now, but it never delivers a picture. Opening, cancelling and refusing it are tested. Taking a photo is not.
 - If you swipe Cartnap's share sheet away early, Apple's own share sheet stays open behind it. The item is still on hold.
+- The simulator hides its keyboard while a test types and brings it back at the next touch. That moved a button away from the tap and failed one test. The film of the test showed it, and the app was fine.
 
 **Not tested yet**
 - Anything on a real iPhone: real shop apps, the camera, a reminder arriving while the app is closed, airplane mode and launch speed. Steps are in [iPhone checks](iphone-checks.md). Phase 2 is not finished until an item from an online shop and one from a physical store are both on hold there.

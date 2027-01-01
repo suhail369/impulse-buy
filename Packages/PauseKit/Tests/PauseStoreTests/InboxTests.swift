@@ -53,6 +53,30 @@ struct InboxTests {
         #expect(files(in: folder).isEmpty)
     }
 
+    @Test func differentItemsFromOneLinkAreBothKept() async throws {
+        let store = try SwiftDataDecisionStore.open(at: nil)
+        let page = "https://www.instagram.com/someshop"
+        try await store.save(held("Red shoes", link: page))
+        try await inbox.save(held("Blue lamp", link: page, from: 1))
+        #expect(await InboxImporter(inbox: inbox, store: store).run() == 1)
+        try await inbox.save(held(" red SHOES", link: page, from: 2))
+        try await inbox.save(held("", link: page, from: 3))
+        #expect(await InboxImporter(inbox: inbox, store: store).run() == 0)
+        #expect(try await Set(store.holding().map(\.title)) == ["Red shoes", "Blue lamp"])
+    }
+
+    /// Details that load after the share sheet closed can arrive after the answer.
+    @Test func decidedItemNeverGoesBackOnHold() async throws {
+        let store = try SwiftDataDecisionStore.open(at: nil)
+        var item = held("Shoes")
+        item.state = .letGo
+        try await store.save(item)
+        item.state = .holding
+        item.updatedAt = hour(0.1)
+        try await store.save(item)
+        #expect(try await store.all().map(\.state) == [.letGo])
+    }
+
     @Test func droppedDuplicateLeavesNoPhotoBehind() async throws {
         let store = try SwiftDataDecisionStore.open(at: nil)
         try await store.save(held("Shoes", link: "https://shop.in/p/1"))
@@ -114,6 +138,12 @@ struct InboxTests {
         ("https://www.Shop.in/p/1?utm_source=x&size=9&color=red", "shop.in/p/1?color=red&size=9"),
         ("https://shop.in/p/1/", "shop.in/p/1"),
         ("https://shop.in", nil), ("https://shop.in/?gclid=1", nil),
+        ("https://www.amazon.in/Sony-WH/dp/B0ABC12345/ref=sr_1_1?qid=17&sr=8-1&th=1", "amazon.in/dp/B0ABC12345"),
+        ("https://www.amazon.in/gp/product/B0ABC12345?psc=1", "amazon.in/dp/B0ABC12345"),
+        ("https://www.flipkart.com/shoe/p/itm1?pid=SHOE1&lid=L1&otracker=search", "flipkart.com?pid=SHOE1"),
+        ("https://www.instagram.com/p/abc/?igsh=xyz", "instagram.com/p/abc"),
+        ("https://shop.in/p/1/ref=home", "shop.in/p/1"),
+        ("https://shop.in/app#/product/1", "shop.in/app#/product/1"),
     ] as [(String, String?)])
     func linkKeyIgnoresTracking(link: String, key: String?) {
         #expect(held("x", link: link).linkKey == key)

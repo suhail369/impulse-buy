@@ -3,7 +3,7 @@ import PauseStore
 import PauseUI
 import SwiftUI
 
-/// Settings: the prices at which something waits longer.
+/// Settings: the prices at which something waits longer, and reminders.
 struct HoldAmountsView: View {
     private enum Amount: CaseIterable {
         case medium, large, huge
@@ -30,6 +30,7 @@ struct HoldAmountsView: View {
     }
 
     let file: PolicyFile
+    let model: AppModel
 
     @State private var texts: [Amount: String] = [:]
     @State private var problem: Problem?
@@ -55,6 +56,7 @@ struct HoldAmountsView: View {
                 case nil:
                     EmptyView()
                 }
+                RemindersSetting(model: model)
             }
             .keepsFullHeight()
             .padding(.top, 24)
@@ -63,7 +65,11 @@ struct HoldAmountsView: View {
             if editing != nil { PrimaryButton(Text("Save")) { editing = nil }.padding(.vertical, 8) }
         }
         .scrollDismissesKeyboard(.interactively)
-        .onChange(of: editing) { old, _ in if old != nil { save() } }
+        .onChange(of: editing) { old, new in
+            if old != nil { save() }
+            // Commas would end up in the wrong place as digits are added or removed.
+            if let new { texts[new]?.removeAll { $0 == "," } }
+        }
         .onAppear(perform: showSaved)
     }
 
@@ -114,6 +120,38 @@ struct HoldAmountsView: View {
         self.problem = problem
         if problem == .wrongOrder {
             AccessibilityNotification.Announcement(String(localized: "Each amount must be higher than the one before.")).post()
+        }
+    }
+}
+
+/// iOS asks only once. After that, its own Settings are the only place to change the answer.
+private struct RemindersSetting: View {
+    let model: AppModel
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Reminders")
+                .cartnapText(.heading)
+                .accessibilityAddTraits(.isHeader)
+            switch model.reminderPermission {
+            case .notAsked:
+                Text("Get a nudge when something is ready to decide. It never says what the item is.")
+                SecondaryButton(Text("Turn on reminders")) { Task { await model.acceptReminders() } }
+            case .allowed:
+                Text("Reminders are on.")
+                openSettings
+            case .denied:
+                Text("Reminders are off.")
+                openSettings
+            }
+        }
+        .font(.body)
+    }
+
+    private var openSettings: some View {
+        SecondaryButton(Text("Change in iPhone Settings")) {
+            if let settings = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(settings) }
         }
     }
 }

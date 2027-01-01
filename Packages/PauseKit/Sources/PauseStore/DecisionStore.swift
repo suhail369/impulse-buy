@@ -54,12 +54,13 @@ public actor SwiftDataDecisionStore: DecisionStore {
         return SwiftDataDecisionStore(modelContainer: try ModelContainer(for: schema, configurations: configuration))
     }
 
-    /// Ignores a copy that is older than the one already saved.
+    /// Ignores a copy that is older than the one already saved, and never puts a decided item back on hold.
     public func save(_ decision: Decision) throws {
         let id = decision.id
         let existing = try modelContext.fetch(FetchDescriptor<Record>(predicate: #Predicate { $0.id == id })).first
         if let existing {
             guard existing.updatedAt <= decision.updatedAt else { return }
+            if decision.state == .holding, existing.stateRaw != DecisionState.holding.rawValue { return }
             try existing.update(with: decision)
         } else {
             modelContext.insert(try Record(decision))

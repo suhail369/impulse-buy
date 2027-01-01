@@ -14,7 +14,7 @@ actor FakeCenter: ReminderCenter {
     }
 
     func setAllowed(_ value: Bool) { allowed = value }
-    func isAllowed() -> Bool { allowed }
+    func permission() -> ReminderPermission { allowed ? .allowed : .notAsked }
     func askPermission() -> Bool { allowed }
     func pendingIDs() -> Set<String> { Set(requests.keys) }
     func add(id: String, title: String, body: String, after: TimeInterval) {
@@ -35,6 +35,15 @@ struct RemindersTests {
         #expect(await center.requests == [item.id.uuidString: .init(
             title: "Something is ready to decide", body: "Take a look when it suits you.", after: 24 * 3_600
         )])
+    }
+
+    @Test func questionClosesOnceAnswered() {
+        let question = ReminderQuestion(settings: UserDefaults(suiteName: UUID().uuidString)!)
+        #expect(question.isOpen(.notAsked))
+        #expect(!question.isOpen(.allowed))
+        #expect(!question.isOpen(.denied))
+        question.markAnswered()
+        #expect(!question.isOpen(.notAsked))
     }
 
     @Test func syncAddsMissingAndRemovesOld() async {

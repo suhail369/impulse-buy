@@ -43,7 +43,10 @@ struct RootView: View {
             }
             #endif
             .fullScreenCover(item: $capture) { capture in
-                CaptureScreen(capture: capture, pauseSeconds: services.pauseSeconds, samplePhoto: services.samplePhoto) {
+                CaptureScreen(
+                    capture: capture, pauseSeconds: services.pauseSeconds, samplePhoto: services.samplePhoto,
+                    onPhotoSaved: model.refresh
+                ) {
                     self.capture = nil
                     Task { await model.refresh() }
                 }
@@ -70,7 +73,7 @@ struct RootView: View {
                 TodayView(model: model) { capture = model.newCapture() }
             }
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) {
-                HoldAmountsView(file: services.policyFile)
+                HoldAmountsView(file: services.policyFile, model: model)
             }
         }
         .tint(Theme.ink)

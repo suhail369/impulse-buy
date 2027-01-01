@@ -26,6 +26,17 @@ final class PhotoTests: UITestCase {
         finishAndFindPhotoOnToday()
     }
 
+    /// A photo from iCloud can take a while. Finishing before it arrives must not lose it.
+    func testSlowPhotoIsKept() {
+        launch("-uitest-photo", "slow", "-uitest-now", "2027-01-04T08:30:00Z")
+        holdAndAddPhoto()
+        button("Choose a photo").tap()
+        assertVisible("Adding your photo")
+        button("Hold for 24 hours").tap()
+        assertFinished("It’s on hold")
+        XCTAssertTrue(app.staticTexts["Photo, Something I spotted, 24 hours"].waitForExistence(timeout: 15), "The late photo was lost")
+    }
+
     /// Refusing the camera leads straight to Apple's photo picker, and the camera is not offered again.
     func testNoCameraStillWorks() {
         app.resetAuthorizationStatus(for: .camera)

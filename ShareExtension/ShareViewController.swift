@@ -29,7 +29,10 @@ final class ShareViewController: UIViewController {
         view.addSubview(screen.view)
         screen.didMove(toParent: self)
 
-        Task { extras.needsFirstOpen = await reminderCenter.hasNeverAsked() }
+        Task {
+            let permission = await reminderCenter.permission()
+            extras.needsFirstOpen = ReminderQuestion(settings: SharedFolder.settings).isOpen(permission)
+        }
         Task { await readSharedItem() }
     }
 
@@ -43,14 +46,14 @@ final class ShareViewController: UIViewController {
             if let text = await provider.text() { texts.append(text) }
             if photo == nil { photo = await provider.image() }
         }
-        flow.fill(from: CaptureParser.draft(texts: texts, links: links))
+        await flow.fill(from: CaptureParser.draft(texts: texts, links: links))
 
         if let photo, let small = try? await keeper.take(photo), let picture = UIImage(data: small) {
             extras.photo = Image(uiImage: picture)
-            flow.fill(from: CaptureDraft(photoName: PhotoFiles.name(for: flow.decision.id)))
+            await flow.addPhoto(named: PhotoFiles.name(for: flow.decision.id))
         }
         if flow.decision.title.isEmpty, let link = flow.decision.link, let title = await pageTitle(link) {
-            flow.fill(from: CaptureParser.draft(texts: [title], links: []))
+            await flow.fill(from: CaptureParser.draft(texts: [title], links: []))
         }
     }
 

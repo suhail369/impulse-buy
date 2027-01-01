@@ -6,10 +6,13 @@ private actor SpySaver: DecisionSaving {
     struct Broken: Error {}
     private(set) var saved: [Decision] = []
     private var isBroken = false
+    private var delay = Duration.zero
 
     func setBroken(_ value: Bool) { isBroken = value }
+    func setDelay(_ value: Duration) { delay = value }
 
-    func save(_ decision: Decision) throws {
+    func save(_ decision: Decision) async throws {
+        try await Task.sleep(for: delay)
         if isBroken { throw Broken() }
         saved.append(decision)
     }
@@ -143,14 +146,91 @@ private final class Clock: @unchecked Sendable {
         #expect(await saver.saved.map(\.photoName) == ["a.jpg"])
     }
 
-    @Test func lateDetailsFillOnlyTheGaps() {
+    @Test func answersAreSavedBeforeTheQuestionsAreFinished() async {
+        let flow = flow(Clock("2027-01-04 14:00"), title: nil)
+        await flow.hold()
+        flow.decision.title = "Denim jacket"
+        flow.decision.price = .rupees(20_000)
+        await flow.saveProgress()
+        let saved = await saver.saved.last
+        #expect(saved?.title == "Denim jacket")
+        #expect(saved?.holdEndsAt == at("2027-01-11 14:00"))
+        #expect(saved?.state == .holding)
+        #expect(flow.step == .reflect)
+    }
+
+    @Test func progressIsSavedOnlyWhenSomethingChanged() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        flow.decision.title = "Boots"
+        await flow.saveProgress()
+        #expect(await saver.saved.isEmpty, "Nothing is kept before the person chooses")
+        await flow.hold()
+        await flow.saveProgress()
+        #expect(await saver.saved.count == 1)
+    }
+
+    @Test func buttonStillWorksWhileProgressIsSaving() async throws {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.hold()
+        await saver.setDelay(.milliseconds(200))
+        flow.decision.alreadyOwn = "Two pairs"
+        let progress = Task { await flow.saveProgress() }
+        try await Task.sleep(for: .milliseconds(50))
+        flow.decision.wantBefore = 6
+        await flow.finishReflecting()
+        await progress.value
+        #expect(flow.step == .finished)
+        #expect(await saver.saved.last?.wantBefore == 6)
+    }
+
+    @Test func detailsThatArriveAfterTheEndAreSaved() async {
+        let flow = flow(Clock("2027-01-04 14:00"), title: nil)
+        await flow.hold()
+        await flow.finishReflecting()
+        await flow.fill(from: CaptureDraft(title: "Shoes"))
+        await flow.addPhoto(named: "a.jpg")
+        let saved = await saver.saved.last
+        #expect(saved?.title == "Shoes")
+        #expect(saved?.photoName == "a.jpg")
+        #expect(flow.step == .finished)
+    }
+
+    @Test func changedPhotoIsSavedUnderTheSameName() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.hold()
+        await flow.addPhoto(named: "a.jpg")
+        await flow.addPhoto(named: "a.jpg")
+        #expect(await saver.saved.count == 3)
+    }
+
+    @Test func lateDetailsNeverUndoAnAnswer() async {
+        let flow = flow(Clock("2027-01-04 14:00"), title: nil, rupees: 299)
+        await flow.hold()
+        await flow.finishReflecting()
+        await flow.decide(.letGo)
+        await flow.fill(from: CaptureDraft(title: "Phone case"))
+        #expect(await saver.saved.last?.state == .letGo)
+        #expect(await saver.saved.last?.title == "Phone case")
+    }
+
+    @Test func skipWorksEvenWhenNothingCanBeSaved() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await saver.setBroken(true)
+        await flow.hold()
+        #expect(flow.step == .pause)
+        await flow.skip()
+        #expect(flow.step == .finished)
+        #expect(flow.decision.state == .skipped)
+    }
+
+    @Test func lateDetailsFillOnlyTheGaps() async {
         let flow = flow(Clock("2027-01-04 14:00"), title: "My own name")
         let link = URL(string: "https://shop.in/p/1")!
-        flow.fill(from: CaptureDraft(title: "Shop's name", price: .rupees(499), link: link))
+        await flow.fill(from: CaptureDraft(title: "Shop's name", price: .rupees(499), link: link))
         #expect(flow.decision.title == "My own name")
         #expect(flow.decision.price == .rupees(499))
         #expect(flow.decision.link == link)
-        flow.fill(from: CaptureDraft(price: .rupees(1)))
+        await flow.fill(from: CaptureDraft(price: .rupees(1)))
         #expect(flow.decision.price == .rupees(499))
     }
 

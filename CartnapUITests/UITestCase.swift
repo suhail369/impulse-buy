@@ -25,6 +25,19 @@ import XCTest
         assertReachable(app.staticTexts[text].firstMatch, text, seconds, file, line)
     }
 
+    /// Types into a field, replacing what was there. `settle` adds one touch at the very top of the screen:
+    /// the simulator hides its keyboard while a test types and brings it back at the next touch, which would move a button away from that touch.
+    func type(_ text: String, into name: String, settle: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
+        let field = app.textFields[name]
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "There is no field called \(name)", file: file, line: line)
+        field.tap()
+        let old = (field.value as? String ?? "").count
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old) + text)
+        guard settle else { return }
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.005)).tap()
+        _ = app.keyboards.firstMatch.waitForExistence(timeout: 2)
+    }
+
     /// The goat's last word shows, and "Done" really closes it.
     func assertFinished(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
         assertVisible(text, file: file, line: line)

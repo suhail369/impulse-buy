@@ -1,13 +1,6 @@
 import XCTest
 
 final class TodayTests: UITestCase {
-    private func type(_ text: String, into name: String) {
-        let field = app.textFields[name]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        field.typeText(text)
-    }
-
     func testHoldThenSeeIt() {
         launch("-uitest-now", "2027-01-04T08:30:00Z") // 2 pm in India
         assertVisible("Nothing on hold")

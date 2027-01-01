@@ -11,16 +11,6 @@ final class ReflectTests: UITestCase {
         assertVisible("What’s behind it?")
     }
 
-    private func type(_ text: String, into field: String) {
-        let field = app.textFields[field]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        if let old = field.value as? String, !old.isEmpty {
-            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count))
-        }
-        field.typeText(text)
-    }
-
     func testPriceChangesButton() {
         openQuestions()
         assertTappable("Hold for 24 hours")
@@ -52,13 +42,18 @@ final class ReflectTests: UITestCase {
         XCTAssertTrue(answered.firstMatch.waitForExistence(timeout: 5))
     }
 
-    func testFailedSaveIsShown() {
+    func testFailedSaveIsShownAndSkipStillWorks() {
         app.launchArguments = ["-uitest-pause", "0", "-uitest-store", "broken"] + afternoon
         app.launch()
         assertTappable("Hold it")
         button("Hold it").tap()
         assertVisible("That didn’t save. Try again.")
         assertTappable("Hold it")
+
+        // The way out must work even when nothing can be saved.
+        button("Skip it").tap()
+        assertFinished("Gone. I ate the tag.")
+        assertVisible("I can’t open your list. Close Cartnap and open it again.")
     }
 
     func testSmallItemIsDecidedStraightAway() {
