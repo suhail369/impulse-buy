@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "PauseKit",
+    defaultLocalization: "en",
     platforms: [.iOS("26.5"), .macOS("26.0")],
     products: [
         .library(name: "PauseCore", targets: ["PauseCore"]),
@@ -10,7 +11,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "PauseCore"),
-        .target(name: "PauseStore", dependencies: ["PauseCore"]),
+        .target(name: "PauseStore", dependencies: ["PauseCore"], resources: [.process("Resources")]),
         .testTarget(name: "PauseCoreTests", dependencies: ["PauseCore"]),
         .testTarget(name: "PauseStoreTests", dependencies: ["PauseStore", "PauseCore"]),
     ]

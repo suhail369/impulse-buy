@@ -1,0 +1,12 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Something is ready to decide": {
+      "comment": "Reminder title. Never name the item."
+    },
+    "Take a look when it suits you.": {
+      "comment": "Reminder text. Never name the item."
+    }
+  }
+}
