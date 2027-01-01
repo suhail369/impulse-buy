@@ -22,7 +22,7 @@ Do not choose a team inside Xcode's Signing tab. That writes your team ID into a
 | Add a photo that is only in iCloud, then finish straight away | The photo appears in Today a little later | |
 | Share the same Amazon product from two different searches | Today lists it once | |
 | Airplane mode | Adding and holding still work | |
-| First launch, measured in Instruments | First frame in under 400 ms | **Pass,** 1 January 2027. iPhone 13 Pro, iOS 27.3.1, release build: 228 ms the first time, then 304 and 160 ms |
+| First launch, measured in Instruments | First frame in under 400 ms | **Pass,** 1 January 2027. iPhone 13 Pro, iOS 27.3.1, release build: 228 ms the first time, then 304 and 160 ms. With the Learn tab: 166 and 167 ms |
 
 ## Learn tab checks
 

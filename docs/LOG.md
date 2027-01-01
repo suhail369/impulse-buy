@@ -37,8 +37,12 @@ Newest entry first. Each entry is committed with the work it describes.
 **Left out on purpose**
 - A review found medicine for compulsive buying no better than a dummy pill. The article does not mention it, because somebody could stop a medicine they take for another reason.
 
+**On the founder's iPhone**
+- This version is installed over the earlier one and opens in 166 and 167 ms. The target is under 400 ms. A third recording failed because the Mac lost contact with the phone.
+- It stops opening on 8 January 2027, when the free Apple signature ends.
+
 **Not tested yet**
-- Real calls and airplane mode: two new [iPhone checks](iphone-checks.md).
+- Real calls, airplane mode and the other Learn rows in the [iPhone checks](iphone-checks.md).
 
 **Next**
 - The founder reads all 14 articles in the app. The tab is finished only after that.
