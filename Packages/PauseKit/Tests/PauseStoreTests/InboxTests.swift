@@ -53,6 +53,18 @@ struct InboxTests {
         #expect(files(in: folder).isEmpty)
     }
 
+    @Test func droppedDuplicateLeavesNoPhotoBehind() async throws {
+        let store = try SwiftDataDecisionStore.open(at: nil)
+        try await store.save(held("Shoes", link: "https://shop.in/p/1"))
+        var copy = held("Shoes", link: "https://shop.in/p/1", from: 1)
+        copy.photoName = PhotoFiles.name(for: copy.id)
+        try await inbox.save(copy)
+        let photos = PhotoFiles(folder: folder)
+        try Data("photo".utf8).write(to: photos.url(PhotoFiles.name(for: copy.id)))
+        _ = await InboxImporter(inbox: inbox, store: store, photos: photos).run()
+        #expect(!FileManager.default.fileExists(atPath: photos.url(PhotoFiles.name(for: copy.id)).path))
+    }
+
     @Test func differentProductsStaySeparate() async throws {
         let store = try SwiftDataDecisionStore.open(at: nil)
         try await inbox.save(held("One", link: "https://shop.in/item?id=1"))

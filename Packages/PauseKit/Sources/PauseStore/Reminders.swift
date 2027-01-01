@@ -71,6 +71,11 @@ public struct SystemReminderCenter: ReminderCenter {
         return status != .denied && status != .notDetermined
     }
 
+    /// True until the app has shown Apple's permission question.
+    public func hasNeverAsked() async -> Bool {
+        await center.notificationSettings().authorizationStatus == .notDetermined
+    }
+
     public func askPermission() async -> Bool {
         (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }

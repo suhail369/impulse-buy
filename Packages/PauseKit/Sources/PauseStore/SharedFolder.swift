@@ -7,4 +7,7 @@ public enum SharedFolder {
     public static var url: URL {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupName) ?? .applicationSupportDirectory
     }
+
+    public static var inbox: URL { url.appending(path: "Inbox", directoryHint: .isDirectory) }
+    public static var photos: URL { url.appending(path: "Photos", directoryHint: .isDirectory) }
 }

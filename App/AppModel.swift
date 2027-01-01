@@ -16,6 +16,7 @@ final class AppModel {
     private static let answeredRemindersKey = "answeredRemindersQuestion"
 
     private let store: any DecisionStore
+    private let photos: PhotoFiles
     private let importer: InboxImporter
     private let reminderCenter: any ReminderCenter
     private let reminders: Reminders
@@ -23,14 +24,15 @@ final class AppModel {
     private let now: @Sendable () -> Date
 
     init(
-        store: any DecisionStore, inbox: Inbox, reminderCenter: any ReminderCenter, settings: UserDefaults,
+        store: any DecisionStore, inbox: Inbox, photos: PhotoFiles, reminderCenter: any ReminderCenter, settings: UserDefaults,
         now: @escaping @Sendable () -> Date
     ) {
         self.store = store
         self.reminderCenter = reminderCenter
         self.settings = settings
         self.now = now
-        importer = InboxImporter(inbox: inbox, store: store)
+        self.photos = photos
+        importer = InboxImporter(inbox: inbox, store: store, photos: photos)
         reminders = Reminders(center: reminderCenter, now: now)
         checkedAt = now()
     }
@@ -61,7 +63,7 @@ final class AppModel {
         decided.decidedAt = now()
         decided.updatedAt = now()
         do {
-            try await RemindingSaver(saver: store, reminders: reminders).save(decided)
+            try await saver(keeping: PhotoKeeper(saver: store, photos: photos)).save(decided)
             await refresh()
             return true
         } catch {
@@ -70,7 +72,11 @@ final class AppModel {
     }
 
     func newCapture(_ draft: CaptureDraft = CaptureDraft()) -> CaptureFlow {
-        CaptureFlow(draft: draft, policy: .standard, saver: RemindingSaver(saver: store, reminders: reminders), now: now)
+        CaptureFlow(draft: draft, policy: .standard, saver: saver(keeping: PhotoKeeper(saver: store, photos: photos)), now: now)
+    }
+
+    private func saver(keeping photos: PhotoKeeper) -> any DecisionSaving {
+        RemindingSaver(saver: photos, reminders: reminders)
     }
 
     /// Only this brings up Apple's permission question.

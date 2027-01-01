@@ -38,6 +38,14 @@ public final class CaptureFlow {
         )
     }
 
+    /// Adds details that arrive late, such as a shared link's title. Never replaces what is already there.
+    public func fill(from draft: CaptureDraft) {
+        if decision.title.isEmpty { decision.title = draft.title ?? "" }
+        if decision.price == nil { decision.price = draft.price }
+        if decision.link == nil { decision.link = draft.link }
+        if decision.photoName == nil { decision.photoName = draft.photoName }
+    }
+
     /// When the hold would end with the price known so far. Counted from the start of the pause.
     public var plannedEnd: Date {
         policy.holdEnd(for: decision.price, from: decision.createdAt, calendar: calendar)

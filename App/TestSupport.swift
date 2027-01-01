@@ -2,6 +2,7 @@
 import Foundation
 import PauseCore
 import PauseStore
+import SwiftUI
 
 /// Launch arguments such as `-uitest-pause 0` arrive as settings. None of this is in the released app.
 extension AppServices {
@@ -9,7 +10,11 @@ extension AppServices {
         if let kind = arguments.string(forKey: "uitest-store") {
             let memory: (any DecisionStore)? = try? SwiftDataDecisionStore.open(at: nil)
             store = kind == "memory" ? memory ?? UnavailableStore() : UnavailableStore()
-            inbox = Inbox(folder: .temporaryDirectory.appending(path: UUID().uuidString))
+            if arguments.string(forKey: "uitest-inbox") == "shared" {
+                try? FileManager.default.removeItem(at: SharedFolder.inbox) // left over from an earlier test
+            } else {
+                inbox = Inbox(folder: .temporaryDirectory.appending(path: UUID().uuidString))
+            }
             settings = UserDefaults(suiteName: UUID().uuidString) ?? .standard
             reminderCenter = NoReminders()
         }
@@ -20,6 +25,7 @@ extension AppServices {
         }
         if let item = arguments.string(forKey: "uitest-item") { firstDraft = CaptureParser.draft(texts: [item], links: []) }
         firstStep = arguments.string(forKey: "uitest-step")
+        shareSample = arguments.string(forKey: "uitest-share")
         seed = arguments.string(forKey: "uitest-seed")
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
     }
@@ -48,6 +54,31 @@ extension AppServices {
         case "skip": await flow.skip()
         default: break
         }
+    }
+}
+
+/// Shares the same kinds of things shop apps do.
+struct ShareSampleButton: View {
+    let kind: String
+    private let link = URL(string: "https://shop.example/p/1")! // never exists, so its title can never load
+
+    var body: some View {
+        Group {
+            switch kind {
+            case "link": ShareLink("Share sample", item: link)
+            case "photo": ShareLink("Share sample", item: photo, preview: SharePreview(Text(verbatim: "Photo"), image: photo))
+            case "text": ShareLink("Share sample", item: "Running shoes ₹2,799")
+            default: ShareLink("Share sample", item: link, message: Text(verbatim: "Running shoes ₹2,799"))
+            }
+        }
+        .buttonStyle(.borderedProminent)
+    }
+
+    private var photo: Image {
+        Image(uiImage: UIGraphicsImageRenderer(size: CGSize(width: 600, height: 400)).image { context in
+            UIColor.systemTeal.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 600, height: 400))
+        })
     }
 }
 

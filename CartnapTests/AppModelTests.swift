@@ -32,6 +32,7 @@ final class TestClock: @unchecked Sendable {
     private let store: any DecisionStore
     private let inbox: Inbox
     private let center: FakeCenter
+    private let photos = PhotoFiles(folder: .temporaryDirectory.appending(path: "cartnap-photos-\(UUID())"))
     private let model: AppModel
 
     init() throws {
@@ -43,7 +44,7 @@ final class TestClock: @unchecked Sendable {
         inbox = Inbox(folder: .temporaryDirectory.appending(path: "cartnap-\(UUID())"))
         center = FakeCenter(allowed: allowed)
         model = AppModel(
-            store: store, inbox: inbox, reminderCenter: center,
+            store: store, inbox: inbox, photos: photos, reminderCenter: center,
             settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
         )
     }
@@ -85,6 +86,15 @@ final class TestClock: @unchecked Sendable {
         #expect(saved?.decidedAt == clock.now)
     }
 
+    @Test func letGoDeletesPhoto() async throws {
+        var item = held("Jacket", endsIn: -1)
+        let pixel = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")!
+        item.photoName = try photos.save(pixel, id: item.id)
+        try await store.save(item)
+        #expect(await model.decide(item, as: .letGo, wantAfter: nil))
+        #expect(!FileManager.default.fileExists(atPath: photos.url(PhotoFiles.name(for: item.id)).path))
+    }
+
     @Test func holdingSetsReminderStraightAway() async throws {
         let flow = model.newCapture()
         await flow.hold()
@@ -124,7 +134,7 @@ final class TestClock: @unchecked Sendable {
 
     @Test func unreadableStoreSaysSo() async {
         let model = AppModel(
-            store: UnavailableStore(), inbox: inbox, reminderCenter: center,
+            store: UnavailableStore(), inbox: inbox, photos: photos, reminderCenter: center,
             settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
         )
         await model.refresh()

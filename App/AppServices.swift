@@ -6,6 +6,7 @@ import PauseStore
 struct AppServices {
     var store: any DecisionStore
     var inbox: Inbox
+    var photos = PhotoFiles(folder: SharedFolder.photos)
     var reminderCenter: any ReminderCenter = SystemReminderCenter()
     var settings = UserDefaults.standard
     var now: @Sendable () -> Date = { Date() }
@@ -17,12 +18,14 @@ struct AppServices {
     var firstStep: String?
     /// Items to start with: "ready" for one, "full" for four.
     var seed: String?
+    /// What a "Share sample" button shares, so the share button can be tested without a shop app.
+    var shareSample: String?
     #endif
 
     static func live() -> AppServices {
         var services = AppServices(
             store: openStore(at: URL.applicationSupportDirectory.appending(path: "Cartnap.store")),
-            inbox: Inbox(folder: SharedFolder.url.appending(path: "Inbox", directoryHint: .isDirectory))
+            inbox: Inbox(folder: SharedFolder.inbox)
         )
         #if DEBUG
         services.applyTestArguments(.standard)

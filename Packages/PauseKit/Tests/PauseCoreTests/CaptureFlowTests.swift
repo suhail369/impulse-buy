@@ -126,6 +126,17 @@ private final class Clock: @unchecked Sendable {
         #expect(flow(Clock(start), rupees: rupees).plannedWait == wait)
     }
 
+    @Test func lateDetailsFillOnlyTheGaps() {
+        let flow = flow(Clock("2027-01-04 14:00"), title: "My own name")
+        let link = URL(string: "https://shop.in/p/1")!
+        flow.fill(from: CaptureDraft(title: "Shop's name", price: .rupees(499), link: link))
+        #expect(flow.decision.title == "My own name")
+        #expect(flow.decision.price == .rupees(499))
+        #expect(flow.decision.link == link)
+        flow.fill(from: CaptureDraft(price: .rupees(1)))
+        #expect(flow.decision.price == .rupees(499))
+    }
+
     @Test func readyOnlyWhenHeldAndOver() async {
         let flow = flow(Clock("2027-01-04 14:00"), rupees: 1_899)
         await flow.hold()

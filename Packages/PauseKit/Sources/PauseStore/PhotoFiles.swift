@@ -15,25 +15,37 @@ public struct PhotoFiles: Sendable {
         self.folder = folder
     }
 
+    public static func name(for id: UUID) -> String {
+        "\(id.uuidString).jpg"
+    }
+
     /// Returns the file name to keep with the decision.
     public func save(_ data: Data, id: UUID) throws -> String {
+        let name = Self.name(for: id)
+        try write(Self.shrunk(data), as: name)
+        return name
+    }
+
+    /// A small JPEG with nothing but the picture in it.
+    public static func shrunk(_ data: Data) throws -> Data {
         let options = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: Self.longestSide,
+            kCGImageSourceThumbnailMaxPixelSize: longestSide,
         ] as CFDictionary
         let output = NSMutableData()
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let small = CGImageSourceCreateThumbnailAtIndex(source, 0, options),
               let file = CGImageDestinationCreateWithData(output, UTType.jpeg.identifier as CFString, 1, nil)
         else { throw NotAPhoto() }
-        CGImageDestinationAddImage(file, small, [kCGImageDestinationLossyCompressionQuality: Self.quality] as CFDictionary)
+        CGImageDestinationAddImage(file, small, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
         guard CGImageDestinationFinalize(file) else { throw NotAPhoto() }
+        return output as Data
+    }
 
-        let name = "\(id.uuidString).jpg"
+    func write(_ small: Data, as name: String) throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try (output as Data).write(to: url(name), options: .atomic)
-        return name
+        try small.write(to: url(name), options: .atomic)
     }
 
     public func url(_ name: String) -> URL {

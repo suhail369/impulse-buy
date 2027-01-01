@@ -27,8 +27,8 @@ struct RootView: View {
     init(services: AppServices) {
         self.services = services
         let model = AppModel(
-            store: services.store, inbox: services.inbox, reminderCenter: services.reminderCenter,
-            settings: services.settings, now: services.now
+            store: services.store, inbox: services.inbox, photos: services.photos,
+            reminderCenter: services.reminderCenter, settings: services.settings, now: services.now
         )
         _model = State(initialValue: model)
         _capture = State(initialValue: services.startsInCapture ? Capture(flow: model.newCapture(services.firstDraft)) : nil)
@@ -36,6 +36,11 @@ struct RootView: View {
 
     var body: some View {
         TodayView(model: model) { capture = Capture(flow: model.newCapture()) }
+            #if DEBUG
+            .overlay(alignment: .top) {
+                if let sample = services.shareSample { ShareSampleButton(kind: sample) }
+            }
+            #endif
             .fullScreenCover(item: $capture) { capture in
                 CaptureFlowView(flow: capture.flow, pauseSeconds: services.pauseSeconds) {
                     self.capture = nil
