@@ -92,3 +92,19 @@ public struct SystemReminderCenter: ReminderCenter {
         center.removePendingNotificationRequests(withIdentifiers: Array(ids))
     }
 }
+
+/// Saves, then sets or clears the reminder at once. Leaving halfway through the questions still gets a reminder.
+public struct RemindingSaver: DecisionSaving {
+    private let saver: any DecisionSaving
+    private let reminders: Reminders
+
+    public init(saver: any DecisionSaving, reminders: Reminders) {
+        self.saver = saver
+        self.reminders = reminders
+    }
+
+    public func save(_ decision: Decision) async throws {
+        try await saver.save(decision)
+        _ = await reminders.schedule(decision)
+    }
+}

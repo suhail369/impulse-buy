@@ -9,7 +9,7 @@ public enum Trigger: String, Codable, CaseIterable, Sendable {
 }
 
 /// One thing someone wanted, from the first pause to the final answer.
-public struct Decision: Identifiable, Codable, Equatable, Sendable {
+public struct Decision: Identifiable, Codable, Hashable, Sendable {
     public let id: UUID
     public var title: String
     public var price: Money?

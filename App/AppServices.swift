@@ -5,6 +5,9 @@ import PauseStore
 /// What the app is built from. UI tests swap parts of it through launch arguments.
 struct AppServices {
     var store: any DecisionStore
+    var inbox: Inbox
+    var reminderCenter: any ReminderCenter = SystemReminderCenter()
+    var settings = UserDefaults.standard
     var now: @Sendable () -> Date = { Date() }
     var pauseSeconds = 8.0
     var startsInCapture = false
@@ -12,10 +15,15 @@ struct AppServices {
     #if DEBUG
     /// Opens a later step for screenshots: "hold", "reflected" or "skip".
     var firstStep: String?
+    /// Items to start with: "ready" for one, "full" for four.
+    var seed: String?
     #endif
 
     static func live() -> AppServices {
-        var services = AppServices(store: openStore(at: URL.applicationSupportDirectory.appending(path: "Cartnap.store")))
+        var services = AppServices(
+            store: openStore(at: URL.applicationSupportDirectory.appending(path: "Cartnap.store")),
+            inbox: Inbox(folder: SharedFolder.url.appending(path: "Inbox", directoryHint: .isDirectory))
+        )
         #if DEBUG
         services.applyTestArguments(.standard)
         #endif
@@ -28,25 +36,6 @@ struct AppServices {
         }
         return (try? SwiftDataDecisionStore.open(at: file)) ?? UnavailableStore()
     }
-
-    #if DEBUG
-    /// Launch arguments such as `-uitest-pause 0` arrive as settings.
-    private mutating func applyTestArguments(_ arguments: UserDefaults) {
-        switch arguments.string(forKey: "uitest-store") {
-        case "memory": store = Self.openStore(at: nil)
-        case "broken": store = UnavailableStore()
-        default: break
-        }
-        if let seconds = arguments.string(forKey: "uitest-pause").flatMap(Double.init) { pauseSeconds = seconds }
-        if let start = arguments.string(forKey: "uitest-now").flatMap({ try? Date($0, strategy: .iso8601) }) {
-            let launch = Date()
-            now = { start.addingTimeInterval(Date().timeIntervalSince(launch)) }
-        }
-        if let item = arguments.string(forKey: "uitest-item") { firstDraft = CaptureParser.draft(texts: [item], links: []) }
-        if let step = arguments.string(forKey: "uitest-step") { firstStep = step }
-        startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
-    }
-    #endif
 }
 
 /// Used when the saved decisions cannot be opened, so the app says so instead of crashing.

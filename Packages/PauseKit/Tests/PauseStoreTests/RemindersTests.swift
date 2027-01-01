@@ -3,7 +3,7 @@ import PauseCore
 import PauseStore
 import Testing
 
-private actor FakeCenter: ReminderCenter {
+actor FakeCenter: ReminderCenter {
     struct Request: Equatable { var title: String; var body: String; var after: TimeInterval }
     private(set) var requests: [String: Request] = [:]
     private var allowed: Bool

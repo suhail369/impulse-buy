@@ -1,0 +1,134 @@
+import Foundation
+import PauseCore
+import PauseStore
+import Testing
+@testable import Cartnap
+
+actor FakeCenter: ReminderCenter {
+    private(set) var pending: Set<String> = []
+    private(set) var timesAsked = 0
+    private var allowed: Bool
+
+    init(allowed: Bool = true) { self.allowed = allowed }
+
+    func isAllowed() -> Bool { allowed }
+    func askPermission() -> Bool {
+        timesAsked += 1
+        allowed = true
+        return true
+    }
+    func pendingIDs() -> Set<String> { pending }
+    func add(id: String, title: String, body: String, after: TimeInterval) { pending.insert(id) }
+    func remove(ids: Set<String>) { pending.subtract(ids) }
+}
+
+final class TestClock: @unchecked Sendable {
+    var now = Date(timeIntervalSinceReferenceDate: 820_000_000)
+    func hours(_ hours: Double) -> Date { now.addingTimeInterval(hours * 3_600) }
+}
+
+@MainActor struct AppModelTests {
+    private let clock = TestClock()
+    private let store: any DecisionStore
+    private let inbox: Inbox
+    private let center: FakeCenter
+    private let model: AppModel
+
+    init() throws {
+        try self.init(allowed: true)
+    }
+
+    private init(allowed: Bool) throws {
+        store = try SwiftDataDecisionStore.open(at: nil)
+        inbox = Inbox(folder: .temporaryDirectory.appending(path: "cartnap-\(UUID())"))
+        center = FakeCenter(allowed: allowed)
+        model = AppModel(
+            store: store, inbox: inbox, reminderCenter: center,
+            settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
+        )
+    }
+
+    private func held(_ title: String, endsIn hours: Double) -> Decision {
+        Decision(title: title, createdAt: clock.hours(hours - 24), holdEndsAt: clock.hours(hours), updatedAt: clock.now)
+    }
+
+    @Test func refreshImportsThenSplits() async throws {
+        try await inbox.save(held("Jacket", endsIn: 9))
+        try await store.save(held("Shoes", endsIn: -1))
+        await model.refresh()
+        #expect(model.cooling.map(\.title) == ["Jacket"])
+        #expect(model.ready.map(\.title) == ["Shoes"])
+    }
+
+    @Test func itemBecomesReadyWhileOpen() async throws {
+        try await store.save(held("Jacket", endsIn: 9))
+        await model.refresh()
+        #expect(model.ready.isEmpty)
+        clock.now = clock.hours(9)
+        await model.refresh()
+        #expect(model.ready.map(\.title) == ["Jacket"])
+        #expect(model.cooling.isEmpty)
+    }
+
+    @Test func decidingClearsReminder() async throws {
+        let item = held("Jacket", endsIn: 9)
+        try await store.save(item)
+        await model.refresh()
+        #expect(await center.pending == [item.id.uuidString])
+        clock.now = clock.hours(0.1)
+        #expect(await model.decide(item, as: .letGo, wantAfter: 2))
+        #expect(model.ready.isEmpty && model.cooling.isEmpty)
+        #expect(await center.pending.isEmpty)
+        let saved = try await store.all().first
+        #expect(saved?.state == .letGo)
+        #expect(saved?.wantAfter == 2)
+        #expect(saved?.decidedAt == clock.now)
+    }
+
+    @Test func holdingSetsReminderStraightAway() async throws {
+        let flow = model.newCapture()
+        await flow.hold()
+        #expect(await center.pending == [flow.decision.id.uuidString])
+    }
+
+    @Test(arguments: [(4_270, "3 days"), (2_910, "3 days"), (2_880, "48 hours"), (490, "9 hours"), (60, "1 hour"), (20, "Under an hour")])
+    func timeLeftRoundsUp(minutes: Double, text: String) {
+        #expect(AppModel.timeLeft(until: clock.hours(minutes / 60), now: clock.now) == text)
+    }
+
+    @Test func asksAboutRemindersOnceAfterFirstHold() async throws {
+        let model = try AppModelTests(allowed: false)
+        await model.model.refresh()
+        #expect(!model.model.offersReminders)
+        try await model.store.save(model.held("Jacket", endsIn: 9))
+        await model.model.refresh()
+        #expect(model.model.offersReminders)
+        #expect(await model.center.timesAsked == 0)
+
+        model.model.declineReminders()
+        await model.model.refresh()
+        #expect(!model.model.offersReminders)
+        #expect(await model.center.timesAsked == 0)
+    }
+
+    @Test func acceptingRemindersSetsThemForEarlierHolds() async throws {
+        let model = try AppModelTests(allowed: false)
+        let item = model.held("Jacket", endsIn: 9)
+        try await model.store.save(item)
+        await model.model.refresh()
+        await model.model.acceptReminders()
+        #expect(await model.center.timesAsked == 1)
+        #expect(await model.center.pending == [item.id.uuidString])
+        #expect(!model.model.offersReminders)
+    }
+
+    @Test func unreadableStoreSaysSo() async {
+        let model = AppModel(
+            store: UnavailableStore(), inbox: inbox, reminderCenter: center,
+            settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
+        )
+        await model.refresh()
+        #expect(model.loadFailed)
+        #expect(await !model.decide(held("Jacket", endsIn: -1), as: .letGo, wantAfter: nil))
+    }
+}
