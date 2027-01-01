@@ -37,6 +37,15 @@ import XCTest
         XCTAssertTrue(element.isHittable && element.isEnabled, "\(name) cannot be reached", file: file, line: line)
     }
 
+    /// Waits until the element has stopped moving.
+    func waitUntilStill(_ element: XCUIElement) {
+        var last = CGRect.null
+        for _ in 0..<20 where last != element.frame {
+            last = element.frame
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+    }
+
     /// Types into a field, replacing what was there. `settle` adds one touch at the very top of the screen:
     /// the simulator hides its keyboard while a test types and brings it back at the next touch, which would move a button away from that touch.
     func type(_ text: String, into name: String, settle: Bool = true, file: StaticString = #filePath, line: UInt = #line) {

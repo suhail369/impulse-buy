@@ -24,6 +24,14 @@ Do not choose a team inside Xcode's Signing tab. That writes your team ID into a
 | Airplane mode | Adding and holding still work | |
 | First launch, measured in Instruments | First frame in under 400 ms | **Pass,** 1 January 2027. iPhone 13 Pro, iOS 27.3.1, release build: 228 ms the first time, then 304 and 160 ms |
 
+## Learn tab checks
+
+| Check | Passes when | Result |
+|---|---|---|
+| Read an article in airplane mode | The whole article shows | |
+| Tap "Call 14416", then cancel Apple's question | The question names 14416, and cancelling returns you to Cartnap. Nobody is called | |
+| Launch again, measured in Instruments | First frame still in under 400 ms | |
+
 ## What shops hand over
 
 Open a product in each app, then Share > Cartnap. If Cartnap is not listed, tap More and turn it on. Note what it filled in.

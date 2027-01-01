@@ -8,6 +8,7 @@ final class ShareTests: UITestCase {
         button("Share sample").tap()
         let cartnap = app.cells["Cartnap"].firstMatch
         XCTAssertTrue(cartnap.waitForExistence(timeout: 15), "Cartnap is not in the share sheet")
+        waitUntilStill(cartnap) // a tap while the share sheet still grows is lost
         cartnap.tap()
         assertTappable("Skip it", within: 10)
         assertTappable("Hold it", within: 15)

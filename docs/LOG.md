@@ -2,6 +2,35 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 1 January 2027: Learn tab built
+
+**Done**
+- A third tab, Learn, with two hubs and 14 articles: eight on impulse buying, six on OCD. See [the screens](design/learn-app.png).
+- Each article lists its sources, and a link opens in your browser. Every OCD page has a button that calls Tele MANAS, and so does the article on buying that feels out of control.
+- The articles are files inside the app, so they work without internet. Cartnap has no code that records what anyone reads, and it always starts on Today.
+- NUMBERS
+
+**Learned while writing**
+- Thirteen sources could only be read as summaries. The articles label them "(summary)" and say less because of it.
+- 112.gov.in opened as an empty page, so the emergency number cites a government release from 2023. One shop trick list comes from a draft from September 2023, labelled "(draft)", because the final notice only names the tricks.
+- People with OCD can also have compulsive buying, and compulsive buying can bring relief too. The article on telling the two apart says so, and points to a doctor instead of a test.
+- Corrections to [the OCD research](research/07-ocd.md): a third version of the long Tele MANAS number, and who can search the register of psychologists.
+
+**Changed from the design**
+- Long lists now slide under the tab bar. They used to stop at a hard line just above it, in Settings too.
+- All articles say "2 min". The design guessed 3 for most.
+- If the phone cannot start the call, the card says so and gives the number to dial elsewhere.
+
+**Left out on purpose**
+- A review found medicine for compulsive buying no better than a dummy pill. The article does not mention it, because somebody could stop a medicine they take for another reason.
+
+**Not tested yet**
+- Real calls and airplane mode: two new [iPhone checks](iphone-checks.md).
+
+**Next**
+- The founder reads all 14 articles in the app. The tab is finished only after that.
+- Before public launch, a mental health professional reads the OCD articles and the one on buying that feels out of control. Until then those pages say that nobody has.
+
 ## 1 January 2027: Learn tab designed
 
 **Done**
