@@ -25,6 +25,18 @@ import XCTest
         assertReachable(app.staticTexts[text].firstMatch, text, seconds, file, line)
     }
 
+    /// An article in a list. Its label also says how long it takes.
+    func article(_ title: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title + ", ")).firstMatch
+    }
+
+    /// Scrolls down until a tap would reach it.
+    func reach(_ element: XCUIElement, _ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        guard element.waitForExistence(timeout: 5) else { return XCTFail("\(name) does not exist", file: file, line: line) }
+        for _ in 0..<25 where !element.isHittable { app.swipeUp() }
+        assertReachable(element, name, 2, file, line)
+    }
+
     /// Types into a field, replacing what was there. `settle` adds one touch at the very top of the screen:
     /// the simulator hides its keyboard while a test types and brings it back at the next touch, which would move a button away from that touch.
     func type(_ text: String, into name: String, settle: Bool = true, file: StaticString = #filePath, line: UInt = #line) {

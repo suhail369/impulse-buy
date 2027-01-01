@@ -34,7 +34,13 @@ extension AppServices {
         }
         shareSample = arguments.string(forKey: "uitest-share")
         seed = arguments.string(forKey: "uitest-seed")
-        if arguments.string(forKey: "uitest-screen") == "settings" { firstTab = .settings }
+        switch arguments.string(forKey: "uitest-screen") {
+        case "learn": firstTab = .learn
+        case "settings": firstTab = .settings
+        default: break
+        }
+        firstPage = arguments.string(forKey: "uitest-article")
+        if firstPage != nil { firstTab = .learn }
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
     }
 

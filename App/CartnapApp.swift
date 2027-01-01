@@ -14,7 +14,7 @@ struct CartnapApp: App {
 }
 
 enum AppTab {
-    case today, settings
+    case today, learn, settings
 }
 
 struct RootView: View {
@@ -71,6 +71,9 @@ struct RootView: View {
         TabView(selection: $tab) {
             Tab("Today", systemImage: "sun.max", value: AppTab.today) {
                 TodayView(model: model) { capture = model.newCapture() }
+            }
+            Tab("Learn", systemImage: "book", value: AppTab.learn) {
+                LearnView(opening: services.firstPage)
             }
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) {
                 HoldAmountsView(file: services.policyFile, model: model)

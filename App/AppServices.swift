@@ -15,6 +15,8 @@ struct AppServices {
     var startsInCapture = false
     var firstTab = AppTab.today
     var firstDraft = CaptureDraft()
+    /// An article or a hub for the Learn tab to open. Only tests set it.
+    var firstPage: String?
     /// Used by tests in place of Apple's photo picker.
     var samplePhoto: (@Sendable () async throws -> Data?)?
     #if DEBUG
