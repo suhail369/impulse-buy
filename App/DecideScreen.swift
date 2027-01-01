@@ -32,6 +32,7 @@ struct DecideScreen: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .tabBar)
     }
 
     private func decided(as state: DecisionState) -> Decision {

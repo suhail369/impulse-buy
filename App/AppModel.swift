@@ -17,6 +17,7 @@ final class AppModel {
 
     private let store: any DecisionStore
     private let photos: PhotoFiles
+    private let policyFile: PolicyFile
     private let importer: InboxImporter
     private let reminderCenter: any ReminderCenter
     private let reminders: Reminders
@@ -24,14 +25,15 @@ final class AppModel {
     private let now: @Sendable () -> Date
 
     init(
-        store: any DecisionStore, inbox: Inbox, photos: PhotoFiles, reminderCenter: any ReminderCenter, settings: UserDefaults,
-        now: @escaping @Sendable () -> Date
+        store: any DecisionStore, inbox: Inbox, photos: PhotoFiles, policyFile: PolicyFile,
+        reminderCenter: any ReminderCenter, settings: UserDefaults, now: @escaping @Sendable () -> Date
     ) {
         self.store = store
         self.reminderCenter = reminderCenter
         self.settings = settings
         self.now = now
         self.photos = photos
+        self.policyFile = policyFile
         importer = InboxImporter(inbox: inbox, store: store, photos: photos)
         reminders = Reminders(center: reminderCenter, now: now)
         checkedAt = now()
@@ -73,7 +75,8 @@ final class AppModel {
 
     func newCapture(_ draft: CaptureDraft = CaptureDraft()) -> Capture {
         let keeper = PhotoKeeper(saver: store, photos: photos)
-        return Capture(flow: CaptureFlow(draft: draft, policy: .standard, saver: saver(keeping: keeper), now: now), photos: keeper)
+        let flow = CaptureFlow(draft: draft, policy: policyFile.load(), saver: saver(keeping: keeper), now: now)
+        return Capture(flow: flow, photos: keeper)
     }
 
     func photoFile(of decision: Decision) -> URL? {

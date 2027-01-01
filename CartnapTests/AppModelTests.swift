@@ -32,6 +32,7 @@ final class TestClock: @unchecked Sendable {
     private let store: any DecisionStore
     private let inbox: Inbox
     private let center: FakeCenter
+    private let policyFile = PolicyFile(folder: .temporaryDirectory.appending(path: "cartnap-policy-\(UUID())"))
     private let photos = PhotoFiles(folder: .temporaryDirectory.appending(path: "cartnap-photos-\(UUID())"))
     private let model: AppModel
 
@@ -44,7 +45,7 @@ final class TestClock: @unchecked Sendable {
         inbox = Inbox(folder: .temporaryDirectory.appending(path: "cartnap-\(UUID())"))
         center = FakeCenter(allowed: allowed)
         model = AppModel(
-            store: store, inbox: inbox, photos: photos, reminderCenter: center,
+            store: store, inbox: inbox, photos: photos, policyFile: policyFile, reminderCenter: center,
             settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
         )
     }
@@ -134,7 +135,7 @@ final class TestClock: @unchecked Sendable {
 
     @Test func unreadableStoreSaysSo() async {
         let model = AppModel(
-            store: UnavailableStore(), inbox: inbox, photos: photos, reminderCenter: center,
+            store: UnavailableStore(), inbox: inbox, photos: photos, policyFile: policyFile, reminderCenter: center,
             settings: UserDefaults(suiteName: "cartnap-\(UUID())")!, now: { [clock] in clock.now }
         )
         await model.refresh()

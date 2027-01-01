@@ -7,11 +7,13 @@ struct AppServices {
     var store: any DecisionStore
     var inbox: Inbox
     var photos = PhotoFiles(folder: SharedFolder.photos)
+    var policyFile = PolicyFile(folder: SharedFolder.url)
     var reminderCenter: any ReminderCenter = SystemReminderCenter()
     var settings = UserDefaults.standard
     var now: @Sendable () -> Date = { Date() }
     var pauseSeconds = 8.0
     var startsInCapture = false
+    var firstTab = AppTab.today
     var firstDraft = CaptureDraft()
     /// Used by tests in place of Apple's photo picker.
     var samplePhoto: Data?

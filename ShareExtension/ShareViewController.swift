@@ -14,7 +14,7 @@ final class ShareViewController: UIViewController {
     private let reminderCenter = SystemReminderCenter()
     private let keeper = PhotoKeeper(saver: Inbox(folder: SharedFolder.inbox), photos: PhotoFiles(folder: SharedFolder.photos))
     private lazy var flow = CaptureFlow(
-        draft: CaptureDraft(), policy: .standard,
+        draft: CaptureDraft(), policy: PolicyFile(folder: SharedFolder.url).load(),
         saver: RemindingSaver(saver: keeper, reminders: Reminders(center: reminderCenter))
     )
 

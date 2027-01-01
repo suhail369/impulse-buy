@@ -165,7 +165,8 @@ struct NamedField: View {
     }
 }
 
-extension View {
+public extension View {
+    /// The white box around anything you type in.
     func fieldBox(isFocused: Bool) -> some View {
         padding(.horizontal, 16)
             .padding(.vertical, 14)
@@ -214,7 +215,6 @@ public struct ItemCard<Trailing: View>: View {
         .padding(12)
         .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardCorner))
     }
-
 }
 
 /// The item's photo, or a symbol when there is none.

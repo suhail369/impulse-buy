@@ -15,6 +15,7 @@ extension AppServices {
             } else {
                 inbox = Inbox(folder: .temporaryDirectory.appending(path: UUID().uuidString))
             }
+            policyFile = PolicyFile(folder: .temporaryDirectory.appending(path: UUID().uuidString))
             settings = UserDefaults(suiteName: UUID().uuidString) ?? .standard
             reminderCenter = NoReminders()
         }
@@ -28,6 +29,7 @@ extension AppServices {
         if arguments.string(forKey: "uitest-photo") != nil { samplePhoto = ShareSampleButton.photo.pngData() }
         shareSample = arguments.string(forKey: "uitest-share")
         seed = arguments.string(forKey: "uitest-seed")
+        if arguments.string(forKey: "uitest-screen") == "settings" { firstTab = .settings }
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
     }
 
