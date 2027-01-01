@@ -84,3 +84,22 @@ extension URL {
         return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }
 }
+
+extension Decision {
+    private static let trackingNames: Set<String> = ["tag", "ref", "ref_", "gclid", "fbclid", "igshid"]
+
+    /// The same for two links to one product, even when their tracking codes differ.
+    /// Nil when the link is only a shop's front page.
+    public var linkKey: String? {
+        guard let link, let shop = link.shopName,
+              let parts = URLComponents(url: link, resolvingAgainstBaseURL: false) else { return nil }
+        let path = parts.path.hasSuffix("/") ? String(parts.path.dropLast()) : parts.path
+        let query = (parts.queryItems ?? [])
+            .filter { !$0.name.lowercased().hasPrefix("utm_") && !Self.trackingNames.contains($0.name.lowercased()) }
+            .map { "\($0.name)=\($0.value ?? "")" }
+            .sorted()
+            .joined(separator: "&")
+        if path.isEmpty, query.isEmpty { return nil }
+        return shop + path + (query.isEmpty ? "" : "?\(query)")
+    }
+}
