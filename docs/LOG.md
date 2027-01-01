@@ -2,6 +2,15 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 1 January 2027: Cartnap on a real iPhone
+
+**Done**
+- Installed on the founder's iPhone 13 Pro with a free Apple ID. The app, the share button and their shared folder were all accepted.
+- It opens in 228 ms the first time, and 304 and 160 ms after that. The target is under 400 ms. Two more recordings were empty because the phone had locked itself.
+
+**Next**
+- The other [iPhone checks](iphone-checks.md): shops, photos, airplane mode and a reminder. This copy of the app stops opening on 8 January and then needs installing again.
+
 ## 1 January 2027: Phase 2 app built
 
 **Done**
@@ -31,7 +40,7 @@ Newest entry first. Each entry is committed with the work it describes.
 - The simulator hides its keyboard while a test types and brings it back at the next touch. That moved a button away from the tap and failed one test. The film of the test showed it, and the app was fine.
 
 **Not tested yet**
-- Anything on a real iPhone: real shop apps, the camera, a reminder arriving while the app is closed, airplane mode and launch speed. Steps are in [iPhone checks](iphone-checks.md). Phase 2 is not finished until an item from an online shop and one from a physical store are both on hold there.
+- Anything on a real iPhone: real shop apps, the camera, a reminder arriving while the app is closed, and airplane mode. Steps are in [iPhone checks](iphone-checks.md). Phase 2 is not finished until an item from an online shop and one from a physical store are both on hold there.
 - The share test app stays until the shop results are written down.
 
 **Next**
