@@ -22,7 +22,17 @@ Do not choose a team inside Xcode's Signing tab. That writes your team ID into a
 | Add a photo that is only in iCloud, then finish straight away | The photo appears in Today a little later | |
 | Share the same Amazon product from two different searches | Today lists it once | |
 | Airplane mode | Adding and holding still work | |
-| First launch, measured in Instruments | First frame in under 400 ms | **Pass,** 1 January 2027. iPhone 13 Pro, iOS 27.3.1, release build: 228 ms the first time, then 304 and 160 ms |
+| First launch, measured in Instruments | First frame in under 400 ms | **Pass,** 1 January 2027. iPhone 13 Pro, iOS 27.3.1, release build: 228 ms the first time, then 304 and 160 ms. With the Learn tab: 166 and 167 ms |
+
+## Learn tab checks
+
+| Check | Passes when | Result |
+|---|---|---|
+| Read an article in airplane mode | The whole article shows | |
+| Tap "Call 14416", then cancel Apple's question | The question names 14416, and cancelling returns you to Cartnap. Nobody is called. Note whether "The call didn’t start" appears | |
+| Turn on VoiceOver and move to "Call 14416" | It reads five digits, not "fourteen thousand" | |
+| Open an OCD article, go to the home screen, come back after six minutes | Cartnap is on Today | |
+| Launch again, measured in Instruments | First frame still in under 400 ms | |
 
 ## What shops hand over
 

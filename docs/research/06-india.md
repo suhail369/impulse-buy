@@ -14,7 +14,7 @@ Short follow-up research after India was confirmed as the launch market.
 - **Dark patterns are banned.** The Central Consumer Protection Authority's guidelines took effect on 30 November 2023 and cover platforms, advertisers and sellers. Reported as 13 patterns [S]. The summary I read names 12: false urgency, basket sneaking, confirm shaming, forced action, subscription trap, interface interference, bait and switch, drip pricing, disguised advertisement, nagging, trick question, rogue malware. [F] [SCC Online](https://www.scconline.com/blog/post/2023/12/04/ccpa-notifies-guidelines-for-prevention-and-regulation-of-dark-patterns-2023-legal-news/)
 - **Subscriptions.** Apple accepts UPI Autopay, cards and Apple Account balance for subscriptions in India. [F] [Apple](https://support.apple.com/en-in/108110)
 - **Privacy law.** The DPDP Rules were notified on 13 November 2025 ([Digital India](https://www.digitalindia.gov.in/press_release/simplified-compliance-framework-for-start-ups-and-certain-data-fiduciaries-under-dpdp-act-and-rules/)) [F]. Most duties are reported to apply from about 13 May 2027 [S].
-- **Help line.** Tele MANAS, 14416 or 1-800-89-14416, free and open 24 hours. [S] [Ministry of Health](https://pib.gov.in/PressReleasePage.aspx?PRID=1866498)
+- **Help line.** Tele MANAS, 14416, free and open 24 hours. [F] The longer number is disputed: see [research 07](07-ocd.md). [Ministry of Health](https://pib.gov.in/PressReleasePage.aspx?PRID=1866498)
 
 ## What it changes
 

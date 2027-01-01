@@ -2,6 +2,80 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 1 January 2027: Learn tab built
+
+**Done**
+- A third tab, Learn, with two hubs and 14 articles: eight on impulse buying, six on OCD. See [the screens](design/learn-app.png).
+- Each article lists its sources, and a link opens in your browser. Every OCD page has a button that calls Tele MANAS, and so does the article on buying that feels out of control.
+- The articles are files inside the app, so they work without internet. Cartnap has no code that records what anyone reads. It starts on Today, and returns there after five minutes away.
+- 151 automatic tests: 99 for rules, storage and articles, 13 for the app's logic and 39 that tap through the real screens. Checked in light, dark and the largest text size.
+
+**Learned while writing**
+- Thirteen sources could only be read as summaries. The articles label them "(summary)" and say less because of it.
+- 112.gov.in opened as an empty page, so the emergency number cites a government release from 2023. One shop trick list comes from a draft from September 2023, labelled "(draft)", because the final notice only names the tricks.
+- People with OCD can also have compulsive buying, and compulsive buying can bring relief too. The article on telling the two apart says so, and points to a doctor instead of a test.
+- Corrections to [the OCD research](research/07-ocd.md): a third version of the long Tele MANAS number, and who can search the register of psychologists.
+
+**Changed from the design**
+- Long lists in Learn slide under the tab bar. Settings still stops at a hard line just above it.
+- All articles say "2 min". The design guessed 3 for most.
+- If the call does not start, the card says so and gives the number to dial elsewhere.
+- The help card also says "In danger right now? Call 112." The Figma screens do not show that line yet.
+
+**Fixed after a fresh review** (nothing critical)
+- **Self-control:** the first article said it had no clear link with impulse buying. That was half the story: weak on its own, strong once the same review looked at all causes together. The article, the research and both designs are corrected.
+- **Emergencies:** only one page gave 112. Now every page with the help card does, and the article on obsessions separates unwanted thoughts from wanting to hurt yourself.
+- **Coming back:** swiping Cartnap away on an OCD article and returning later showed the article again. After five minutes away it now opens on Today.
+- **A cancelled call** could have been reported as "This phone can’t start the call". The new words are true either way.
+- **Honest evidence:** the pausing study counted only people who stayed six weeks, and one of its authors made the app. The explanation for UPI spending is common, not proven. Both articles now say so.
+- A source whose page offers an OCD quiz was replaced, a sentence too close to the NHS page was rewritten, and a test about dates that could never fail now can.
+
+**Left for later**
+- The test for long titles at the largest text would miss a title cut off after two lines.
+- A reminder tapped within five minutes of leaving an article opens that article, not Today.
+
+**Left out on purpose**
+- A review found medicine for compulsive buying no better than a dummy pill. The article does not mention it, because somebody could stop a medicine they take for another reason.
+
+**On the founder's iPhone**
+- This version is installed over the earlier one and opens in 166 and 167 ms. The target is under 400 ms. A third recording failed because the Mac lost contact with the phone.
+- It stops opening on 8 January 2027, when the free Apple signature ends.
+
+**Not tested yet**
+- Real calls, airplane mode and the other Learn rows in the [iPhone checks](iphone-checks.md).
+
+**Approved**
+- The founder approved all 14 articles on 1 January 2027, after this version was installed on the iPhone.
+
+**Next**
+- The Learn rows in the [iPhone checks](iphone-checks.md).
+- Before public launch, a mental health professional reads the OCD articles and the one on buying that feels out of control. Until then those pages say that nobody has.
+
+## 1 January 2027: Learn tab designed
+
+**Done**
+- [Design](superpowers/specs/2027-01-01-learn-tab-design.md) for a Learn tab with two hubs: eight articles on impulse buying and six on OCD.
+- Five screens on a new Figma page, in light and dark. See [the screens](design/learn-screens.png). Two articles are written in full, one for each hub.
+- [Research on OCD](research/07-ocd.md) from the NHS, NICE, NIMH, OCD Action and the Government of India.
+
+**Decided**
+- OCD stays apart from shopping, and the hub may name therapy and treatment: [decision 0012](decisions/0012-learn-tab-and-ocd-hub.md).
+- Articles are our own and ship inside the app. Cartnap does not record what anyone reads.
+- The later "Learned" tab becomes "Patterns", because "Learn" and "Learned" would be easy to mix up.
+
+**Learned**
+- OCD compulsions bring relief, not pleasure. That makes OCD a different problem from impulse buying, so Cartnap's pause is never offered for it.
+- Reading about a worry again and again can be part of OCD. The hub has no streaks, reminders or "read next".
+- Two official pages give different long numbers for Tele MANAS. Only 14416 is used.
+
+**Approved and planned**
+- The founder approved the screens. The [build plan](superpowers/plans/2027-01-01-learn-tab.md) has six tasks: reading articles, writing both sets, the tab, the article page, and proving it.
+- Checked first: one folder of article files per language loads on Mac and iPhone, and the simulator refuses to dial 14416, so a failed call can be tested.
+
+**Next**
+- The founder reads the plan. Then the app.
+- Before public launch, a mental health professional reads the OCD articles.
+
 ## 1 January 2027: Cartnap on a real iPhone
 
 **Done**

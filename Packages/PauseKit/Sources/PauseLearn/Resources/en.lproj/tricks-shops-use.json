@@ -1,0 +1,72 @@
+{
+  "id": "tricks-shops-use",
+  "hub": "impulse-buying",
+  "order": 3,
+  "title": "Tricks shops use",
+  "lead": "Countdown clocks. “Only 2 left.” “43 people are looking at this.” Very little on a shop’s page is there by accident.",
+  "sections": [
+    {
+      "heading": "How common they are",
+      "parts": [
+        "In 2019, researchers at the University of Michigan checked 200 of the biggest online shops in the US. A site had 19 features on average that can encourage impulse buying. Some are ordinary, such as discounts and product ratings. Others push harder:",
+        [
+          "69% tried to make you feel rushed, for example with a countdown clock",
+          "67% made products look scarce, with low stock warnings or “exclusive” offers",
+          "192 of the 200 pointed to what “other people” bought"
+        ]
+      ]
+    },
+    {
+      "heading": "Do they work?",
+      "parts": [
+        "A 2022 review of 131 studies looked at scarcity. When something seemed hard to get, people were somewhat more likely to say they’d buy it. Saying isn’t the same as buying, but shops don’t keep those signs up for decoration."
+      ]
+    },
+    {
+      "heading": "The ones India has named",
+      "parts": [
+        "In 2023, India issued guidelines against 13 of these tricks and called them dark patterns. Five worth knowing:",
+        [
+          "False urgency: pretending that time or stock is running out",
+          "Basket sneaking: adding extras at checkout without asking you",
+          "Confirm shaming: wording that makes you feel bad for saying no",
+          "Drip pricing: showing the full price only near the end",
+          "Subscription trap: easy to join, painful to leave"
+        ]
+      ]
+    },
+    {
+      "heading": "Not every offer is a trick",
+      "parts": [
+        "Some sales are real, and some shelves do run out. See what happens when you take your time. A fair shop shows you the total and the end date, and lets you think. A pushy one shows you another countdown."
+      ]
+    },
+    {
+      "heading": "What to do when you spot one",
+      "parts": [
+        "Give it its name. Once you’ve thought “that’s false urgency”, the clock looks a bit silly. Falling for one doesn’t make you gullible. A whole team built that page, and you’re one person on a sofa.",
+        "Then test the claim. Come back tomorrow and see whether “last day” has become “last day” again. And before you pay, read the total and every line above it. A surprise “protection plan” didn’t climb in there by itself."
+      ]
+    }
+  ],
+  "tryThis": "Next time you’re on a product page, count the tricks before you look at the price.",
+  "sources": [
+    {
+      "title": "University of Michigan, 2019: tricks on 200 sites",
+      "url": "https://www.si.umich.edu/about-umsi/news/online-retailer-tactics-and-impulse-buying-consumers-welcome-tools-avoid-it"
+    },
+    {
+      "title": "Barton and others, 2022: review of scarcity",
+      "url": "https://pure.bond.edu.au/ws/portalfiles/portal/182976505/Scarcity_tactics_in_marketing.pdf"
+    },
+    {
+      "title": "Government of India, 2023: guidelines on 13 dark patterns",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1983994"
+    },
+    {
+      "title": "Government of India, 2023: what each one means (draft)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1955344"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

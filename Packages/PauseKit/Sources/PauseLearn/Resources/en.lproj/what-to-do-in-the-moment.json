@@ -1,0 +1,61 @@
+{
+  "id": "what-to-do-in-the-moment",
+  "hub": "impulse-buying",
+  "order": 6,
+  "title": "What to do in the moment",
+  "lead": "The want is loud and the checkout is open. You need about two minutes and a couple of good questions.",
+  "sections": [
+    {
+      "heading": "Think about the item",
+      "parts": [
+        "In a 2021 study, 107 people in their twenties went shopping online with a pretend budget and picked a product. One group then answered a few questions: what could replace it, how much did they need it, and what were three reasons to buy it or not? Their urge fell from 5.5 to 3.2 out of 7.",
+        "Another group just waited for two minutes. Their urge hardly moved, from 5.5 to 5.1. There were only about 20 people in each group, so it’s a small study, but the trick costs nothing to try."
+      ]
+    },
+    {
+      "heading": "Go looking for the bad news",
+      "parts": [
+        "A third group read bad reviews and wrote down what might disappoint them. That helped too. Shops are proud of their five-star reviews and put them at the top. Keep scrolling."
+      ]
+    },
+    {
+      "heading": "Make leaving easy",
+      "parts": [
+        "A 2023 study tested an app that steps in when you open social media. Among the 280 people who kept it for all six weeks, about a third of the tries (36%) ended with the social app closed again.",
+        "In a second experiment with 500 people, the thing that helped most was a clear way to back out. A short delay helped as well. A message asking people to think it over didn’t.",
+        "One of the authors made that app, and the study was about social media, so we’re borrowing the lesson with some care. It’s why Cartnap’s pause has a Skip it button and no lecture."
+      ]
+    },
+    {
+      "heading": "Four quick questions",
+      "parts": [
+        "If you remember only one part of this page, make it this one:",
+        [
+          "What could I use instead?",
+          "How much do I need it, from 1 to 7?",
+          "What do the worst reviews say?",
+          "What else could this money do?"
+        ],
+        "You don’t have to answer them well. The point is to look at the item for a moment, not at the offer around it."
+      ]
+    },
+    {
+      "heading": "Then close the shop",
+      "parts": [
+        "Whatever you decide, decide it somewhere else. Most of the people who simply waited carried on shopping while they did. The shop was right there, being helpful. If it’s still a good buy tomorrow, buy it then."
+      ]
+    }
+  ],
+  "tryThis": "On your next want, read three one-star reviews before you look at the photos again.",
+  "sources": [
+    {
+      "title": "Han and others, 2021: thinking about the item",
+      "url": "https://www.bckwon.com/pdf/purchase.pdf"
+    },
+    {
+      "title": "Grüning and others, 2023: pausing before social apps",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974409/"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

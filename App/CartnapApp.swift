@@ -14,7 +14,7 @@ struct CartnapApp: App {
 }
 
 enum AppTab {
-    case today, settings
+    case today, learn, settings
 }
 
 struct RootView: View {
@@ -22,6 +22,9 @@ struct RootView: View {
     @State private var model: AppModel
     @State private var capture: Capture?
     @State private var tab: AppTab
+    @State private var leftAt: ContinuousClock.Instant?
+    /// A new number gives Learn a fresh start, without the pages that were open.
+    @State private var learnVisit = 0
     @Environment(\.scenePhase) private var scenePhase
 
     init(services: AppServices) {
@@ -41,6 +44,7 @@ struct RootView: View {
             .overlay(alignment: .top) {
                 if let sample = services.shareSample { ShareSampleButton(kind: sample) }
             }
+            .modifier(OpenedLinks(isOn: services.showsOpenedLinks))
             #endif
             .fullScreenCover(item: $capture) { capture in
                 CaptureScreen(
@@ -53,6 +57,16 @@ struct RootView: View {
                 #if DEBUG
                 .task { await services.skipAhead(capture.flow) }
                 #endif
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background {
+                    leftAt = .now
+                } else if let leftAt {
+                    self.leftAt = nil
+                    guard leftAt.duration(to: .now) >= services.returnsToTodayAfter else { return }
+                    tab = .today
+                    learnVisit += 1
+                }
             }
             .task(id: scenePhase) {
                 guard scenePhase == .active else { return }
@@ -71,6 +85,9 @@ struct RootView: View {
         TabView(selection: $tab) {
             Tab("Today", systemImage: "sun.max", value: AppTab.today) {
                 TodayView(model: model) { capture = model.newCapture() }
+            }
+            Tab("Learn", systemImage: "book", value: AppTab.learn) {
+                LearnView(opening: services.firstPage).id(learnVisit)
             }
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) {
                 HoldAmountsView(file: services.policyFile, model: model)

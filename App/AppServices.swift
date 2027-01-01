@@ -14,7 +14,11 @@ struct AppServices {
     var pauseSeconds = 8.0
     var startsInCapture = false
     var firstTab = AppTab.today
+    /// Away for this long, Cartnap opens on Today again, so nobody who picks up the phone lands on what was read last.
+    var returnsToTodayAfter = Duration.seconds(300)
     var firstDraft = CaptureDraft()
+    /// An article or a hub for the Learn tab to open. Only tests set it.
+    var firstPage: String?
     /// Used by tests in place of Apple's photo picker.
     var samplePhoto: (@Sendable () async throws -> Data?)?
     #if DEBUG
@@ -24,6 +28,8 @@ struct AppServices {
     var seed: String?
     /// What a "Share sample" button shares, so the share button can be tested without a shop app.
     var shareSample: String?
+    /// Shows which link was opened instead of leaving the app.
+    var showsOpenedLinks = false
     #endif
 
     static func live() -> AppServices {

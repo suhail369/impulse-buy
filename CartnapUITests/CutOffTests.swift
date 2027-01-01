@@ -15,4 +15,17 @@ final class CutOffTests: UITestCase {
         XCTAssertTrue(line.waitForExistence(timeout: 5))
         XCTAssertGreaterThan(line.frame.height, 35)
     }
+
+    func testLongArticleTitleWraps() {
+        launch("-uitest-screen", "learn", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL")
+        reach(button("OCD, 6 articles"), "OCD")
+        button("OCD, 6 articles").tap()
+        reach(button("Call 14416"), "Call 14416")
+        let call = button("Call 14416").frame, screen = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(call.minX, 16)
+        XCTAssertLessThanOrEqual(call.maxX, screen.width - 16)
+        let row = article("What helps: talking therapy and medicine")
+        reach(row, "What helps")
+        XCTAssertGreaterThan(row.frame.height, 180)
+    }
 }

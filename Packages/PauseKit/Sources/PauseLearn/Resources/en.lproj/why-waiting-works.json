@@ -1,0 +1,53 @@
+{
+  "id": "why-waiting-works",
+  "hub": "impulse-buying",
+  "order": 5,
+  "title": "Why waiting works",
+  "lead": "The want feels urgent right now. Give it a day or more, away from the shop, and it usually shrinks.",
+  "sections": [
+    {
+      "heading": "What a wait does",
+      "parts": [
+        "A 2026 study followed 1,180 young shoppers in China who buy clothes in live-stream sales. One group had no wait. The others waited a day, three days or a week.",
+        "Waiting lowered how much people wanted the item and how likely they were to buy it. The longer the wait, the bigger the drop. We have only read the summary of this study, so take it as a good sign, not as proof."
+      ]
+    },
+    {
+      "heading": "Waiting in the shop doesn’t count",
+      "parts": [
+        "A smaller study of 107 people tried a two-minute wait. On its own it did almost nothing, and 64% of the people who just waited kept shopping.",
+        "No surprise. The sale banner is still there, still shouting. In a check of 200 big US shopping sites, 69% used tricks that make you feel rushed, such as countdown clocks. “Ends tonight” is part of the furniture."
+      ]
+    },
+    {
+      "heading": "Use the time well",
+      "parts": [
+        "In the same smaller study, another group spent those two minutes thinking about the item itself. Their urge fell from 5.5 to 3.2 out of 7. So ask yourself:",
+        [
+          "What do I own that already does this?",
+          "What might annoy me about it in a month?",
+          "Why do I want it today?"
+        ]
+      ]
+    },
+    {
+      "heading": "Why bigger prices wait longer",
+      "parts": [
+        "In Cartnap, small buys get a pause. Bigger ones wait 24 hours, 72 hours or 7 days. The waits follow studies like these. Linking them to the price is our own idea, so you can change the amounts in Settings."
+      ]
+    },
+    {
+      "heading": "If you still want it",
+      "parts": [
+        "Then buy it. A wait isn’t a trick to make you say no. It gives you the same choice on a quieter day, without a clock ticking in the corner. If the item still earns its place, you bought it on purpose."
+      ]
+    }
+  ],
+  "tryThis": "Next time you’re tempted, tap Hold it and close the shop. Decide when Cartnap says it’s ready.",
+  "sources": [
+    { "title": "Chae and Meng, 2026: delaying live-stream buys (summary)", "url": "https://globalresearchspace.com/space?star=W7248785223" },
+    { "title": "Han and others, 2021: thinking about the item", "url": "https://www.bckwon.com/pdf/purchase.pdf" },
+    { "title": "University of Michigan, 2019: tricks on 200 sites", "url": "https://www.si.umich.edu/about-umsi/news/online-retailer-tactics-and-impulse-buying-consumers-welcome-tools-avoid-it" }
+  ],
+  "checkedOn": "2027-01-01"
+}

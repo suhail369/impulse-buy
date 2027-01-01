@@ -2,15 +2,22 @@ import SwiftUI
 
 public struct PrimaryButton: View {
     private let title: Text
+    private let symbol: String?
     private let action: () -> Void
 
-    public init(_ title: Text, action: @escaping () -> Void) {
+    public init(_ title: Text, symbol: String? = nil, action: @escaping () -> Void) {
         self.title = title
+        self.symbol = symbol
         self.action = action
     }
 
     public var body: some View {
-        Button(action: action) { title }
+        Button(action: action) {
+            HStack(spacing: 10) {
+                if let symbol { Image(systemName: symbol).accessibilityHidden(true) }
+                title
+            }
+        }
             .buttonStyle(FilledButtonStyle(background: Theme.ink, foreground: Theme.onInk))
     }
 }
@@ -68,8 +75,6 @@ private struct FilledButtonStyle: ButtonStyle {
     }
 }
 
-/// Fills the screen when there is room and scrolls when there is not, such as at the largest text size.
-/// `pinned` always stays visible at the bottom.
 public extension View {
     /// Keeps text from being cut short. A stack that fills the screen shares its height between its parts,
     /// and squeezes text even when there is room to spare. Use it on every part except spacers and the goat.
@@ -78,6 +83,8 @@ public extension View {
     }
 }
 
+/// Fills the screen when there is room and scrolls when there is not, such as at the largest text size.
+/// `pinned` always stays visible at the bottom. Without it, the page scrolls under the tab bar.
 public struct FillingScreen<Content: View, Pinned: View>: View {
     private let background: Color
     private let content: Content
@@ -92,6 +99,19 @@ public struct FillingScreen<Content: View, Pinned: View>: View {
     }
 
     public var body: some View {
+        if Pinned.self == EmptyView.self {
+            page
+        } else {
+            page.safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack(spacing: 0) { pinned }
+                    .padding(.horizontal, 24)
+                    .frame(maxWidth: .infinity)
+                    .background(background)
+            }
+        }
+    }
+
+    private var page: some View {
         GeometryReader { screen in
             ScrollView {
                 content
@@ -100,13 +120,6 @@ public struct FillingScreen<Content: View, Pinned: View>: View {
                     .frame(maxWidth: .infinity, minHeight: screen.size.height, alignment: .top)
             }
             .scrollBounceBehavior(.basedOnSize)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            // The stack gives an empty bar no size. Without it, the background covers the whole screen.
-            VStack(spacing: 0) { pinned }
-                .padding(.horizontal, 24)
-                .frame(maxWidth: .infinity)
-                .background(background)
         }
         .background(background.ignoresSafeArea())
     }

@@ -1,0 +1,86 @@
+{
+  "id": "finding-help-in-india",
+  "hub": "ocd",
+  "order": 6,
+  "title": "Finding help in India",
+  "lead": "You don’t need to be sure that it’s OCD, and you don’t need the right words. One call or one appointment is enough to begin.",
+  "sections": [
+    {
+      "heading": "Call Tele MANAS",
+      "parts": [
+        "Tele MANAS is the Government of India’s mental health line. Dial 14416. It’s free, it’s open day and night, and you can choose your language. It has trained counsellors and mental health specialists, and it can link you to care in person or by video."
+      ]
+    },
+    {
+      "heading": "See a doctor",
+      "parts": [
+        "Your family doctor is a fine place to start. A psychiatrist is a doctor who treats mental health conditions and can prescribe medicine. A clinical psychologist offers talking therapy, such as CBT. Some people see both."
+      ]
+    },
+    {
+      "heading": "A clinic just for OCD",
+      "parts": [
+        "NIMHANS, the national mental health institute in Bengaluru, has one. The government calls it the largest OCD outpatient clinic in the country. In 2022, it saw outpatients every Tuesday. We haven’t been able to confirm that since, so check before you travel."
+      ]
+    },
+    {
+      "heading": "Check who you’re seeing",
+      "parts": [
+        "Clinical psychologists register with the Rehabilitation Council of India. Ask for their registration number, and look it up on the council’s website. You can search by number or by name. It’s a normal thing to ask.",
+        "Ask, too, whether they treat people with OCD, and whether they use exposure and response prevention (ERP). That’s the usual talking therapy for it."
+      ]
+    },
+    {
+      "heading": "What to say first",
+      "parts": [
+        "Any of these will do:",
+        [
+          "“I have thoughts that I can’t get rid of.”",
+          "“I have to check or wash things again and again.”",
+          "“This takes up about two hours of my day.”",
+          "“I’d like to know if this could be OCD.”"
+        ],
+        "If talking is hard, write it down and hand over the note. You can also bring someone you trust."
+      ]
+    },
+    {
+      "heading": "If it’s for someone else",
+      "parts": [
+        "Tell them what you’ve noticed, and that you’re worried about them. Offer to make the call together, or to go along. OCD is a health condition like any other, and there’s nothing to be ashamed of in asking for help."
+      ]
+    },
+    {
+      "heading": "If someone is in danger",
+      "parts": [
+        "If you or somebody else may be in danger right now, don’t wait for an appointment. Call 112, India’s emergency number for police, fire and ambulance."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tele MANAS: official website",
+      "url": "https://telemanas.mohfw.gov.in/home"
+    },
+    {
+      "title": "Government of India, 2022: Tele MANAS",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1866498"
+    },
+    {
+      "title": "Government of India, 2022: the OCD clinic at NIMHANS",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1874960"
+    },
+    {
+      "title": "Rehabilitation Council of India: search the register",
+      "url": "https://rciregistration.nic.in/rehabcouncil/Select_Search.jsp"
+    },
+    {
+      "title": "NHS: overview of OCD",
+      "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/"
+    },
+    {
+      "title": "Government of India, 2023: emergency number 112",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1988282"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

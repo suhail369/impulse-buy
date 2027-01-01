@@ -1,0 +1,68 @@
+{
+  "id": "what-ocd-is-and-isnt",
+  "hub": "ocd",
+  "order": 1,
+  "title": "What OCD is and isn’t",
+  "lead": "OCD is more than liking things neat. It’s a health condition that can take over much of a person’s day, and there is help for it.",
+  "sections": [
+    {
+      "heading": "What it is",
+      "parts": [
+        "OCD stands for obsessive compulsive disorder. A person has unwanted thoughts that keep coming back, called obsessions. Or there are things they feel driven to do again and again, called compulsions. Most people with OCD have both. For example, someone who’s afraid of a break-in may check every window and door several times before they can leave home.",
+        "Compulsions can’t always be seen. Some happen only in the mind, such as counting or silently repeating words."
+      ]
+    },
+    {
+      "heading": "What it isn’t",
+      "parts": [
+        "Liking a tidy desk isn’t OCD. Neither is checking the door twice before a holiday. Everyone double-checks things sometimes, and not every habit or routine is a compulsion.",
+        "It isn’t a quirk or a choice either. Most people with OCD know that what they do doesn’t make sense, and still can’t just stop."
+      ]
+    },
+    {
+      "heading": "Signs that it may be OCD",
+      "parts": [
+        "The National Institute of Mental Health in the US describes what people with OCD have in common. In general, they:",
+        [
+          "can’t control the thoughts or the actions, even when they know it’s too much",
+          "spend more than an hour a day on them",
+          "get no pleasure from the actions, but may feel relief for a while",
+          "have real problems in daily life because of them"
+        ]
+      ]
+    },
+    {
+      "heading": "This list isn’t a test",
+      "parts": [
+        "It can help you decide to talk to somebody. It can’t tell you whether you have OCD. A doctor or a mental health professional can look into that, and they’ll also check that nothing else is causing it."
+      ]
+    },
+    {
+      "heading": "Who gets it",
+      "parts": [
+        "Anyone can. It often starts around puberty or in early adulthood, though it can begin at any age. Nobody knows exactly what causes it. Having it doesn’t mean that you did something wrong."
+      ]
+    },
+    {
+      "heading": "If this sounds familiar",
+      "parts": [
+        "OCD is unlikely to get better on its own. With treatment and support, people can manage it and have a better quality of life. If thoughts or compulsions get in the way of your days, a doctor is a good person to start with."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Institute of Mental Health (US): OCD",
+      "url": "https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over"
+    },
+    {
+      "title": "NHS: overview of OCD",
+      "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/"
+    },
+    {
+      "title": "NHS: symptoms of OCD",
+      "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/symptoms/"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

@@ -20,6 +20,7 @@ extension AppServices {
             reminderCenter = TestReminders()
         }
         if let seconds = arguments.string(forKey: "uitest-pause").flatMap(Double.init) { pauseSeconds = seconds }
+        if let seconds = arguments.string(forKey: "uitest-away").flatMap(Double.init) { returnsToTodayAfter = .seconds(seconds) }
         if let start = arguments.string(forKey: "uitest-now").flatMap({ try? Date($0, strategy: .iso8601) }) {
             let launch = Date()
             now = { start.addingTimeInterval(Date().timeIntervalSince(launch)) }
@@ -34,7 +35,14 @@ extension AppServices {
         }
         shareSample = arguments.string(forKey: "uitest-share")
         seed = arguments.string(forKey: "uitest-seed")
-        if arguments.string(forKey: "uitest-screen") == "settings" { firstTab = .settings }
+        switch arguments.string(forKey: "uitest-screen") {
+        case "learn": firstTab = .learn
+        case "settings": firstTab = .settings
+        default: break
+        }
+        firstPage = arguments.string(forKey: "uitest-article")
+        if firstPage != nil { firstTab = .learn }
+        showsOpenedLinks = arguments.string(forKey: "uitest-links") == "show"
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
     }
 
@@ -61,6 +69,27 @@ extension AppServices {
             await flow.finishReflecting()
         case "skip": await flow.skip()
         default: break
+        }
+    }
+}
+
+/// Shows the last link that was opened, in place of the browser or the Phone app.
+struct OpenedLinks: ViewModifier {
+    let isOn: Bool
+    @State private var opened: URL?
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content
+                .environment(\.openURL, OpenURLAction { link in
+                    opened = link
+                    return .handled
+                })
+                .overlay(alignment: .top) {
+                    if let opened { Text(verbatim: "Opened \(opened.absoluteString)").font(.caption) }
+                }
+        } else {
+            content
         }
     }
 }

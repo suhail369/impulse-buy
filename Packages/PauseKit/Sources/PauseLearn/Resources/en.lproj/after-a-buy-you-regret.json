@@ -1,0 +1,62 @@
+{
+  "id": "after-a-buy-you-regret",
+  "hub": "impulse-buying",
+  "order": 7,
+  "title": "After a buy you regret",
+  "lead": "The parcel is here, and so is the sinking feeling. You can still do something useful with both.",
+  "sections": [
+    {
+      "heading": "First, the practical part",
+      "parts": [
+        "Check the return window now, while it’s still open. Keep the tags on and the box in one piece until you’ve decided. If it’s a subscription, find the date of the next payment and cancel before it. Shops rarely send a reminder for that one."
+      ]
+    },
+    {
+      "heading": "One slip doesn’t have to become three",
+      "parts": [
+        "A 2023 paper looked at setbacks with eating, exercise and saving money. After one slip, people were more likely to have another. The clearest reason was that they trusted themselves less.",
+        "Those studies weren’t about shopping, and we have only read the summary. Still, it’s a good reason to skip the telling-off. Say what happened in one plain sentence, the way you would for a friend: “I was tired, there was a sale, I bought a lamp.”"
+      ]
+    },
+    {
+      "heading": "Make one small plan",
+      "parts": [
+        "A plan works better when it has a trigger in it: “If this happens, then I’ll do that.” A 2024 review of 642 tests found that plans like this help people do what they meant to do.",
+        "For buying, there’s much less to go on. In one lab experiment, students choosing food bought less on impulse when they’d made an if-then plan. Some to borrow:",
+        [
+          "If I see a sale message, then I’ll put the item on hold and close the app.",
+          "If I’m bored at night, then I’ll leave the phone in another room.",
+          "If a friend says “just get it”, then I’ll say I’m sleeping on it."
+        ]
+      ]
+    },
+    {
+      "heading": "Keep the lesson, not the guilt",
+      "parts": [
+        "Ask what set it off: the mood, the place or the offer. That’s the useful part. The rest you can send back with the lamp. Next time you feel the same pull, you may recognise it sooner."
+      ]
+    },
+    {
+      "heading": "If it keeps happening",
+      "parts": [
+        "If regretted buys keep piling up and it worries you, read “When buying feels out of control”. It’s about getting help, and there’s no shame in needing some."
+      ]
+    }
+  ],
+  "tryThis": "Finish this sentence and keep it somewhere you’ll see it: “If ___, then I’ll put it on hold.”",
+  "sources": [
+    {
+      "title": "ten Broeke and Adriaanse, 2023: what one setback does (summary)",
+      "url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3627586"
+    },
+    {
+      "title": "Sheeran and others, 2024: review of 642 tests of if-then plans (summary)",
+      "url": "https://doi.org/10.1080/10463283.2024.2334563"
+    },
+    {
+      "title": "Thürmer and others, 2020: if-then plans and impulse buying (summary)",
+      "url": "https://kops.uni-konstanz.de/handle/123456789/50305"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}
