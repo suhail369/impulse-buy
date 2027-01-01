@@ -55,8 +55,8 @@ struct HoldAmountsView: View {
                 case nil:
                     EmptyView()
                 }
-                Spacer(minLength: 0)
             }
+            .keepsFullHeight()
             .padding(.top, 24)
             .foregroundStyle(Theme.ink)
         } pinned: {

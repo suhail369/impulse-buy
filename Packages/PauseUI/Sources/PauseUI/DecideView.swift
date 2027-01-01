@@ -26,24 +26,27 @@ public struct DecideView: View {
     public var body: some View {
         FillingScreen(background: Theme.page) {
             VStack(spacing: 20) {
-                GoatBadge(.proud)
-                title
-                    .cartnapText(.title)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                ItemCard(decision, photo: photo)
-                    .accessibilityElement(children: .combine)
-                if let wantNow {
-                    VStack(spacing: 12) {
-                        WantScale(label: Text("How much do you want it?", bundle: .module), value: wantNow, earlier: decision.wantBefore)
-                        if let before = decision.wantBefore {
-                            Text("When you held it, you said \(before)", bundle: .module)
-                                .font(.subheadline)
-                                .foregroundStyle(Theme.inkMuted)
-                                .multilineTextAlignment(.center)
+                Group {
+                    GoatBadge(.proud)
+                    title
+                        .cartnapText(.title)
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
+                    ItemCard(decision, photo: photo)
+                        .accessibilityElement(children: .combine)
+                    if let wantNow {
+                        VStack(spacing: 12) {
+                            WantScale(label: Text("How much do you want it?", bundle: .module), value: wantNow, earlier: decision.wantBefore)
+                            if let before = decision.wantBefore {
+                                Text("When you held it, you said \(before)", bundle: .module)
+                                    .font(.subheadline)
+                                    .foregroundStyle(Theme.inkMuted)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
                     }
                 }
+                .keepsFullHeight()
                 Spacer(minLength: 0)
                 VStack(spacing: 12) {
                     if saveFailed { SaveFailedNote() }
@@ -54,6 +57,7 @@ public struct DecideView: View {
                     PrimaryButton(Text("Let it go", bundle: .module)) { onDecide(.letGo) }
                     SecondaryButton(Text("Buy it on purpose", bundle: .module)) { onDecide(.boughtOnPurpose) }
                 }
+                .keepsFullHeight()
             }
             .foregroundStyle(Theme.ink)
         }
@@ -77,15 +81,18 @@ public struct FinishedView: View {
             VStack(spacing: 16) {
                 Spacer(minLength: 0)
                 GoatView(mood).frame(maxWidth: 260)
-                message
-                    .cartnapText(.title)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                if decision.state == .holding {
-                    Text("You decide on \(decision.holdEndsAt.dayAndTime(from: decision.createdAt))", bundle: .module)
+                Group {
+                    message
+                        .cartnapText(.title)
                         .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
+                    if decision.state == .holding {
+                        Text("You decide on \(decision.holdEndsAt.dayAndTime(from: decision.createdAt))", bundle: .module)
+                            .multilineTextAlignment(.center)
+                    }
+                    note?.multilineTextAlignment(.center)
                 }
-                note?.multilineTextAlignment(.center)
+                .keepsFullHeight()
                 Spacer(minLength: 0)
                 PrimaryButton(Text("Done", bundle: .module), action: onClose)
             }

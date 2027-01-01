@@ -70,6 +70,14 @@ private struct FilledButtonStyle: ButtonStyle {
 
 /// Fills the screen when there is room and scrolls when there is not, such as at the largest text size.
 /// `pinned` always stays visible at the bottom.
+public extension View {
+    /// Keeps text from being cut short. A stack that fills the screen shares its height between its parts,
+    /// and squeezes text even when there is room to spare. Use it on every part except spacers and the goat.
+    func keepsFullHeight() -> some View {
+        fixedSize(horizontal: false, vertical: true)
+    }
+}
+
 public struct FillingScreen<Content: View, Pinned: View>: View {
     private let background: Color
     private let content: Content
@@ -89,7 +97,7 @@ public struct FillingScreen<Content: View, Pinned: View>: View {
                 content
                     .padding(.horizontal, 24)
                     .padding(.vertical, 16)
-                    .frame(maxWidth: .infinity, minHeight: screen.size.height)
+                    .frame(maxWidth: .infinity, minHeight: screen.size.height, alignment: .top)
             }
             .scrollBounceBehavior(.basedOnSize)
         }

@@ -204,6 +204,7 @@ You picked cheeky. Guilt after a slip raises relapse risk, so the character is *
 - `Rule`, `IfThenPlan`, `Goal`
 
 **Rules that prevent known failures**
+- Only the app opens the database. The share button leaves one file per item for the app to import ([0011](../../decisions/0011-share-button-writes-files.md)).
 - Monitor extension has a 6 MB memory limit: it reads a small snapshot file, never the database.
 - The shield cannot take text or name the shop, so its button opens our app for reflection.
 - Re-check shields on every launch and show "protection on/off". A system fault never breaks a streak.

@@ -68,10 +68,10 @@ struct ShareSampleButton: View {
     var body: some View {
         Group {
             switch kind {
-            case "link": ShareLink("Share sample", item: link)
-            case "photo": ShareLink("Share sample", item: photo, preview: SharePreview(Text(verbatim: "Photo"), image: photo))
-            case "text": ShareLink("Share sample", item: "Running shoes ₹2,799")
-            default: ShareLink("Share sample", item: link, message: Text(verbatim: "Running shoes ₹2,799"))
+            case "link": ShareLink(Text(verbatim: "Share sample"), item: link)
+            case "photo": ShareLink(Text(verbatim: "Share sample"), item: photo, preview: SharePreview(Text(verbatim: "Photo"), image: photo))
+            case "text": ShareLink(Text(verbatim: "Share sample"), item: "Running shoes ₹2,799")
+            default: ShareLink(Text(verbatim: "Share sample"), item: link, message: Text(verbatim: "Running shoes ₹2,799"))
             }
         }
         .buttonStyle(.borderedProminent)
@@ -79,7 +79,7 @@ struct ShareSampleButton: View {
 
     private var photo: Image { Image(uiImage: Self.photo) }
 
-    static var photo: UIImage {
+    nonisolated static var photo: UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: 600, height: 400)).image { context in
             UIColor.systemTeal.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 600, height: 400))

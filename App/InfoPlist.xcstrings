@@ -1,0 +1,17 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartnap uses the camera only when you take a photo of something you want to hold. Photos stay on your phone."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

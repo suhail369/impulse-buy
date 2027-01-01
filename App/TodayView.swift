@@ -24,8 +24,8 @@ struct TodayView: View {
                             .font(.body)
                             .foregroundStyle(Theme.inkMuted)
                     }
-                    Spacer(minLength: 0)
                 }
+                .keepsFullHeight()
                 .foregroundStyle(Theme.ink)
             } pinned: {
                 PrimaryButton(Text("I’m tempted"), action: onTempted).padding(.vertical, 8)

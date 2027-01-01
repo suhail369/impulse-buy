@@ -1,0 +1,112 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, ready now" : {
+
+    },
+    "%lld cooling off" : {
+
+    },
+    "%lld days" : {
+
+    },
+    "%lld hours" : {
+
+    },
+    "%lld ready to decide" : {
+
+    },
+    "1 hour" : {
+
+    },
+    "7 days above" : {
+
+    },
+    "24 hours from" : {
+
+    },
+    "72 hours from" : {
+
+    },
+    "Changes apply to new items. Anything already on hold keeps its wait." : {
+
+    },
+    "Cooling off" : {
+
+    },
+    "Decide" : {
+
+    },
+    "Each amount must be higher than the one before." : {
+
+    },
+    "How long things wait" : {
+
+    },
+    "I can’t open that photo" : {
+
+    },
+    "I can’t open your list. Close Cartnap and open it again." : {
+
+    },
+    "I’m tempted" : {
+
+    },
+    "Not now" : {
+
+    },
+    "Nothing on hold" : {
+
+    },
+    "Opens your decision" : {
+
+    },
+    "Ready now" : {
+
+    },
+    "Ready to decide" : {
+
+    },
+    "Save" : {
+
+    },
+    "See something you want? Tap I’m tempted, or share it to Cartnap from a shop app." : {
+
+    },
+    "Settings" : {
+
+    },
+    "The reminder never says what the item is." : {
+
+    },
+    "Today" : {
+
+    },
+    "Under an hour" : {
+
+    },
+    "Want a nudge when it’s ready?" : {
+
+    },
+    "Yes, remind me" : {
+
+    },
+    "You waited. Still want it?" : {
+
+    },
+    "Your item is still on hold. Try another photo." : {
+
+    }
+  },
+  "version" : "1.0"
+}

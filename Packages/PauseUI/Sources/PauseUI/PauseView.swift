@@ -17,24 +17,28 @@ public struct PauseView: View {
     public var body: some View {
         FillingScreen(background: Theme.field) {
             VStack(spacing: 0) {
-                if let item { itemChip(item) }
+                if let item { itemChip(item).keepsFullHeight() }
                 BreathingGoat()
                     .frame(maxWidth: textSize.isAccessibilitySize ? 180 : 320)
                     .padding(.vertical, 16)
-                Text("Breathe. The sale can wait.", bundle: .module)
-                    .cartnapText(.display)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text("“Only 2 left!” Sure. Forever.", bundle: .module)
-                    .font(.body)
-                    .multilineTextAlignment(.center)
-                    .padding(.top, 12)
+                Group {
+                    Text("Breathe. The sale can wait.", bundle: .module)
+                        .cartnapText(.display)
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("“Only 2 left!” Sure. Forever.", bundle: .module)
+                        .font(.body)
+                        .multilineTextAlignment(.center)
+                        .padding(.top, 12)
+                }
+                .keepsFullHeight()
                 Spacer(minLength: 24)
                 VStack(spacing: 12) {
                     if flow.saveFailed { SaveFailedNote() }
                     if !textSize.isAccessibilitySize { skipButton }
                     laterButtons
                 }
+                .keepsFullHeight()
             }
             .foregroundStyle(Theme.ink)
         } pinned: {

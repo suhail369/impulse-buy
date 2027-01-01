@@ -1,0 +1,36 @@
+# Checks that need a real iPhone
+
+The simulator cannot answer these. A free Apple ID is enough for all of them.
+
+## Put Cartnap on your iPhone
+
+1. Create the file `Config/Local.xcconfig` with one line: `DEVELOPMENT_TEAM = ` followed by your team ID. Git ignores this file. To find the ID, open Xcode > Settings > Accounts, select your Apple ID and then your personal team.
+2. Open `Cartnap.xcodeproj`, connect your iPhone and choose it at the top of the window.
+3. Press Run. If iOS blocks the app, allow it under Settings > General > VPN & Device Management.
+
+With a free Apple ID the app stops opening after 7 days. Press Run again to renew it. Your items stay.
+
+Do not choose a team inside Xcode's Signing tab. That writes your team ID into a file this public repository tracks.
+
+## Phase 2 checks
+
+| Check | Passes when | Result |
+|---|---|---|
+| Photograph a price tag in a physical store and hold it | It is in Today with its photo | |
+| Hold something, close Cartnap and wait for the reminder | It arrives and names nothing | |
+| Airplane mode | Adding and holding still work | |
+| First launch, measured in Instruments | First frame in under 400 ms | |
+
+## What shops hand over
+
+Open a product in each app, then Share > Cartnap. If Cartnap is not listed, tap More and turn it on. Note what it filled in.
+
+| App | Cartnap listed? | Name right? | Price right? |
+|---|---|---|---|
+| Amazon India | | | |
+| Flipkart | | | |
+| Myntra | | | |
+| Blinkit | | | |
+| Instagram ad or shop post | | | |
+
+When a name or price is wrong, run the [share test app](../spikes/share-test/README.md) on the same product to see the exact text. Each fix gets a test sample with a made-up product name.

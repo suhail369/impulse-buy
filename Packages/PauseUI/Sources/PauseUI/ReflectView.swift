@@ -55,9 +55,9 @@ struct ReflectView: View {
                 question(Text("What’s behind it?", bundle: .module)) {
                     TriggerChips(chosen: $flow.decision.triggers)
                 }
-                Spacer(minLength: 0)
                 if textSize.isAccessibilitySize { finish }
             }
+            .keepsFullHeight()
             .font(.body)
             .foregroundStyle(Theme.ink)
         } pinned: {

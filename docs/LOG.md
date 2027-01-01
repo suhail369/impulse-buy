@@ -2,6 +2,28 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 1 January 2027: Phase 2 app built
+
+**Done**
+- The app runs on the iOS 27.3 simulator: pause, hold, three questions, Today list, deciding, share button, photos, private reminders and your own hold amounts. See [the screens](design/phase-2-screens.png).
+- 107 automatic tests pass: 71 for rules and storage, 11 for the app's logic and 25 that tap through the real screens.
+- Every screen checked in light, dark and the largest text size. With Reduce Motion on, the goat stays still and only the ring around it fades.
+- The share button saves files instead of writing to the database: [decision 0011](decisions/0011-share-button-writes-files.md).
+
+**Learned**
+- A screen can pass its test and still be blank. An empty bottom bar once covered two screens, and the tests only asked whether the text existed. They now tap what they check.
+- Long names were cut off even with room to spare, because a full-height column squeezes its text. Two tests now measure the wrapped text.
+- The simulator has a camera now, but it never delivers a picture. Opening, cancelling and refusing it are tested. Taking a photo is not.
+- If you swipe Cartnap's share sheet away early, Apple's own share sheet stays open behind it. The item is still on hold.
+
+**Not tested yet**
+- Anything on a real iPhone: real shop apps, the camera, a reminder arriving while the app is closed, airplane mode and launch speed. Steps are in [iPhone checks](iphone-checks.md). Phase 2 is not finished until an item from an online shop and one from a physical store are both on hold there.
+- The share test app stays until the shop results are written down.
+
+**Next**
+- Founder runs the iPhone checks. Each shop that hands over an odd name or price gets a fix and a test sample.
+- Then the Phase 3 plan: day count, evening check-in, home screen widget and regret check.
+
 ## 1 January 2027: screens approved, Phase 2 planned
 
 **Done**
