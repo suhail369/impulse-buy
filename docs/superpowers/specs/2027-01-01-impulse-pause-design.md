@@ -227,7 +227,7 @@ You picked cheeky. Guilt after a slip raises relapse risk, so the character is *
 - Export and delete everything from Settings.
 - Optional, non-diagnostic self-check that points to professional help. No streak pressure for anyone who flags. In India it shows Tele MANAS, the government's free 24-hour helpline (14416). Contacts are re-checked before release.
 - India's data protection law (DPDP) reaches its main duties around 13 May 2027. Keeping data on the phone should keep our duties small; get legal confirmation before public launch.
-- Avoid "addiction", "therapy", "treatment" in the app and store listing.
+- Avoid "addiction", "therapy", "treatment" in the app and store listing. The Learn tab has a narrow exception: [decision 0012](../../decisions/0012-learn-tab-and-ocd-hub.md).
 
 ## Ready for public
 

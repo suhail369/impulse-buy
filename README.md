@@ -4,7 +4,7 @@ An iOS app that helps people pause before impulse purchases and other rash decis
 
 > Buy it on purpose, or not at all.
 
-**Status:** the Phase 2 app is built and runs on the iOS simulator. [Checks on a real iPhone](docs/iphone-checks.md) are still to do. It is not in the App Store.
+**Status:** the Phase 2 app is built and runs on the iOS simulator. [Checks on a real iPhone](docs/iphone-checks.md) are still to do. A [Learn tab](docs/superpowers/specs/2027-01-01-learn-tab-design.md) with short articles is designed but not built. It is not in the App Store.
 
 ![Screens of the Phase 2 app](docs/design/phase-2-screens.png)
 
@@ -35,7 +35,7 @@ Tests: `swift test --package-path Packages/PauseKit` for the rules and storage, 
 | `Packages/PauseUI` | Colours, goat and the screens both of them use |
 | [docs/LOG.md](docs/LOG.md) | Dated journal: done, learned, corrected, next |
 | [Design](docs/superpowers/specs/2027-01-01-impulse-pause-design.md) | Product, architecture, phases, risks |
-| [docs/research](docs/research/) | Six research reports with sources and what could not be verified |
+| [docs/research](docs/research/) | Seven research reports with sources and what could not be verified |
 | [docs/decisions](docs/decisions/) | Each decision and its reason |
 | [docs/design](docs/design/) | Pictures of the designs |
 | [spikes](spikes/) | Throwaway technical tests, not part of the app |

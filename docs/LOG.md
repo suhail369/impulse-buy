@@ -2,6 +2,27 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 1 January 2027: Learn tab designed
+
+**Done**
+- [Design](superpowers/specs/2027-01-01-learn-tab-design.md) for a Learn tab with two hubs: eight articles on impulse buying and six on OCD.
+- Five screens on a new Figma page, in light and dark. See [the screens](design/learn-screens.png). Two articles are written in full, one for each hub.
+- [Research on OCD](research/07-ocd.md) from the NHS, NICE, NIMH, OCD Action and the Government of India.
+
+**Decided**
+- OCD stays apart from shopping, and the hub may name therapy and treatment: [decision 0012](decisions/0012-learn-tab-and-ocd-hub.md).
+- Articles are our own and ship inside the app. Cartnap does not record what anyone reads.
+- The later "Learned" tab becomes "Patterns", because "Learn" and "Learned" would be easy to mix up.
+
+**Learned**
+- OCD compulsions bring relief, not pleasure. That makes OCD a different problem from impulse buying, so Cartnap's pause is never offered for it.
+- Reading about a worry again and again can be part of OCD. The hub has no streaks, reminders or "read next".
+- Two official pages give different long numbers for Tele MANAS. Only 14416 is used.
+
+**Next**
+- The founder approves the screens. Then a build plan, then the app.
+- Before public launch, a mental health professional reads the OCD articles.
+
 ## 1 January 2027: Cartnap on a real iPhone
 
 **Done**
