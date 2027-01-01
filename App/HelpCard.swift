@@ -17,18 +17,20 @@ struct HelpCard: View {
             }
             PrimaryButton(Text("Call 14416"), symbol: "phone", action: call)
             if callFailed {
-                Text("This phone can’t start the call. Dial 14416 from any phone.").font(.body.weight(.semibold))
+                Text("The call didn’t start. You can dial 14416 from any phone.").font(.body.weight(.semibold))
             }
+            Text("In danger right now? Call 112.").font(.body.weight(.semibold))
         }
         .padding(20)
         .background(Theme.fieldSoft, in: RoundedRectangle(cornerRadius: Theme.cardCorner))
     }
 
+    /// The words also fit someone who changed their mind: nobody has checked what iOS reports after a tap on Cancel.
     private func call() {
         openURL(Self.line) { started in
             callFailed = !started
             guard !started else { return }
-            AccessibilityNotification.Announcement(String(localized: "This phone can’t start the call. Dial 14416 from any phone.")).post()
+            AccessibilityNotification.Announcement(String(localized: "The call didn’t start. You can dial 14416 from any phone.")).post()
         }
     }
 }

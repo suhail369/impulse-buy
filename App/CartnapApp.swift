@@ -22,6 +22,9 @@ struct RootView: View {
     @State private var model: AppModel
     @State private var capture: Capture?
     @State private var tab: AppTab
+    @State private var leftAt: ContinuousClock.Instant?
+    /// A new number gives Learn a fresh start, without the pages that were open.
+    @State private var learnVisit = 0
     @Environment(\.scenePhase) private var scenePhase
 
     init(services: AppServices) {
@@ -55,6 +58,16 @@ struct RootView: View {
                 .task { await services.skipAhead(capture.flow) }
                 #endif
             }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .background {
+                    leftAt = .now
+                } else if let leftAt {
+                    self.leftAt = nil
+                    guard leftAt.duration(to: .now) >= services.returnsToTodayAfter else { return }
+                    tab = .today
+                    learnVisit += 1
+                }
+            }
             .task(id: scenePhase) {
                 guard scenePhase == .active else { return }
                 #if DEBUG
@@ -74,7 +87,7 @@ struct RootView: View {
                 TodayView(model: model) { capture = model.newCapture() }
             }
             Tab("Learn", systemImage: "book", value: AppTab.learn) {
-                LearnView(opening: services.firstPage)
+                LearnView(opening: services.firstPage).id(learnVisit)
             }
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) {
                 HoldAmountsView(file: services.policyFile, model: model)

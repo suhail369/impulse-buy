@@ -20,6 +20,7 @@ extension AppServices {
             reminderCenter = TestReminders()
         }
         if let seconds = arguments.string(forKey: "uitest-pause").flatMap(Double.init) { pauseSeconds = seconds }
+        if let seconds = arguments.string(forKey: "uitest-away").flatMap(Double.init) { returnsToTodayAfter = .seconds(seconds) }
         if let start = arguments.string(forKey: "uitest-now").flatMap({ try? Date($0, strategy: .iso8601) }) {
             let launch = Date()
             now = { start.addingTimeInterval(Date().timeIntervalSince(launch)) }

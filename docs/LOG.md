@@ -7,8 +7,8 @@ Newest entry first. Each entry is committed with the work it describes.
 **Done**
 - A third tab, Learn, with two hubs and 14 articles: eight on impulse buying, six on OCD. See [the screens](design/learn-app.png).
 - Each article lists its sources, and a link opens in your browser. Every OCD page has a button that calls Tele MANAS, and so does the article on buying that feels out of control.
-- The articles are files inside the app, so they work without internet. Cartnap has no code that records what anyone reads, and it always starts on Today.
-- 149 automatic tests: 99 for rules, storage and articles, 13 for the app's logic and 37 that tap through the real screens. Checked in light, dark and the largest text size.
+- The articles are files inside the app, so they work without internet. Cartnap has no code that records what anyone reads. It starts on Today, and returns there after five minutes away.
+- 151 automatic tests: 99 for rules, storage and articles, 13 for the app's logic and 39 that tap through the real screens. Checked in light, dark and the largest text size.
 
 **Learned while writing**
 - Thirteen sources could only be read as summaries. The articles label them "(summary)" and say less because of it.
@@ -17,9 +17,22 @@ Newest entry first. Each entry is committed with the work it describes.
 - Corrections to [the OCD research](research/07-ocd.md): a third version of the long Tele MANAS number, and who can search the register of psychologists.
 
 **Changed from the design**
-- Long lists now slide under the tab bar. They used to stop at a hard line just above it, in Settings too.
+- Long lists in Learn slide under the tab bar. Settings still stops at a hard line just above it.
 - All articles say "2 min". The design guessed 3 for most.
-- If the phone cannot start the call, the card says so and gives the number to dial elsewhere.
+- If the call does not start, the card says so and gives the number to dial elsewhere.
+- The help card also says "In danger right now? Call 112." The Figma screens do not show that line yet.
+
+**Fixed after a fresh review** (nothing critical)
+- **Self-control:** the first article said it had no clear link with impulse buying. That was half the story: weak on its own, strong once the same review looked at all causes together. The article, the research and both designs are corrected.
+- **Emergencies:** only one page gave 112. Now every page with the help card does, and the article on obsessions separates unwanted thoughts from wanting to hurt yourself.
+- **Coming back:** swiping Cartnap away on an OCD article and returning later showed the article again. After five minutes away it now opens on Today.
+- **A cancelled call** could have been reported as "This phone can’t start the call". The new words are true either way.
+- **Honest evidence:** the pausing study counted only people who stayed six weeks, and one of its authors made the app. The explanation for UPI spending is common, not proven. Both articles now say so.
+- A source whose page offers an OCD quiz was replaced, a sentence too close to the NHS page was rewritten, and a test about dates that could never fail now can.
+
+**Left for later**
+- The test for long titles at the largest text would miss a title cut off after two lines.
+- A reminder tapped within five minutes of leaving an article opens that article, not Today.
 
 **Left out on purpose**
 - A review found medicine for compulsive buying no better than a dummy pill. The article does not mention it, because somebody could stop a medicine they take for another reason.

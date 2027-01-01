@@ -14,6 +14,8 @@ struct AppServices {
     var pauseSeconds = 8.0
     var startsInCapture = false
     var firstTab = AppTab.today
+    /// Away for this long, Cartnap opens on Today again, so nobody who picks up the phone lands on what was read last.
+    var returnsToTodayAfter = Duration.seconds(300)
     var firstDraft = CaptureDraft()
     /// An article or a hub for the Learn tab to open. Only tests set it.
     var firstPage: String?

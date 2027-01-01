@@ -29,7 +29,9 @@ Do not choose a team inside Xcode's Signing tab. That writes your team ID into a
 | Check | Passes when | Result |
 |---|---|---|
 | Read an article in airplane mode | The whole article shows | |
-| Tap "Call 14416", then cancel Apple's question | The question names 14416, and cancelling returns you to Cartnap. Nobody is called | |
+| Tap "Call 14416", then cancel Apple's question | The question names 14416, and cancelling returns you to Cartnap. Nobody is called. Note whether "The call didn’t start" appears | |
+| Turn on VoiceOver and move to "Call 14416" | It reads five digits, not "fourteen thousand" | |
+| Open an OCD article, go to the home screen, come back after six minutes | Cartnap is on Today | |
 | Launch again, measured in Instruments | First frame still in under 400 ms | |
 
 ## What shops hand over

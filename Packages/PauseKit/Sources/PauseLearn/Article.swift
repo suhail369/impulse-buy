@@ -75,7 +75,7 @@ public struct Article: Decodable, Identifiable, Hashable, Sendable {
     public var minutes: Int { (wordCount + 199) / 200 }
 
     /// The same day in every time zone.
-    public var checkedText: String {
-        checkedOn.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: Locale(identifier: "en_GB"), timeZone: .gmt))
-    }
+    public var checkedText: String { checkedOn.formatted(Self.checkedStyle) }
+
+    static let checkedStyle = Date.FormatStyle(date: .long, time: .omitted, locale: Locale(identifier: "en_GB"), timeZone: .gmt)
 }

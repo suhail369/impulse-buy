@@ -1,5 +1,5 @@
 import Foundation
-import PauseLearn
+@testable import PauseLearn
 import Testing
 
 struct LibraryTests {
@@ -38,11 +38,9 @@ struct LibraryTests {
         #expect(try sample(hub: "impulse-buying", more: #""showsHelp": true,"#).showsHelp)
     }
 
-    @Test(arguments: ["America/Los_Angeles", "Asia/Kolkata", "Pacific/Auckland"])
-    func dateIsTheSameEverywhere(zone: String) throws {
-        let before = NSTimeZone.default
-        defer { NSTimeZone.default = before }
-        NSTimeZone.default = try #require(TimeZone(identifier: zone))
+    /// A test cannot move the phone to another country, so it checks that the style ignores the phone's own zone.
+    @Test func dateIsTheSameEverywhere() throws {
+        #expect(Article.checkedStyle.timeZone == .gmt)
         #expect(try sample().checkedText == "1 January 2027")
     }
 

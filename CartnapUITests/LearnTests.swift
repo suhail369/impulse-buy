@@ -52,6 +52,7 @@ final class LearnTests: UITestCase {
             let reminder = id.hasPrefix("when-buying") ? "Cartnap can’t diagnose or treat this, and this article doesn’t replace a doctor." : ocd
             reach(app.staticTexts[reminder], "the doctor reminder in \(id)")
             reach(button("Call 14416"), "Call 14416 in \(id)")
+            reach(app.staticTexts["In danger right now? Call 112."], "the emergency number in \(id)")
             XCTAssertTrue(app.staticTexts["Not yet read by a mental health professional"].exists, id)
         }
     }
@@ -77,7 +78,7 @@ final class LearnTests: UITestCase {
     func testCallThatCannotStartSaysSo() {
         launch("-uitest-article", "ocd")
         button("Call 14416").tap()
-        assertVisible("This phone can’t start the call. Dial 14416 from any phone.")
+        assertVisible("The call didn’t start. You can dial 14416 from any phone.")
     }
 
     /// Nobody who picks up the phone should see what was read last.
@@ -88,6 +89,28 @@ final class LearnTests: UITestCase {
         app.terminate()
         app.launch()
         assertVisible("Nothing on hold")
+    }
+
+    /// Closing an app usually means swiping it away, not ending it.
+    func testTimeAwayReturnsToToday() {
+        launch("-uitest-away", "1")
+        button("Learn").tap()
+        openOCDArticle()
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        app.activate()
+        assertVisible("Nothing on hold")
+        button("Learn").tap()
+        assertTappable(impulseHub)
+    }
+
+    /// A look at a source or a short call does not lose the article.
+    func testShortTimeAwayKeepsTheArticle() {
+        launch("-uitest-screen", "learn")
+        openOCDArticle()
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        assertVisible("How the loop works")
     }
 
     private func openOCDArticle() {

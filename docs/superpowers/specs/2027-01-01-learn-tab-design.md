@@ -45,7 +45,7 @@ About 350 to 600 words each, 2 to 3 minutes. Two are written in full on the Figm
 
 | # | Title | Main point | Sources |
 |---|---|---|---|
-| 1 | Why we buy on impulse | Excitement drives it more than sadness, and it is not weak willpower | Iyer 2020; the two large ego-depletion replications |
+| 1 | Why we buy on impulse | Excitement drives it more than sadness, and willpower is only part of it | Iyer 2020; the two large ego-depletion replications |
 | 2 | Why the buzz fades after delivery | Wanting can feel better than having, for some people more than others | Richins 2013 |
 | 3 | Tricks shops use | Urgency and "only 2 left" are built in, and India bans several of them | Moser 2019, Barton 2022, the 2023 guidelines |
 | 4 | Why UPI makes spending easy | Paying that you barely notice makes it easier to spend a little more | IIIT Delhi, Schomburgk 2024 |
