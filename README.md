@@ -1,10 +1,12 @@
-# impulse-buy
+# Cartnap
 
-Working title. An iOS app that helps people pause before impulse purchases and other rash decisions.
+An iOS app that helps people pause before impulse purchases and other rash decisions.
 
 > Buy it on purpose, or not at all.
 
-**Status:** Phase 1 of 7, design and technical tests. There is no app to run yet.
+**Status:** Phase 1 of 7. Name and look are chosen, and the ten main screens await approval. There is no app to run yet.
+
+![Main screens](docs/design/main-screens.png)
 
 ## How it will work
 
@@ -23,5 +25,7 @@ The app rewards showing up and being honest, not resisting. Data stays on the ph
 | [Design](docs/superpowers/specs/2027-01-01-impulse-pause-design.md) | Product, architecture, phases, risks |
 | [docs/research](docs/research/) | Six research reports with sources and what could not be verified |
 | [docs/decisions](docs/decisions/) | Each decision and its reason |
+| [docs/design](docs/design/) | Pictures of the designs |
+| [spikes](spikes/) | Throwaway technical tests, not part of the app |
 
 This is not medical advice or treatment. In India, Tele MANAS (14416) offers free mental health support 24 hours a day.

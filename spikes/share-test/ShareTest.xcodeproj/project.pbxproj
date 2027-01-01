@@ -1,0 +1,37 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		CA970000000000000000000B = {isa = PBXBuildFile; fileRef = CA9700000000000000000007; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CA970000000000000000000D = {isa = PBXContainerItemProxy; containerPortal = CA9700000000000000000001; proxyType = 1; remoteGlobalIDString = CA9700000000000000000009; remoteInfo = Share; };
+		CA970000000000000000000A = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (CA970000000000000000000B); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		CA9700000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShareTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA9700000000000000000007 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Share.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA9700000000000000000004 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		CA9700000000000000000005 = {isa = PBXFileSystemSynchronizedRootGroup; path = Share; sourceTree = "<group>"; };
+		CA9700000000000000000002 = {isa = PBXGroup; children = (CA9700000000000000000004, CA9700000000000000000005, CA9700000000000000000003); sourceTree = "<group>"; };
+		CA9700000000000000000003 = {isa = PBXGroup; children = (CA9700000000000000000006, CA9700000000000000000007); name = Products; sourceTree = "<group>"; };
+		CA9700000000000000000008 = {isa = PBXNativeTarget; buildConfigurationList = CA9700000000000000000011; buildPhases = (CA9700000000000000000017, CA9700000000000000000018, CA9700000000000000000019, CA970000000000000000000A); buildRules = (); dependencies = (CA970000000000000000000C); fileSystemSynchronizedGroups = (CA9700000000000000000004); name = ShareTest; productName = ShareTest; productReference = CA9700000000000000000006; productType = "com.apple.product-type.application"; };
+		CA9700000000000000000009 = {isa = PBXNativeTarget; buildConfigurationList = CA9700000000000000000014; buildPhases = (CA970000000000000000001A, CA970000000000000000001B, CA970000000000000000001C); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (CA9700000000000000000005); name = Share; productName = Share; productReference = CA9700000000000000000007; productType = "com.apple.product-type.app-extension"; };
+		CA9700000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2730; }; buildConfigurationList = CA970000000000000000000E; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = CA9700000000000000000002; preferredProjectObjectVersion = 77; productRefGroup = CA9700000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (CA9700000000000000000008, CA9700000000000000000009); };
+		CA970000000000000000000C = {isa = PBXTargetDependency; target = CA9700000000000000000009; targetProxy = CA970000000000000000000D; };
+		CA9700000000000000000017 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CA9700000000000000000018 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CA9700000000000000000019 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CA970000000000000000001A = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CA970000000000000000001B = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CA970000000000000000001C = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		CA970000000000000000000F = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.5; MARKETING_VERSION = 1.0; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		CA9700000000000000000010 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 26.5; MARKETING_VERSION = 1.0; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+		CA9700000000000000000012 = {isa = XCBuildConfiguration; buildSettings = { INFOPLIST_KEY_CFBundleDisplayName = "Share test"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = cartnap.spike.sharetest; }; name = Debug; };
+		CA9700000000000000000013 = {isa = XCBuildConfiguration; buildSettings = { INFOPLIST_KEY_CFBundleDisplayName = "Share test"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; PRODUCT_BUNDLE_IDENTIFIER = cartnap.spike.sharetest; }; name = Release; };
+		CA9700000000000000000015 = {isa = XCBuildConfiguration; buildSettings = { INFOPLIST_FILE = "Share-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Share test"; PRODUCT_BUNDLE_IDENTIFIER = cartnap.spike.sharetest.share; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; }; name = Debug; };
+		CA9700000000000000000016 = {isa = XCBuildConfiguration; buildSettings = { INFOPLIST_FILE = "Share-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = "Share test"; PRODUCT_BUNDLE_IDENTIFIER = cartnap.spike.sharetest.share; SKIP_INSTALL = YES; APPLICATION_EXTENSION_API_ONLY = YES; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; }; name = Release; };
+		CA970000000000000000000E = {isa = XCConfigurationList; buildConfigurations = (CA970000000000000000000F, CA9700000000000000000010); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CA9700000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (CA9700000000000000000012, CA9700000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CA9700000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (CA9700000000000000000015, CA9700000000000000000016); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = CA9700000000000000000001;
+}
