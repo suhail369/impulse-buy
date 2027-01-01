@@ -1,0 +1,130 @@
+import Foundation
+import PauseCore
+import Testing
+
+private actor SpySaver: DecisionSaving {
+    struct Broken: Error {}
+    private(set) var saved: [Decision] = []
+    private var isBroken = false
+
+    func setBroken(_ value: Bool) { isBroken = value }
+
+    func save(_ decision: Decision) throws {
+        if isBroken { throw Broken() }
+        saved.append(decision)
+    }
+}
+
+private final class Clock: @unchecked Sendable {
+    var now: Date
+    init(_ text: String) { now = at(text) }
+}
+
+@MainActor struct CaptureFlowTests {
+    private let saver = SpySaver()
+
+    private func flow(_ clock: Clock, title: String? = "Shoes", rupees: Int? = nil, link: URL? = nil) -> CaptureFlow {
+        CaptureFlow(
+            draft: CaptureDraft(title: title, price: rupees.map(Money.rupees), link: link),
+            policy: .standard, saver: saver, now: { clock.now }, calendar: india
+        )
+    }
+
+    @Test func skipSavesAndFinishes() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.skip()
+        #expect(await saver.saved.map(\.state) == [.skipped])
+        #expect(flow.step == .finished)
+    }
+
+    @Test func holdSavesBeforeQuestions() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.hold()
+        #expect(await saver.saved.map(\.state) == [.holding])
+        #expect(flow.step == .reflect)
+    }
+
+    @Test func leavingAfterHoldKeepsWait() async {
+        let flow = flow(Clock("2027-01-04 14:00"), rupees: 4_999)
+        await flow.hold()
+        #expect(await saver.saved.last?.holdEndsAt == at("2027-01-07 14:00"))
+    }
+
+    @Test func priceAddedLaterCountsFromStart() async {
+        let clock = Clock("2027-01-04 14:00")
+        let flow = flow(clock)
+        await flow.hold()
+        clock.now = at("2027-01-04 14:05")
+        flow.decision.price = .rupees(4_999)
+        #expect(flow.plannedEnd == at("2027-01-07 14:00"))
+        await flow.finishReflecting()
+        let saved = await saver.saved.last
+        #expect(saved?.holdEndsAt == at("2027-01-07 14:00"))
+        #expect(saved?.updatedAt == clock.now)
+        #expect(flow.step == .finished)
+    }
+
+    @Test func smallByDayDecidesNow() async {
+        let clock = Clock("2027-01-04 14:00")
+        let flow = flow(clock, rupees: 299)
+        await flow.hold()
+        await flow.finishReflecting()
+        #expect(flow.step == .decideNow)
+        clock.now = at("2027-01-04 14:02")
+        await flow.decide(.letGo)
+        let saved = await saver.saved.last
+        #expect(saved?.state == .letGo)
+        #expect(saved?.decidedAt == clock.now)
+        #expect(flow.step == .finished)
+    }
+
+    @Test func smallAtNightWaits() async {
+        let flow = flow(Clock("2027-01-04 23:30"), rupees: 299)
+        await flow.hold()
+        await flow.finishReflecting()
+        #expect(flow.step == .finished)
+        #expect(await saver.saved.last?.holdEndsAt == at("2027-01-05 09:00"))
+    }
+
+    @Test func buyAnywayIsRecorded() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await flow.buyAnyway()
+        #expect(await saver.saved.map(\.state) == [.boughtAnyway])
+        #expect(flow.step == .finished)
+    }
+
+    @Test func failedSaveStaysPut() async {
+        let flow = flow(Clock("2027-01-04 14:00"))
+        await saver.setBroken(true)
+        await flow.hold()
+        #expect(flow.saveFailed)
+        #expect(flow.step == .pause)
+
+        let id = flow.decision.id
+        await saver.setBroken(false)
+        await flow.hold()
+        #expect(!flow.saveFailed)
+        #expect(await saver.saved.map(\.id) == [id])
+        #expect(flow.step == .reflect)
+    }
+
+    @Test(arguments: [
+        (nil, "https://www.amazon.in/dp/B0X", "amazon.in"),
+        ("  ", nil, "Something I spotted"),
+        ("Shoes", "https://shop.in/p/1", "Shoes"),
+    ] as [(String?, String?, String)])
+    func neverBlankTitle(title: String?, link: String?, shown: String) {
+        let flow = flow(Clock("2027-01-04 14:00"), title: title, link: link.flatMap(URL.init(string:)))
+        #expect(flow.decision.displayTitle == shown)
+    }
+
+    @Test func readyOnlyWhenHeldAndOver() async {
+        let flow = flow(Clock("2027-01-04 14:00"), rupees: 1_899)
+        await flow.hold()
+        var held = flow.decision
+        #expect(!held.isReady(at: at("2027-01-05 13:59")))
+        #expect(held.isReady(at: at("2027-01-05 14:00")))
+        held.state = .letGo
+        #expect(!held.isReady(at: at("2027-01-05 14:00")))
+    }
+}

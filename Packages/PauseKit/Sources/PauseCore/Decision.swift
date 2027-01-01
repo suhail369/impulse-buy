@@ -1,0 +1,86 @@
+import Foundation
+
+public enum DecisionState: String, Codable, Sendable {
+    case holding, skipped, letGo, boughtOnPurpose, boughtAnyway
+}
+
+public enum Trigger: String, Codable, CaseIterable, Sendable {
+    case excited, bored, stressed, bigSale, newHobby
+}
+
+/// One thing someone wanted, from the first pause to the final answer.
+public struct Decision: Identifiable, Codable, Equatable, Sendable {
+    public let id: UUID
+    public var title: String
+    public var price: Money?
+    public var link: URL?
+    public var photoName: String?
+    public var createdAt: Date
+    public var holdEndsAt: Date
+    public var state: DecisionState
+    public var alreadyOwn: String
+    public var wantBefore: Int?
+    public var wantAfter: Int?
+    public var triggers: Set<Trigger>
+    public var decidedAt: Date?
+    public var updatedAt: Date
+
+    public init(
+        id: UUID = UUID(), title: String = "", price: Money? = nil, link: URL? = nil, photoName: String? = nil,
+        createdAt: Date, holdEndsAt: Date, state: DecisionState = .holding, alreadyOwn: String = "",
+        wantBefore: Int? = nil, wantAfter: Int? = nil, triggers: Set<Trigger> = [], decidedAt: Date? = nil,
+        updatedAt: Date
+    ) {
+        self.id = id
+        self.title = title
+        self.price = price
+        self.link = link
+        self.photoName = photoName
+        self.createdAt = createdAt
+        self.holdEndsAt = holdEndsAt
+        self.state = state
+        self.alreadyOwn = alreadyOwn
+        self.wantBefore = wantBefore
+        self.wantAfter = wantAfter
+        self.triggers = triggers
+        self.decidedAt = decidedAt
+        self.updatedAt = updatedAt
+    }
+
+    public func isReady(at now: Date) -> Bool {
+        state == .holding && holdEndsAt <= now
+    }
+
+    public var displayTitle: String {
+        let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !name.isEmpty { return name }
+        return link?.shopName ?? "Something I spotted"
+    }
+}
+
+/// What is known about an item before the pause starts.
+public struct CaptureDraft: Equatable, Sendable {
+    public var title: String?
+    public var price: Money?
+    public var link: URL?
+    public var photoName: String?
+
+    public init(title: String? = nil, price: Money? = nil, link: URL? = nil, photoName: String? = nil) {
+        self.title = title
+        self.price = price
+        self.link = link
+        self.photoName = photoName
+    }
+}
+
+public protocol DecisionSaving: Sendable {
+    func save(_ decision: Decision) async throws
+}
+
+extension URL {
+    /// The site's host without "www.", such as "amazon.in".
+    var shopName: String? {
+        guard let host = host()?.lowercased(), !host.isEmpty else { return nil }
+        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+    }
+}
