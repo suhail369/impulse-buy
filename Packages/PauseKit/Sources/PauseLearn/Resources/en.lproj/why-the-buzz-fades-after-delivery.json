@@ -1,0 +1,57 @@
+{
+  "id": "why-the-buzz-fades-after-delivery",
+  "hub": "impulse-buying",
+  "order": 2,
+  "title": "Why the buzz fades after delivery",
+  "lead": "Wanting something can feel better than owning it. For some people, the best part is over before the parcel arrives.",
+  "sections": [
+    {
+      "heading": "The high point can come early",
+      "parts": [
+        "A 2013 paper looked at how people feel before and after they buy something. It included three studies, and one of them followed the same people over time.",
+        "Some people strongly believe that buying things will make them happier. They felt a lift while they looked forward to the purchase. Once they had it, the good feeling dropped.",
+        "Other people didn’t show that pattern. So this isn’t a law of nature. It’s one line of research, and we have only read its summary."
+      ]
+    },
+    {
+      "heading": "Why it drops",
+      "parts": [
+        "The paper’s explanation is about expectations. Those buyers hoped the thing would change their life in a big way. A good jacket is a good jacket. It makes a poor life coach.",
+        "That doesn’t mean the thing was bad, or that you were silly to want it. The daydream was simply better than any jacket could be.",
+        "It also suggests that, for them, looking forward to something may simply feel nicer than having it."
+      ]
+    },
+    {
+      "heading": "Shops sell you the first half",
+      "parts": [
+        "Look at how a product page is written. It shows who you’ll be with the tent, the blender or the running shoes, usually at sunrise. Nobody photographs the blender in the cupboard in March."
+      ]
+    },
+    {
+      "heading": "Picture an ordinary Tuesday",
+      "parts": [
+        "Skip past delivery day. Imagine a plain Tuesday a month later, and ask:",
+        [
+          "Where is it, and when did I last use it?",
+          "What has it really changed?",
+          "Would I pay full price for it again?"
+        ],
+        "If the answers still sound good, that’s a point in its favour."
+      ]
+    },
+    {
+      "heading": "Enjoy the wanting, for free",
+      "parts": [
+        "If looking forward is the best part, you can have that without paying. Put the item on hold and let the wait do its work. Some things still shine a week later. Others go quiet, and it cost you nothing to find out."
+      ]
+    }
+  ],
+  "tryThis": "Pick something you bought in the last three months. From 1 to 7, how excited were you before it came? And how much do you enjoy it today?",
+  "sources": [
+    {
+      "title": "Richins, 2013: when wanting is better than having (summary)",
+      "url": "https://ideas.repec.org/a/oup/jconrs/doi10.1086-669256.html"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

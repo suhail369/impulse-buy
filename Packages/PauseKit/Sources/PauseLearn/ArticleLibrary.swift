@@ -3,9 +3,8 @@ import Foundation
 /// The articles that ship with the app. One damaged file never hides the others.
 public struct ArticleLibrary: Sendable {
     /// Read the first time somebody asks for it, so opening the app does not wait for it.
-    public static let builtIn = ArticleLibrary(
-        files: Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
-    )
+    public static let builtIn = ArticleLibrary(files: builtInFiles)
+    static var builtInFiles: [URL] { Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [] }
 
     /// Names of the files that could not be read.
     public let unreadable: [String]

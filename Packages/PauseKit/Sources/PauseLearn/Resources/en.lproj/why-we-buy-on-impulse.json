@@ -1,0 +1,64 @@
+{
+  "id": "why-we-buy-on-impulse",
+  "hub": "impulse-buying",
+  "order": 1,
+  "title": "Why we buy on impulse",
+  "lead": "It’s less about weak willpower than you might think. Your mood and the shop around you have a lot to do with it.",
+  "sections": [
+    {
+      "heading": "It often starts with a good mood",
+      "parts": [
+        "A 2020 review put together 231 samples and more than 75,000 shoppers. Feeling good went with impulse buying more than feeling bad did. On a scale where 0 is no link and 1 is a perfect one, good moods scored 0.30 and bad moods 0.09.",
+        "So the risky moment isn’t only a rotten day. It can be payday, a holiday, or a Friday night with your feet up. A link doesn’t prove that one thing causes the other, but it’s a good hint about when to watch out."
+      ]
+    },
+    {
+      "heading": "Shops know this",
+      "parts": [
+        "The same review lists marketing among the main triggers. The confetti on the sale page isn’t there because somebody at the shop loves confetti.",
+        "It also found that the pull changes with the kind of product and its price. What catches you in a shoe shop may not catch you at the supermarket."
+      ]
+    },
+    {
+      "heading": "What about willpower?",
+      "parts": [
+        "In that review, self-control showed no clear link with impulse buying. That doesn’t make it useless. It does make “just try harder” a thin plan.",
+        "You may have heard that willpower runs down during the day, like a battery. Two big projects tested the idea, one in 23 labs and one in 36. In the main tests of both, the effect was close to zero."
+      ]
+    },
+    {
+      "heading": "Look for your own pattern",
+      "parts": [
+        "Averages describe crowds, not you. Your trigger might be boredom, stress, a sale or a shiny new hobby. When the want arrives, notice three things:",
+        [
+          "Where you are: an app, a shop, or somebody’s feed",
+          "How you feel",
+          "What you saw just before"
+        ],
+        "You may find the same few moments keep turning up. Those are the ones to plan for."
+      ]
+    },
+    {
+      "heading": "What to do with this",
+      "parts": [
+        "Don’t wait for a stronger will to arrive in the post. Put some space between the want and the buy button. That’s the whole idea behind Cartnap."
+      ]
+    }
+  ],
+  "tryThis": "Think of your last impulse buy. Where were you, and what mood were you in? One word for each is enough.",
+  "sources": [
+    {
+      "title": "Iyer and others, 2020: review of impulse buying",
+      "url": "https://publications.aston.ac.uk/id/eprint/39607"
+    },
+    {
+      "title": "Hagger and others, 2016: willpower test in 23 labs (summary)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27474142/"
+    },
+    {
+      "title": "Vohs and others, 2021: willpower test in 36 labs (summary)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34520296/"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

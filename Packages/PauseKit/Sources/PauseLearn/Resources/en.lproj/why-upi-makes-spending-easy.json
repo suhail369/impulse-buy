@@ -1,0 +1,65 @@
+{
+  "id": "why-upi-makes-spending-easy",
+  "hub": "impulse-buying",
+  "order": 4,
+  "title": "Why UPI makes spending easy",
+  "lead": "Scan, PIN, done. Paying has never been less of a bother, and that’s the catch.",
+  "sections": [
+    {
+      "heading": "What people say about it",
+      "parts": [
+        "For a 2024 study, researchers asked 276 people in India about UPI and interviewed 20 of them. About 75% said they spend more because of it. Many put it down to money you can’t see or touch, which took away some of the guilt.",
+        "That’s what people said about themselves, not what their bank statements showed. Treat the number as a hint, not a measurement."
+      ]
+    },
+    {
+      "heading": "It isn’t only UPI",
+      "parts": [
+        "Another 2024 study pulled together 71 papers on paying with and without cash. Going cashless went with spending a little more. The effect was small, and it has been fading over the years.",
+        "It was stronger for things we buy partly to be seen with. We have only read the summaries of both studies."
+      ]
+    },
+    {
+      "heading": "Why it might happen",
+      "parts": [
+        "Cash comes with its own brake. You see the notes go, and the wallet gets thinner. With UPI, the brake is a PIN that your thumb knows by heart."
+      ]
+    },
+    {
+      "heading": "Small amounts hide best",
+      "parts": [
+        "₹120 for a snack doesn’t feel like a decision. Ten of those are ₹1,200, and not one of them felt like shopping. It helps to look at the whole list now and then, instead of one payment at a time."
+      ]
+    },
+    {
+      "heading": "Put a little friction back",
+      "parts": [
+        "These are our own ideas, not tested results. Pick one that wouldn’t annoy you:",
+        [
+          "Keep a separate account for treats, and top it up once a month",
+          "Switch on a message for every payment, and read it",
+          "Cancel any autopay you’d forgotten about",
+          "Turn off offers and cashback alerts in your payment apps"
+        ]
+      ]
+    },
+    {
+      "heading": "UPI isn’t the villain",
+      "parts": [
+        "It’s quick, it’s handy, and nobody has to hunt for change. Cartnap never touches your payment apps or asks for your bank details. It would just like a word a bit earlier, before you reach the checkout. By the time the PIN screen opens, the shop has already had its say."
+      ]
+    }
+  ],
+  "tryThis": "Open your UPI history and look at the last ten payments. How many do you remember without reading the name?",
+  "sources": [
+    {
+      "title": "Dev and others, 2024: UPI and spending in India (summary)",
+      "url": "https://arxiv.org/abs/2401.09937"
+    },
+    {
+      "title": "Schomburgk and others, 2024: review of 71 papers on cashless payment (summary)",
+      "url": "https://opus.lib.uts.edu.au/handle/10453/187919"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}
