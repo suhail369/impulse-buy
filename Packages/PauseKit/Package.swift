@@ -8,11 +8,14 @@ let package = Package(
     products: [
         .library(name: "PauseCore", targets: ["PauseCore"]),
         .library(name: "PauseStore", targets: ["PauseStore"]),
+        .library(name: "PauseLearn", targets: ["PauseLearn"]),
     ],
     targets: [
         .target(name: "PauseCore", resources: [.process("Resources")]),
         .target(name: "PauseStore", dependencies: ["PauseCore"], resources: [.process("Resources")]),
+        .target(name: "PauseLearn", resources: [.process("Resources")]),
         .testTarget(name: "PauseCoreTests", dependencies: ["PauseCore"]),
         .testTarget(name: "PauseStoreTests", dependencies: ["PauseStore", "PauseCore"]),
+        .testTarget(name: "PauseLearnTests", dependencies: ["PauseLearn"]),
     ]
 )
