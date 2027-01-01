@@ -1,0 +1,260 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ · %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld min"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, ready now" : {
+
+    },
+    "%lld articles" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld article"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld articles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld cooling off" : {
+
+    },
+    "%lld days" : {
+
+    },
+    "%lld hours" : {
+
+    },
+    "%lld min" : {
+
+    },
+    "%lld minutes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld ready to decide" : {
+
+    },
+    "1 hour" : {
+
+    },
+    "7 days above" : {
+
+    },
+    "24 hours from" : {
+
+    },
+    "72 hours from" : {
+
+    },
+    "Call 14416" : {
+
+    },
+    "Cartnap can’t diagnose or treat OCD, and this article doesn’t replace a doctor." : {
+
+    },
+    "Cartnap can’t diagnose or treat OCD. If you think you may have it, talk to a doctor." : {
+
+    },
+    "Cartnap can’t diagnose or treat this, and this article doesn’t replace a doctor." : {
+
+    },
+    "Change in iPhone Settings" : {
+
+    },
+    "Changes apply to new items. Anything already on hold keeps its wait." : {
+
+    },
+    "Cooling off" : {
+
+    },
+    "Decide" : {
+
+    },
+    "Each amount must be higher than the one before." : {
+
+    },
+    "Facts last checked %@" : {
+
+    },
+    "Get a nudge when something is ready to decide. It never says what the item is." : {
+
+    },
+    "How long things wait" : {
+
+    },
+    "I can’t open that photo" : {
+
+    },
+    "I can’t open your list. Close Cartnap and open it again." : {
+
+    },
+    "I’m tempted" : {
+
+    },
+    "Impulse buying" : {
+
+    },
+    "In danger right now? Call 112." : {
+
+    },
+    "Learn" : {
+
+    },
+    "Not now" : {
+
+    },
+    "Not yet read by a mental health professional" : {
+
+    },
+    "Nothing on hold" : {
+
+    },
+    "OCD" : {
+
+    },
+    "OCD is a health condition, not a bad habit. With the right help, people can manage it and live full lives." : {
+
+    },
+    "Opens in your browser" : {
+
+    },
+    "Opens your decision" : {
+
+    },
+    "Read by %@" : {
+
+    },
+    "Ready now" : {
+
+    },
+    "Ready to decide" : {
+
+    },
+    "Reminders" : {
+
+    },
+    "Reminders are off." : {
+
+    },
+    "Reminders are on." : {
+
+    },
+    "Save" : {
+
+    },
+    "See something you want? Tap I’m tempted, or share it to Cartnap from a shop app." : {
+
+    },
+    "Settings" : {
+
+    },
+    "Short reads with their sources. Cartnap never records what you read." : {
+
+    },
+    "Source %lld, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source %1$lld, %2$@"
+          }
+        }
+      }
+    },
+    "Sources" : {
+
+    },
+    "Talk to someone today" : {
+
+    },
+    "Tele MANAS is India’s mental health line. Free, day and night, in many languages." : {
+
+    },
+    "The call didn’t start. You can dial 14416 from any phone." : {
+
+    },
+    "The reminder never says what the item is." : {
+
+    },
+    "Today" : {
+
+    },
+    "Try this" : {
+
+    },
+    "Turn on reminders" : {
+
+    },
+    "Under an hour" : {
+
+    },
+    "Want a nudge when it’s ready?" : {
+
+    },
+    "What it is, what helps and where to find help" : {
+
+    },
+    "Why it happens, and what helps" : {
+
+    },
+    "Yes, remind me" : {
+
+    },
+    "You waited. Still want it?" : {
+
+    },
+    "Your item is still on hold. Try another photo." : {
+
+    }
+  },
+  "version" : "1.0"
+}

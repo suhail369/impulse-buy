@@ -1,0 +1,148 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "“Only 2 left!” Sure. Forever." : {
+
+    },
+    "%@ at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "%lld of 7" : {
+
+    },
+    "Add a photo" : {
+
+    },
+    "Adding your photo" : {
+
+    },
+    "Badly" : {
+
+    },
+    "Barely" : {
+
+    },
+    "Big sale" : {
+
+    },
+    "Bored" : {
+
+    },
+    "Both answers are fine" : {
+
+    },
+    "Bought on purpose. Enjoy it." : {
+
+    },
+    "Breathe. The sale can wait." : {
+
+    },
+    "Buy it anyway" : {
+
+    },
+    "Buy it on purpose" : {
+
+    },
+    "Change photo" : {
+
+    },
+    "Changes the name or price" : {
+
+    },
+    "Choose a photo" : {
+
+    },
+    "Decide now" : {
+
+    },
+    "Done" : {
+
+    },
+    "Excited" : {
+
+    },
+    "Gone. I ate the tag." : {
+
+    },
+    "Hold for %lld days" : {
+
+    },
+    "Hold for %lld hours" : {
+
+    },
+    "Hold it" : {
+
+    },
+    "Hold until %@" : {
+
+    },
+    "How much do you want it?" : {
+
+    },
+    "I can’t read that price" : {
+
+    },
+    "It’s on hold" : {
+
+    },
+    "Let it go" : {
+
+    },
+    "New hobby" : {
+
+    },
+    "Not answered" : {
+
+    },
+    "Noted. Thanks for being straight with me." : {
+
+    },
+    "Photo" : {
+
+    },
+    "Price" : {
+
+    },
+    "Skip it" : {
+
+    },
+    "Still want it?" : {
+
+    },
+    "Stressed" : {
+
+    },
+    "Take a photo" : {
+
+    },
+    "That didn’t save. Try again." : {
+
+    },
+    "What do you own that already does this?" : {
+
+    },
+    "What is it?" : {
+
+    },
+    "What’s behind it?" : {
+
+    },
+    "When you held it, you said %lld" : {
+
+    },
+    "You can hold it now" : {
+
+    },
+    "You decide on %@" : {
+
+    }
+  },
+  "version" : "1.0"
+}

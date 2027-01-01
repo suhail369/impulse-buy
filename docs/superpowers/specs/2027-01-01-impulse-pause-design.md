@@ -32,7 +32,7 @@ You buy things on impulse and regret them after delivery. You want an iOS app th
 - **Shops engineer it.** 200 top US retail sites averaged 19 impulse features each; 69% used urgency ([Moser 2019](https://www.si.umich.edu/about-umsi/news/online-retailer-tactics-and-impulse-buying-consumers-welcome-tools-avoid-it)). Scarcity raises purchase intention (δ=.31, [Barton 2022](https://pure.bond.edu.au/ws/portalfiles/portal/182976505/Scarcity_tactics_in_marketing.pdf)).
 - **Easy payment adds to it.** Customers who enrolled in one-click spent 28.5% more afterwards (not randomised, [Cornell](https://news.cornell.edu/node/325992)). Buy-now-pay-later raised purchase probability from 16.6% to 25.6% ([Maesen & Ang](https://eprints.whiterose.ac.uk/216782)).
 - **Wanting beats having.** Highly materialistic buyers feel a rise before buying and a drop after ([Richins 2013](https://ideas.repec.org/a/oup/jconrs/doi10.1086-669256.html)). This fits your regret after delivery.
-- **It is not weak willpower.** Self-control was not a significant predictor, and "ego depletion" failed two large replications.
+- **It is not only weak willpower.** Self-control was a weak predictor on its own but a strong one in the full model of the same review (corrected on 1 January 2027). "Ego depletion" failed two large replications.
 
 ### What stops it
 | Method | Evidence |
@@ -204,6 +204,7 @@ You picked cheeky. Guilt after a slip raises relapse risk, so the character is *
 - `Rule`, `IfThenPlan`, `Goal`
 
 **Rules that prevent known failures**
+- Only the app opens the database. The share button leaves one file per item for the app to import ([0011](../../decisions/0011-share-button-writes-files.md)).
 - Monitor extension has a 6 MB memory limit: it reads a small snapshot file, never the database.
 - The shield cannot take text or name the shop, so its button opens our app for reflection.
 - Re-check shields on every launch and show "protection on/off". A system fault never breaks a streak.
@@ -226,7 +227,7 @@ You picked cheeky. Guilt after a slip raises relapse risk, so the character is *
 - Export and delete everything from Settings.
 - Optional, non-diagnostic self-check that points to professional help. No streak pressure for anyone who flags. In India it shows Tele MANAS, the government's free 24-hour helpline (14416). Contacts are re-checked before release.
 - India's data protection law (DPDP) reaches its main duties around 13 May 2027. Keeping data on the phone should keep our duties small; get legal confirmation before public launch.
-- Avoid "addiction", "therapy", "treatment" in the app and store listing.
+- Avoid "addiction", "therapy", "treatment" in the app and store listing. The Learn tab has a narrow exception: [decision 0012](../../decisions/0012-learn-tab-and-ocd-hub.md).
 
 ## Ready for public
 

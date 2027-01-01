@@ -1,0 +1,71 @@
+{
+  "id": "when-buying-feels-out-of-control",
+  "hub": "impulse-buying",
+  "order": 8,
+  "title": "When buying feels out of control",
+  "lead": "Most impulse buys are just that. For some people, though, buying becomes very hard to control, and that deserves real help.",
+  "sections": [
+    {
+      "heading": "You wouldn’t be the only one",
+      "parts": [
+        "A 2016 review of studies from 16 countries put it at about 1 in 20 adults. The numbers differ a lot from study to study, partly because there are many ways to measure it."
+      ]
+    },
+    {
+      "heading": "Signs to take seriously",
+      "parts": [
+        "In 2021, an international panel of experts agreed on signs of what they call compulsive buying-shopping disorder. In plain words:",
+        [
+          "Strong urges or thoughts about buying that keep coming back",
+          "Feeling that you’ve lost control over it",
+          "Buying things and then not using them",
+          "Buying to change how you feel",
+          "Trouble in important parts of your life because of it",
+          "Carrying on even though it’s doing harm"
+        ],
+        "Recognising a few of these isn’t a diagnosis. Only a health professional can tell you what’s going on."
+      ]
+    },
+    {
+      "heading": "What can help",
+      "parts": [
+        "A 2023 review looked at 13 studies. Talking therapy in groups, of a kind called cognitive behavioural therapy, seemed to help. Many of the studies had weak spots, so the authors ask for better ones. It’s a hopeful sign, not a promise."
+      ]
+    },
+    {
+      "heading": "What Cartnap can’t do",
+      "parts": [
+        "A pause and a wait are made for everyday impulse buys. They haven’t been tested for this, and they can’t take the place of help from a person."
+      ]
+    },
+    {
+      "heading": "A good first step",
+      "parts": [
+        "Talk to a doctor, or call the number below. You don’t need the right words. “I can’t stop buying things and it worries me” is enough. If there are debts, mention them. That’s part of the picture, and not something to be ashamed of."
+      ]
+    },
+    {
+      "heading": "If it’s somebody close to you",
+      "parts": [
+        "Ask how they’re doing before you ask about the parcels. Offer to sit with them while they make the call, or to go along to the appointment. Taking away a card or checking their orders may feel like help, but start by asking what would help them."
+      ]
+    }
+  ],
+  "tryThis": "Write down two or three things you’d want a doctor to know, such as how often it happens and what it costs you.",
+  "showsHelp": true,
+  "sources": [
+    {
+      "title": "Maraz and others, 2016: how common it is (summary)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26517309/"
+    },
+    {
+      "title": "Müller and others, 2021: signs agreed by experts (summary)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33852420/"
+    },
+    {
+      "title": "Müller and others, 2023: review of treatment studies",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10562810/"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

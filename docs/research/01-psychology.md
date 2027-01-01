@@ -26,8 +26,10 @@
 | Social norms | .27 |
 | Sensation-seeking | .23 |
 | **Negative mood** | **.09** |
-| **Self-control** | **−.12 (CI −.28 to .04, not significant)** |
+| **Self-control** | **−.12 (CI −.28 to .04, not significant). In the full model: −.53, significant** |
 | Age | −.05 (not significant) |
+
+**Corrected on 1 January 2027:** we first used only the simple average for self-control and concluded that it does not matter. The same paper's full model, with all causes together, finds that self-control clearly lowers impulse buying (−.53 directly, −.40 in total).
 
 - **[Zhao et al. 2021](https://link.springer.com/content/pdf/10.1007/s10796-021-10170-4.pdf), online buying:** pleasure .41, arousal .40, promotion .37, scarcity .32 (only 3 studies). Negative emotion and price were not significant. [F] (mixed)
 - **[RAUSP meta-analysis](https://www.scielo.br/j/rmj/a/3rLMbM56SnMr86XTzkhP7Xc):** impulsiveness .46, materialism .34. Negative emotion as a *consequence* was .03, not significant, from 4 studies. [F] (mixed)

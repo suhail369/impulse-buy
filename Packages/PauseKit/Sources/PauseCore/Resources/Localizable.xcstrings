@@ -1,0 +1,9 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Something I spotted": {
+      "comment": "Name of a held item when nothing else is known"
+    }
+  }
+}

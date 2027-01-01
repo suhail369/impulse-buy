@@ -1,0 +1,10 @@
+// Settings shared by every target.
+// Signing details stay out of this public repository: put them in Config/Local.xcconfig, which Git ignores.
+//   DEVELOPMENT_TEAM = <your team ID>
+MARKETING_VERSION = 0.2
+CURRENT_PROJECT_VERSION = 1
+IPHONEOS_DEPLOYMENT_TARGET = 26.5
+SWIFT_VERSION = 6.0
+TARGETED_DEVICE_FAMILY = 1
+
+#include? "Local.xcconfig"

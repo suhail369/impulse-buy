@@ -1,0 +1,61 @@
+{
+  "id": "why-checking-and-reassurance-feed-it",
+  "hub": "ocd",
+  "order": 4,
+  "title": "Why checking and reassurance feed it",
+  "lead": "Checking brings relief, and the relief is real. It just doesn’t last. Over time, it can keep the worry going.",
+  "sections": [
+    {
+      "heading": "How the loop works",
+      "parts": [
+        "It starts with a thought nobody asked for. Did I lock the door? Did I hurt someone without noticing? The thought brings a rush of anxiety.",
+        "Checking the door, or asking someone “are you sure?”, turns that anxiety down for a while. Then the thought comes back, and the loop starts again.",
+        "Almost everyone has unwanted thoughts, and having one doesn’t mean you’ll act on it. In OCD they keep coming back, with a strong pull to do something about them."
+      ]
+    },
+    {
+      "heading": "What reassurance can look like",
+      "parts": [
+        "We all ask for reassurance sometimes. In OCD, it means making sure again and again, even when the answer is already known. It can be easy to miss:",
+        [
+          "Asking a question that has already been answered",
+          "Watching someone to be sure they did something",
+          "Mentioning a worry to see how people react",
+          "Searching or reading about the same worry again"
+        ]
+      ]
+    },
+    {
+      "heading": "Reading can be part of it",
+      "parts": [
+        "Looking something up once is just looking it up. Looking it up again and again to feel certain can be the same loop. If you’re rereading this page for that reason, this is a good place to stop."
+      ]
+    },
+    {
+      "heading": "What helps",
+      "parts": [
+        "The usual talking therapy for OCD includes exposure and response prevention, or ERP. With a therapist, you face the worry in steps, starting with the easiest, and practise not doing the compulsion.",
+        "The NHS says it can be hard work, and that many people find the anxiety eases or goes away. Some people also take medicine."
+      ]
+    },
+    {
+      "heading": "If you care about someone with OCD",
+      "parts": [
+        "Answering the same question is a natural way to help, and it can wear you both out. Flatly refusing can make their anxiety jump. OCD Action suggests talking about it at a calm moment, and supporting them to choose to ask less. If they see a therapist, ask about joining a session."
+      ]
+    },
+    {
+      "heading": "When to get help",
+      "parts": [
+        "If thoughts or checking take up a lot of your day or get in the way of your life, talk to a doctor. OCD is a health condition. It isn’t your fault, and you don’t have to handle it alone."
+      ]
+    }
+  ],
+  "sources": [
+    { "title": "NHS: symptoms of OCD", "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/symptoms/" },
+    { "title": "NHS: treatment for OCD", "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/" },
+    { "title": "OCD Action: reassurance seeking", "url": "https://ocdaction.org.uk/resources/reassurance/" },
+    { "title": "OCD-UK: compulsions", "url": "https://www.ocduk.org/ocd/compulsions/" }
+  ],
+  "checkedOn": "2027-01-01"
+}
