@@ -4,7 +4,7 @@ An iOS app that helps people pause before impulse purchases and other rash decis
 
 > Buy it on purpose, or not at all.
 
-**Status:** Phase 1 of 7. Name and look are chosen, and the ten main screens await approval. There is no app to run yet.
+**Status:** Phase 1 of 7 is designed and approved, with iPhone tests still to run. The [Phase 2 build plan](docs/superpowers/plans/2027-01-01-phase-2-core.md) awaits approval. There is no app to run yet.
 
 ![Main screens](docs/design/main-screens.png)
 

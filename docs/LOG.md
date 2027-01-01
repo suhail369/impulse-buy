@@ -2,6 +2,25 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 1 January 2027: screens approved, Phase 2 planned
+
+**Done**
+- Founder approved the ten main screens.
+- Wrote the [Phase 2 build plan](superpowers/plans/2027-01-01-phase-2-core.md): 14 tasks, tests first. No app code yet.
+- Saved the six goat drawings as [files](design/goat/).
+
+**Learned,** from throwaway checks on the iOS 27.3 simulator
+- The share button can write to a folder shared with the app.
+- It can set a reminder that arrives while the app is closed, once the app has permission.
+- A free Apple account allows that shared folder, so Phase 2 can run on the founder's iPhone without the paid account.
+- Muted text on the bright green measures 4.2 for contrast, below the 4.5 minimum. All other text and background pairs pass, in light and dark.
+
+**Proposed change to the design**
+- The share button saves one small file per item and the app imports it. The approved design had it write to the database.
+
+**Next**
+- Founder reviews the plan and picks how it is built.
+
 ## 1 January 2027: name, look and share test
 
 **Done**
