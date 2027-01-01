@@ -6,9 +6,9 @@ The simulator cannot answer these. A free Apple ID is enough for all of them.
 
 1. Create the file `Config/Local.xcconfig` with one line: `DEVELOPMENT_TEAM = ` followed by your team ID. Git ignores this file. To find the ID, open Xcode > Settings > Accounts, select your Apple ID and then your personal team.
 2. Open `Cartnap.xcodeproj`, connect your iPhone and choose it at the top of the window.
-3. Press Run. If iOS blocks the app, allow it under Settings > General > VPN & Device Management.
+3. Press Run. If iOS blocks the app, allow it under Settings > General > VPN & Device Management. If Xcode asks for Developer Mode, turn it on under Settings > Privacy & Security.
 
-With a free Apple ID the app stops opening after 7 days. Press Run again to renew it. Your items stay.
+The iPhone needs iOS 26.5 or newer. With a free Apple ID you can have three apps from Xcode at a time, and each stops opening after 7 days. Press Run again to renew it. Your items stay.
 
 Do not choose a team inside Xcode's Signing tab. That writes your team ID into a file this public repository tracks.
 
