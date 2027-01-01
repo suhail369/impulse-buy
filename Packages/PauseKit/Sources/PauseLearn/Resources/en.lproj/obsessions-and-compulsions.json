@@ -1,0 +1,80 @@
+{
+  "id": "obsessions-and-compulsions",
+  "hub": "ocd",
+  "order": 2,
+  "title": "Obsessions and compulsions",
+  "lead": "OCD often follows the same loop: a thought, a wave of anxiety, something done to ease it, and a short calm before it starts again.",
+  "sections": [
+    {
+      "heading": "The loop, step by step",
+      "parts": [
+        [
+          "A thought, picture or urge turns up that the person doesn’t want.",
+          "It brings strong anxiety or distress.",
+          "The person does something, or thinks something, to make that feeling go away.",
+          "Relief comes, and then it fades."
+        ],
+        "Soon the thought and the anxiety are back, and so is the pull to act."
+      ]
+    },
+    {
+      "heading": "Common obsessions",
+      "parts": [
+        [
+          "Fear of harming yourself or someone else, on purpose or by accident",
+          "Fear of germs or illness",
+          "A need for things to be even or in order",
+          "Unwanted thoughts about sex, religion or violence"
+        ],
+        "These thoughts can be frightening. The NHS puts it plainly: they’re just thoughts, and having them doesn’t mean you’ll act on them."
+      ]
+    },
+    {
+      "heading": "Common compulsions",
+      "parts": [
+        [
+          "Cleaning and washing hands",
+          "Checking that doors are locked or the gas is off",
+          "Counting, ordering and arranging",
+          "Asking other people for reassurance",
+          "Repeating words silently, or thinking a “good” thought to cancel a bad one",
+          "Staying away from places that set the thoughts off"
+        ],
+        "Some of these can’t be seen from the outside, so people close to you may not know."
+      ]
+    },
+    {
+      "heading": "Why it’s hard to “just stop”",
+      "parts": [
+        "The relief is real, so the pull to do it again is strong. Most people with OCD know that a compulsion isn’t logical. They feel they have to do it anyway, just in case. Telling someone to snap out of it misses the point."
+      ]
+    },
+    {
+      "heading": "Where treatment comes in",
+      "parts": [
+        "The usual talking therapy works on the third step of the loop. With a therapist, a person practises having the thought without doing the compulsion. They begin with the situations that cause the least anxiety."
+      ]
+    },
+    {
+      "heading": "When to talk to someone",
+      "parts": [
+        "If thoughts or compulsions upset you or get in the way of your day, talk to a doctor. Many people stay quiet because they’re afraid of being judged. You can begin with as much, or as little, as you’re ready to say, and it’s fine if that takes more than one visit."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NHS: symptoms of OCD",
+      "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/symptoms/"
+    },
+    {
+      "title": "NHS: treatment for OCD",
+      "url": "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/"
+    },
+    {
+      "title": "National Institute of Mental Health (US): OCD",
+      "url": "https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}

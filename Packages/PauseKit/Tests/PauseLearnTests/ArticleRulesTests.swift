@@ -19,6 +19,35 @@ struct ArticleRulesTests {
         ])
     }
 
+    @Test func ocdHubIsComplete() {
+        #expect(ArticleLibrary.builtIn.articles(in: .ocd).map(\.title) == [
+            "What OCD is and isn’t",
+            "Obsessions and compulsions",
+            "OCD or impulse buying?",
+            "Why checking and reassurance feed it",
+            "What helps: talking therapy and medicine",
+            "Finding help in India",
+        ])
+    }
+
+    @Test func helpShowsOnSevenArticles() {
+        let ocd = ArticleLibrary.builtIn.articles(in: .ocd).map(\.id)
+        #expect(ocd.count == 6)
+        #expect(Self.all.filter(\.showsHelp).map(\.id).sorted() == (ocd + ["when-buying-feels-out-of-control"]).sorted())
+    }
+
+    @Test(arguments: ArticleLibrary.builtIn.articles(in: .ocd))
+    func ocdNeverSuggestsThePause(article: Article) {
+        #expect(article.tryThis == nil)
+        #expect(["Hold it", "on hold", "I’m tempted", "Skip it"].filter(article.says).isEmpty)
+    }
+
+    /// Official pages give different long numbers, so only 14416 is shown.
+    @Test(arguments: all)
+    func givesOnlyTheShortNumber(article: Article) {
+        #expect(!article.says("1-800") && !article.says("1800"))
+    }
+
     @Test func idsMatchFileNames() {
         let names = ArticleLibrary.builtInFiles.map { $0.deletingPathExtension().lastPathComponent }
         #expect(Self.all.map(\.id).sorted() == names.sorted())

@@ -1,0 +1,70 @@
+{
+  "id": "ocd-or-impulse-buying",
+  "hub": "ocd",
+  "order": 3,
+  "title": "OCD or impulse buying?",
+  "lead": "Both can feel like something you can’t stop. What’s going on inside is usually quite different.",
+  "sections": [
+    {
+      "heading": "Impulse buying",
+      "parts": [
+        "You see something, you want it, and buying it feels good, at least for a moment. A large review from 2020 found that impulse buying goes with good moods more than with bad ones."
+      ]
+    },
+    {
+      "heading": "OCD",
+      "parts": [
+        "An unwanted thought brings anxiety, and the person does something to make it ease. The National Institute of Mental Health in the US says that people with OCD don’t get pleasure from their compulsions. What they may feel is relief, for a while. Checking, washing and counting are common examples, and most compulsions have nothing to do with shopping."
+      ]
+    },
+    {
+      "heading": "Three things to notice",
+      "parts": [
+        [
+          "What starts it: a want, or a thought that frightens or upsets you?",
+          "What it feels like: something you’d like to do, or something you have to do?",
+          "What comes after: enjoyment or regret, or a relief that soon runs out?"
+        ],
+        "These can help you describe what happens. They can’t tell you what it is."
+      ]
+    },
+    {
+      "heading": "It isn’t always clear-cut",
+      "parts": [
+        "Some people have both. In a study of 993 people who were getting help for OCD, about 1 in 13 also had compulsive buying. That’s more than the odd impulse buy. It means buying that’s very hard to control and causes harm.",
+        "Relief on its own doesn’t prove that it’s OCD, either. A 2007 review says that people with compulsive buying can feel tense before they buy and relieved afterwards. We have only read the summaries of these two papers."
+      ]
+    },
+    {
+      "heading": "Why the difference matters",
+      "parts": [
+        "The help is different. Cartnap’s pause is made for everyday impulse buys. It isn’t a tool for OCD, and making yourself wait isn’t the same as the therapy that’s used for it. OCD needs support from someone who is trained to treat it."
+      ]
+    },
+    {
+      "heading": "If you aren’t sure",
+      "parts": [
+        "You don’t have to work it out first. Tell a doctor what happens, how often, and how it feels before and after. If money is part of the problem, say that too. Finding the right name for it is their job, and it helps them suggest the right support."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Institute of Mental Health (US): OCD",
+      "url": "https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over"
+    },
+    {
+      "title": "Iyer and others, 2020: review of impulse buying",
+      "url": "https://publications.aston.ac.uk/id/eprint/39607"
+    },
+    {
+      "title": "Study of 993 people with OCD, 2018 (summary)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30081209/"
+    },
+    {
+      "title": "Black, 2007: review of compulsive buying (summary)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17342214/"
+    }
+  ],
+  "checkedOn": "2027-01-01"
+}
