@@ -94,8 +94,10 @@ public struct FillingScreen<Content: View, Pinned: View>: View {
             .scrollBounceBehavior(.basedOnSize)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            pinned
+            // The stack gives an empty bar no size. Without it, the background covers the whole screen.
+            VStack(spacing: 0) { pinned }
                 .padding(.horizontal, 24)
+                .frame(maxWidth: .infinity)
                 .background(background)
         }
         .background(background.ignoresSafeArea())

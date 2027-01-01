@@ -31,6 +31,7 @@ public struct PauseView: View {
                     .padding(.top, 12)
                 Spacer(minLength: 24)
                 VStack(spacing: 12) {
+                    if flow.saveFailed { SaveFailedNote() }
                     if !textSize.isAccessibilitySize { skipButton }
                     laterButtons
                 }

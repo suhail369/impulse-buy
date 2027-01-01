@@ -9,6 +9,10 @@ struct AppServices {
     var pauseSeconds = 8.0
     var startsInCapture = false
     var firstDraft = CaptureDraft()
+    #if DEBUG
+    /// Opens a later step for screenshots: "hold", "reflected" or "skip".
+    var firstStep: String?
+    #endif
 
     static func live() -> AppServices {
         var services = AppServices(store: openStore(at: URL.applicationSupportDirectory.appending(path: "Cartnap.store")))
@@ -39,6 +43,7 @@ struct AppServices {
             now = { start.addingTimeInterval(Date().timeIntervalSince(launch)) }
         }
         if let item = arguments.string(forKey: "uitest-item") { firstDraft = CaptureParser.draft(texts: [item], links: []) }
+        if let step = arguments.string(forKey: "uitest-step") { firstStep = step }
         startsInCapture = arguments.string(forKey: "uitest-screen") == "capture"
     }
     #endif

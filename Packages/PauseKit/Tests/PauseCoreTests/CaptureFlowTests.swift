@@ -118,6 +118,14 @@ private final class Clock: @unchecked Sendable {
         #expect(flow.decision.displayTitle == shown)
     }
 
+    @Test(arguments: [
+        ("2027-01-04 14:00", 299, .none), ("2027-01-04 14:00", nil, .hours(24)), ("2027-01-04 14:00", 4_999, .hours(72)),
+        ("2027-01-04 14:00", 20_000, .hours(168)), ("2027-01-04 23:30", 299, .untilMorning), ("2027-01-04 23:30", 1_899, .untilMorning),
+    ] as [(String, Int?, CaptureFlow.PlannedWait)])
+    func describesTheWait(start: String, rupees: Int?, wait: CaptureFlow.PlannedWait) {
+        #expect(flow(Clock(start), rupees: rupees).plannedWait == wait)
+    }
+
     @Test func readyOnlyWhenHeldAndOver() async {
         let flow = flow(Clock("2027-01-04 14:00"), rupees: 1_899)
         await flow.hold()

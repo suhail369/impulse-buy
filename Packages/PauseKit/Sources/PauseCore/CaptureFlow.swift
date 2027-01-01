@@ -9,6 +9,10 @@ public final class CaptureFlow {
         case pause, reflect, decideNow, finished
     }
 
+    public enum PlannedWait: Equatable, Sendable {
+        case none, hours(Int), untilMorning
+    }
+
     public private(set) var step = Step.pause
     public private(set) var saveFailed = false
     public var decision: Decision
@@ -37,6 +41,13 @@ public final class CaptureFlow {
     /// When the hold would end with the price known so far. Counted from the start of the pause.
     public var plannedEnd: Date {
         policy.holdEnd(for: decision.price, from: decision.createdAt, calendar: calendar)
+    }
+
+    /// What to promise on the button, such as "Hold for 72 hours".
+    public var plannedWait: PlannedWait {
+        let hours = policy.tier(for: decision.price).hours
+        if plannedEnd != decision.createdAt.addingTimeInterval(TimeInterval(hours) * 3_600) { return .untilMorning }
+        return hours == 0 ? .none : .hours(hours)
     }
 
     public func skip() async { await save(as: .skipped, then: .finished) }
