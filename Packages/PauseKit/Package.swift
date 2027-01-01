@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "PauseStore", targets: ["PauseStore"]),
     ],
     targets: [
-        .target(name: "PauseCore"),
+        .target(name: "PauseCore", resources: [.process("Resources")]),
         .target(name: "PauseStore", dependencies: ["PauseCore"], resources: [.process("Resources")]),
         .testTarget(name: "PauseCoreTests", dependencies: ["PauseCore"]),
         .testTarget(name: "PauseStoreTests", dependencies: ["PauseStore", "PauseCore"]),

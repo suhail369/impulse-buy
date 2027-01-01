@@ -54,7 +54,7 @@ public struct Decision: Identifiable, Codable, Equatable, Sendable {
     public var displayTitle: String {
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
         if !name.isEmpty { return name }
-        return link?.shopName ?? "Something I spotted"
+        return link?.shopName ?? String(localized: "Something I spotted", bundle: .module)
     }
 }
 

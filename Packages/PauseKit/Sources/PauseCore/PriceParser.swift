@@ -3,6 +3,9 @@ import Foundation
 /// Reads rupee prices. Returns nil rather than guess.
 public enum PriceParser {
     private static let highestPaise = 100_000_000 * 100
+    private static var markedPrice: Regex<(Substring, Substring)> {
+        /(?i)(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d{1,2})?)/
+    }
 
     /// Reads a price someone typed into a field.
     public static func typed(_ text: String) -> Money? {
@@ -16,12 +19,24 @@ public enum PriceParser {
     /// Finds a full price inside shared text. Monthly instalments are ignored.
     public static func found(in text: String) -> Money? {
         let digits = withPlainDigits(text)
-        for match in digits.matches(of: /(?i)(?:₹|\brs\.?|\binr)\s*(\d[\d,]*(?:\.\d{1,2})?)/) {
+        for match in digits.matches(of: markedPrice) {
             let rest = digits[match.range.upperBound...]
             let isMonthly = rest.prefixMatch(of: /(?i)\s*(?:\/-)?\s*(?:\/\s*mo|per\s+month|a\s+month)/) != nil
             if !isMonthly, let price = money(from: match.1) { return price }
         }
         return nil
+    }
+
+    /// The same text with every marked price taken out.
+    static func removingPrices(from text: String) -> String {
+        let digits = withPlainDigits(text)
+        var characters = Array(text)
+        for match in digits.matches(of: markedPrice).reversed() {
+            let start = digits.distance(from: digits.startIndex, to: match.range.lowerBound)
+            let length = digits.distance(from: match.range.lowerBound, to: match.range.upperBound)
+            characters.replaceSubrange(start..<(start + length), with: " ")
+        }
+        return String(characters)
     }
 
     private static func money(from number: Substring) -> Money? {
