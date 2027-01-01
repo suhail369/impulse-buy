@@ -19,8 +19,12 @@ Newest entry first. Each entry is committed with the work it describes.
 - Reading about a worry again and again can be part of OCD. The hub has no streaks, reminders or "read next".
 - Two official pages give different long numbers for Tele MANAS. Only 14416 is used.
 
+**Approved and planned**
+- The founder approved the screens. The [build plan](superpowers/plans/2027-01-01-learn-tab.md) has six tasks: reading articles, writing both sets, the tab, the article page, and proving it.
+- Checked first: one folder of article files per language loads on Mac and iPhone, and the simulator refuses to dial 14416, so a failed call can be tested.
+
 **Next**
-- The founder approves the screens. Then a build plan, then the app.
+- The founder reads the plan. Then the app.
 - Before public launch, a mental health professional reads the OCD articles.
 
 ## 1 January 2027: Cartnap on a real iPhone
