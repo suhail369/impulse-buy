@@ -6,6 +6,8 @@ An iOS app that helps people pause before impulse purchases and other rash decis
 
 **Status:** the Phase 2 app is built and runs on the iOS simulator and on an iPhone. Most [checks on a real iPhone](docs/iphone-checks.md) are still to do. The [Learn tab](docs/superpowers/specs/2027-01-01-learn-tab-design.md) has 14 short articles with their sources: eight on impulse buying, six on OCD. No mental health professional has read them yet. It is not in the App Store.
 
+**Next:** a new look and daily habit hooks, [designed](docs/superpowers/specs/2027-01-02-tag-album-design.md) but not approved or built yet. The pictures below show the app as it is now.
+
 ![Screens of the Phase 2 app](docs/design/phase-2-screens.png)
 
 ## How it works

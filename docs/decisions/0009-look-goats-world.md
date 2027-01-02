@@ -1,6 +1,6 @@
 # 0009: The look is "Goat's world"
 
-**Date:** 1 January 2027. **Status:** accepted.
+**Date:** 1 January 2027. **Status:** replaced by [0013](0013-look-tag-album.md) on 2 January 2027. The app still has this look until the new one is built.
 
 **Decision:** pistachio green, a big goat, rounded type (Baloo 2) and a game feel. Yellow and red are kept for shop tricks only, so the loud colours never belong to us.
 

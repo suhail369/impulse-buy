@@ -2,6 +2,26 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 2 January 2027: Tag Album, the full design
+
+**Asked for**
+- The founder picked direction B, Tag Album, and asked for a design document before any code.
+- Success moments worth looking forward to, after studying Duolingo, Headspace and Ahead on Mobbin. Interface and motion by Emil Kowalski's design skills and Apple's principles.
+
+**Done**
+- [The design document](superpowers/specs/2027-01-02-tag-album-design.md), waiting for approval. The choice of look is [decision 0013](decisions/0013-look-tag-album.md).
+- The success moment, as [eight stills](design/tag-moment.png) and as [a page that moves](design/tag-moment.html). Download the page and open it in a browser. It is a throwaway drawing, not app code.
+
+**Changed from the picture of direction B**
+- There is no separate success page. The tag you tapped turns over and today's tag is on its back, so nothing opens and nothing has to be closed.
+
+**Learned**
+- Headspace ends a session by returning to the same page with the next step marked. Duolingo jokes about what you just did. Google Pay and Swiggy hand out scratch cards, which is the gamble this app refuses.
+- Mobbin shows still pictures, so none of our movement is copied from another app.
+- Emil's skills are written for websites. The rules about when to animate, springs, order and interruption carry over to iPhone; the browser fixes do not.
+- Trying the moving page found two faults that the stills could not show: a fast push threw the tag almost sideways, and the tap after a push could get lost. Both are fixed there and written down as rules.
+- A fresh reader went through the document as if they had to build it and found six gaps, such as a waiting tag hiding "I’m tempted" and an item you buy while it naps. All six now have a rule.
+
 ## 2 January 2027: three directions for a new look
 
 **Asked for**

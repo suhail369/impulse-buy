@@ -24,7 +24,7 @@ In this document **"founder"** marks what the founder asked for or chose. Everyt
 - From "I’m tempted" to a saved nap: one tap after the pause.
 - A reason to open Cartnap when bored or stressed, before a shop gets opened.
 - One new thing to keep each day, earned by showing up and being honest.
-- After two weeks, the album tells you something true about yourself that you had not noticed.
+- Once you have caught eight urges, the album can tell you something true about yourself that you had not noticed.
 - Motion that feels physical, answers at once and never makes you wait.
 
 **Not goals:** the 7 and 30 day regret check, other kinds of decisions, sharing tags, an evening plan, the shop blocker, Android, sounds.
@@ -78,10 +78,13 @@ Blue. The weekday and "Day 12" at the top, the goat behind a big price tag, one 
 - **Day number:** days you have shown up, today included. It only goes up and never resets.
 - **The tag** asks "What’s up?" and has four buttons, always in the same place: I’m tempted, I’m bored, I’m stressed, All quiet. After the day's first answer it asks "Anything else?".
 - **A small link under the buttons:** "I already bought it", so a slip can be logged honestly.
-- **The card below** is the next step (see further down). With nothing to do it reads "3 things napping" and opens the list of naps, or is absent when there are none.
+- **The card below** is the next step (see further down). It is absent when there is nothing to do.
+- **A line under the card,** "1 ready, 2 napping", opens the list of naps. It is there whenever something is ready or napping, so the card never stands between you and your items.
 - The one-time offer of reminders appears in the card's place, as it does today.
 
 "Nap" replaces "hold" everywhere: an item naps, and then the nap is over.
+
+**The list of naps** shows what is ready first, then what is napping. Today a napping item cannot be opened. Now it can: answer or change the questions, let it go, or say "I already bought it". "Buy it on purpose" appears only once the nap is over. A reminder opens the decision when one item is ready, and this list when there are more.
 
 ### The four answers
 
@@ -91,7 +94,7 @@ Blue. The weekday and "Day 12" at the top, the goat behind a big price tag, one 
 | **I’m bored** | One thing to do away from the phone. "Another" up to three times, then "Done" | On the tap |
 | **I’m stressed** | One slow minute, on a quiet screen | On the tap |
 | **All quiet** | Nothing opens | On the tap |
-| **I already bought it** | Name and price, both optional, then "Log it" | When logged |
+| **I already bought it** | Your napping items to pick from, or something else with an optional name and price. Then "Log it". A picked item stops napping and its reminder is cancelled | When logged |
 
 **Pause.** Pink, the big goat, "Chew on it." "Skip it" works at once. After eight seconds "Nap until Monday evening" and "Buy it anyway" appear; their space is kept from the start. The nap button names a day instead of hours. Nap lengths and the rule about nights do not change.
 - An item under ₹500 gets "Think it over" instead. That opens the questions and then the decision, as today, because there is no nap in which to ask later.
@@ -101,7 +104,7 @@ Blue. The weekday and "Day 12" at the top, the goat behind a big price tag, one 
 
 **Stressed.** The phone's normal background, no poster colours, no goat, no jokes. A circle that grows and shrinks slowly. You can leave at any moment. At the bottom: "Need to talk? Tele MANAS, 14416, free, day and night" and "In danger right now? Call 112."
 
-**Share button.** The same pause in the new look. It ends with "It’s napping", a "Three quick questions" button and "Done". No tag appears there; it waits on Today.
+**Share button.** The same pause in the new look. It ends with "It’s napping", a "Three quick questions" button and "Done". No tag appears there; it waits in the album.
 
 ### The success moment
 
@@ -113,11 +116,13 @@ There is no success page. The tag you just tapped turns over, and today's print 
 4. The bite sets the tag swinging. You can push it, and it follows your finger.
 5. "Into the album" sends it to the Album tab. Behind it the tag asks "Anything else?".
 
-After a pause, the bored idea or the slow minute, the same thing happens as you land back on Today. A tag earned through the share button turns over the next time Today opens.
+After a pause, the bored idea or the slow minute, the same thing happens as you land back on Today.
+
+**Today always opens on the question,** so nothing stands between an urge and "I’m tempted". A tag earned through the share button waits with a dot on the Album tab, and turns over after your next answer that day.
 
 **Saved first, shown second.** The tag is yours the moment it is earned. Leaving halfway loses nothing: the next visit shows the question, and the tag is in the album.
 
-**Quiet version.** After "I’m stressed", the tag fades to its print with no lunge and no tap in the hand, and the print is never a joke. Someone who taps the help line gets no tag at that moment; it turns over on the next visit, also quietly.
+**Quiet version.** After "I’m stressed", the tag fades to its print with no lunge and no tap in the hand, and the print is never a joke. Someone who taps the help line sees no tag at that moment. It waits in the album.
 
 **Later answers the same day** do their job and return to Today. No second tag, no consolation line.
 
@@ -125,17 +130,20 @@ After a pause, the bored idea or the slow minute, the same thing happens as you 
 
 Exactly one per calendar day, by the phone's own date. The day's first answer earns it, or the first item shared from a shop.
 
-| Kind | Example | Share of the first 60 |
+| Kind | Example | How many |
 |---|---|---|
-| Shop trick | "The forever sale. 'Ends tonight!' Every night." | about 25 |
-| Goat joke, at shops | | about 20 |
-| Small fact from a Learn article, with its source there | | about 15 |
-| About you | "Fridays after 10 pm. That’s your hour." | written from your own patterns, at most one a week |
+| Shop trick | "The forever sale. 'Ends tonight!' Every night." | 20 |
+| Goat joke, at shops | | 15 |
+| Calm: a small fact from a Learn article, or a kind line | | 25 |
+| About you | "Fridays after 10 pm. That’s your hour." | made on your phone from your own patterns |
 
-- The 60 are shuffled once on your phone and dealt in order, so nothing repeats for two months. After that they return as a second print in other colours.
-- A tag keeps its words and colours for good, even if the app changes them later.
+- **The print:** a small picture, the number, a headline, one line. In the album's grid you see the picture and the colour. About 20 pictures are drawn and shared between the 60 tags.
+- **The order:** the 60 are shuffled once on your phone and dealt in turn. Nothing repeats until you have seen all of its kind; then those return as a second print in other colours.
+- **After "I’m stressed"** the next calm one is dealt, never a trick, a joke or a pattern. The skipped ones keep their turn. Someone whose days mostly start that way sees calm tags again after 25 such days.
+- **About you** takes the place of that day's tag only when a pattern is new or has changed, and at most once a week. The same pattern is never told twice.
+- A tag keeps its picture, words and colours for good, even if the app changes them later.
 - Every tag is bitten, left or right. The album drawing in B4 shows some whole ones and gets redrawn.
-- Several unseen tags (from sharing on days you never opened the app): the newest turns over, the others are in the album with a dot.
+- Tags from days when you only shared an item and never opened the app are in the album with a dot.
 - **The founder reads all 60 and the 20 ideas before they ship.**
 
 ### The next step
@@ -145,10 +153,10 @@ One card, one step, picked in this order:
 1. Questions for the item you just napped: its name, price or photo, what you already own that does this, how much you want it, what set it off. All optional.
 2. Another item whose nap is over.
 3. A new pattern.
-4. The Learn article behind today's tag.
+4. The Learn article behind today's tag, the first time a tag points to that article. So at most seven times ever. Later the link stays on the tag in the album. Cartnap still does not record what you read: it only looks at which tags you have had.
 5. Nothing: "That’s it for today."
 
-"That’s it for today" can also be tapped at any step and ends the chain until tomorrow, except for items whose nap ends later. After "I already bought it", step 4 is always "After a buy you regret".
+One "no" is enough: "That’s it for today" is on every card and ends the chain until tomorrow. Your items stay one tap away in the line below. After "I already bought it", step 4 is "After a buy you regret", each time.
 
 The questions matter more than they look. Thinking about the actual product for about two minutes lowered the urge in the study behind this app, and waiting alone did not. So they are asked first, and asked again when the nap is over if they are still empty.
 
@@ -158,7 +166,12 @@ The questions matter more than they look. Thinking about the actual product for 
 - **Your tags** below, newest first, by month. Tapping one opens it big, from its own place, and it returns there.
 - The patterns card opens up to three patterns and the list of everything you caught, with what you decided.
 
-**When a pattern counts:** look at your last eight urges. If five or more share something, that is a pattern. It can be a part of the day, a weekday, both together, what set it off, or how it ended. The most specific one wins. It is always shown as a count ("5 of your last 8"), never as money and never as a verdict. The same rule applies to your last eight "bored" or "stressed" answers and the time of day.
+**When a pattern counts:** look at your last eight urges. If five or more share something, that is a pattern. With fewer than eight, there are none.
+- **What is an urge:** everything that went through the pause, whether you skipped it, napped it or bought it. "I already bought it" is not counted, because the app knows when you logged it, not when you bought it.
+- **What they can share:** a part of the day, a weekday, both together, or what set it off. The most specific one wins.
+- **How they ended** is shown only when it is good news: skipped, let go after a nap, or bought on purpose. "Bought anyway" stays in the list of past decisions, where you can find it, and is never turned into a card or a tag.
+- **Bored and stressed** follow the same rule for the time of day, each with its own last eight answers.
+- Always shown as a count ("5 of your last 8"), never as money and never as a verdict.
 
 ### Settings
 
@@ -249,14 +262,18 @@ Studied on Mobbin, which shows still pictures. Their movement cannot be seen the
 ## What gets stored
 
 - **Each answer:** time, which of the five, and the item if there is one.
-- **Each tag:** the day it belongs to, its number, its words and colours as printed, and whether it has been seen.
+- **Each tag:** the day it belongs to, its number, its picture, words and colours as printed, which article it points to, and whether it has been seen.
 - **Your own ideas.**
 
 Existing items, photos and settings on the founder's phone must survive the update, and existing decisions feed the patterns. Earlier days get no tags, so the first day after the update is Day 1. The day is fixed when it is earned: a changed time zone or clock never removes a tag and never gives two for one date.
 
 ## Open question for the founder
 
-**A streak, or only the day count?** The main design has a streak with two automatic rest days a week, and the first brief asked for hooks like Duolingo's. This document leaves it out. The day count and the album already show that you keep coming back, and a broken streak is the best-documented harm in [the research](../../research/03-gamification.md). Duolingo's own numbers say streaks bring people back. Adding one later is a small change; taking one away is not.
+**A streak, or only the day count?** The main design has a streak with two automatic rest days a week, and the first brief asked for hooks like Duolingo's. This document leaves it out.
+
+- **For a streak:** Duolingo's published tests of streak features raised how many people came back, and Opal's founder calls its streak the year's biggest win for that.
+- **Against:** one study found that pointing out a broken streak lowers engagement, more so when people blame themselves. Nobody has tested streaks against a count that only goes up in an app like this. ([Research notes](../../research/03-gamification.md))
+- **The proposal:** start with the day count and the album, and look again after the four weeks of use. Adding a streak later is a small change; taking one away is not.
 
 ## Left to the builder
 
@@ -264,7 +281,7 @@ Existing items, photos and settings on the founder's phone must survive the upda
 - How the turn, bite and swing are built, as long as the table above holds and every step can be interrupted.
 - Exact layout on small and large iPhones.
 - Wording of errors and VoiceOver labels, in the same voice as today.
-- Ideas, tags and goat drawings are made during the build and shown before they ship.
+- Ideas, tags, their 20 pictures and the goat drawings are made during the build and shown before they ship.
 
 **Needs the founder's yes during the build:** adding the font file `DelaGothicOne-Regular.ttf` (2.5 MB, from Google Fonts, free under the Open Font License) to the app.
 
@@ -281,8 +298,8 @@ Existing items, photos and settings on the founder's phone must survive the upda
 
 ## How we know it works
 
-- **Rules, tested before they are written:** one tag per date, the same for each answer; time zones, midnight and a changed clock; no repeats in 60 days; the eight-and-five pattern rule; the order of next steps; old data still there after the update.
-- **Screens, tapped through automatically:** each path to its tag, leaving halfway, a second answer on the same day, a tag from the share button, "That’s it for today", "Delete everything".
+- **Rules, tested before they are written:** one tag per date, the same for each answer; time zones, midnight and a changed clock; no repeats until a kind runs out; calm tags after stress; the eight-and-five pattern rule; the order of next steps; old data still there after the update.
+- **Screens, tapped through automatically:** each path to its tag, leaving halfway, a second answer on the same day, a tag from the share button, an item bought while it naps, "That’s it for today", "Delete everything".
 - **Looked at:** light, dark, largest text, VoiceOver and Reduce Motion, on the smallest and largest iPhone.
 - **Motion on a real iPhone:** filmed and stepped through frame by frame; tapped and pushed halfway; still smooth, and opening the app stays under 400 ms.
 - **In use, four weeks:** the founder answers on four or more days a week, can name one thing the album taught them, and would not turn the animation off.
