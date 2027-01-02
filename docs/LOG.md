@@ -2,6 +2,34 @@
 
 Newest entry first. Each entry is committed with the work it describes.
 
+## 2 January 2027: three directions for a new look
+
+**Asked for**
+- The founder finds the current design not good enough, in both look and liveliness, and wants six habit hooks in the app: a feeling that opens it, an easy main action, a default already picked, rewards that vary, always a next step, and something of your own that builds up.
+
+**Found in the app as it is today**
+- It only fits the moment you already want something. Boredom and stress have no way in.
+- Holding an item takes four taps after the pause. Every path ends at "Done", the jokes never change, and your saved history is never shown.
+
+**Done**
+- New branch, `habit-hooks`. No app code yet.
+- Three directions, four screens each, on a new Figma page called "Cartnap – New look". See [the picture](design/three-directions.png).
+  - **A. Goat's Hill:** a small world that gains one thing a day.
+  - **B. Tag Album:** sale posters turned against the sales, with one new tag a day to keep.
+  - **C. Four Feelings:** colour, one question and your own patterns.
+
+**Kept from earlier decisions**
+- One reward a day, the same for a quiet day, a pause or a slip. What you get varies. How much you get never does, and it never depends on the number of urges.
+- "Always a next step" means one useful step, then a clear end for the day.
+- The OCD pages get none of the hooks.
+
+**Worth knowing**
+- Numbers on the screens, such as "5 of your last 8 urges", are made-up examples.
+- Inter stands in for the iPhone font in these drawings.
+
+**Next**
+- The founder picks one. Then a design document to approve, then a build plan.
+
 ## 1 January 2027: Learn tab built
 
 **Done**
